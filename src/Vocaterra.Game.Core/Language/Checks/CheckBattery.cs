@@ -147,7 +147,7 @@ public sealed class CheckBattery : IScreen
         if (applied.Outcome.Grade is { } grade)
         {
             Screen.Graded(grade);
-            _sound.ObserveTurn(null, null, isCheck: true);
+            _sound.ObserveTurn(null, isCheck: true);
             _console($"check: {applied.Outcome.Request.Check.Id} heard \"{grade.Transcript}\" -> {grade.Intent}, {(grade.Correct ? "correct" : grade.DontKnow ? "no sé" : "not correct")}{(grade.ErrorTags.Count > 0 ? $" ({string.Join(", ", grade.ErrorTags)})" : string.Empty)}");
         }
         else
@@ -320,7 +320,7 @@ public sealed class CheckBattery : IScreen
 
         if (check.Pick(shown))
         {
-            _sound.ObserveTurn(null, null, isCheck: true);
+            _sound.ObserveTurn(null, isCheck: true);
             _console($"check: picked {shown + 1} ({(check.Results[^1].Correct ? "the right one" : "not the right one")}, {check.Results[^1].LatencyMs:0} ms)");
         }
     }

@@ -60,6 +60,11 @@ public sealed class HotbarLayer : IFrameLayer
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
+        if (view.Dialogue.IsOpen)
+        {
+            return;
+        }
+
         var inventory = view.Items;
         var pixel = view.Pixel;
         var font = view.Fonts.Get(FontProvider.NativeSize);

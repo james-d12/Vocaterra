@@ -19,7 +19,7 @@ public static class SoundSynth
     /// <summary>Whether the cue is synthesized (otherwise it plays a file of the catalogue).</summary>
     /// <param name="cue">The cue.</param>
     public static bool IsSynthesized(SoundCue cue) => cue is SoundCue.PushToTalkStart or SoundCue.PushToTalkStop or SoundCue.StepDone or SoundCue.UnitDone
-        or SoundCue.LessonDone or SoundCue.AnswerUnderstood or SoundCue.AnswerNeutral or SoundCue.WordLearnt or SoundCue.ObjectiveDone or SoundCue.SessionDone
+        or SoundCue.LessonDone or SoundCue.AnswerUnderstood or SoundCue.AnswerNeutral or SoundCue.ObjectiveDone or SoundCue.SessionDone
         or SoundCue.BottleFill or SoundCue.FireLight or SoundCue.FootDirt or SoundCue.FootPath or SoundCue.FootGravel or SoundCue.FootSand or SoundCue.FootWater
         or SoundCue.BirdChirp or SoundCue.FireCrackle or SoundCue.WorkshopAnvil or SoundCue.NeedStage
         or SoundCue.WaterSplash or SoundCue.UnderwaterBubbles;
@@ -53,7 +53,6 @@ public static class SoundSynth
             SoundCue.LessonDone => Notes([(523.25, 0.0), (659.25, 0.1), (783.99, 0.2), (1046.5, 0.3)], 1.3, 0.5),
             SoundCue.AnswerUnderstood => Notes([(523.25, 0.0), (659.25, 0.08)], 0.45, 0.5),
             SoundCue.AnswerNeutral => Soft(392.0, 0.28),
-            SoundCue.WordLearnt => Sparkle(rng),
             SoundCue.ObjectiveDone => Notes([(523.25, 0.0), (659.25, 0.0), (783.99, 0.0)], 1.0, 0.45),
             SoundCue.SessionDone => Notes([(261.63, 0.0), (392.0, 0.24), (523.25, 0.48), (659.25, 0.72), (783.99, 0.96)], 2.4, 0.5),
             SoundCue.NeedStage => Soft(293.66, 0.45), // N05: a soft, low tone, no rise and no fall: a stage line is a note to the player, never an alarm
@@ -126,19 +125,6 @@ public static class SoundSynth
         foreach (var (frequency, start) in notes)
         {
             AddTone(buffer, frequency, start, seconds - start, level, 4.5, [1.0, 0.35, 0.12]);
-        }
-
-        return buffer;
-    }
-
-    private static float[] Sparkle(PresentationRng rng)
-    {
-        double[] scale = [1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0];
-        var buffer = Silence(0.7);
-        for (var i = 0; i < 7; i++)
-        {
-            var frequency = scale[rng.NextInt(scale.Length)];
-            AddTone(buffer, frequency, i * 0.05, 0.3, 0.3, 13.0, [1.0, 0.2]);
         }
 
         return buffer;

@@ -45,7 +45,7 @@ public static class BreathHudLayout
         var raise = 0;
         foreach (var box in new[] { needs.Block, needs.Line })
         {
-            if (box is not { } b || b.Right <= left || b.X >= right || b.Bottom <= top || b.Y >= bottom)
+            if (box is not { } b || b.Right <= left || b.X >= right || b.Bottom <= top - raise || b.Y >= bottom - raise)
             {
                 continue;
             }

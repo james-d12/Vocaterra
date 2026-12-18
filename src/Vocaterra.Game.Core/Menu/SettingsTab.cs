@@ -15,6 +15,9 @@ public enum SettingsTab
     /// <summary>The text size and the mouse.</summary>
     Interface,
 
+    /// <summary>Language support in conversations.</summary>
+    Language,
+
     /// <summary>The needs and the cheats.</summary>
     Gameplay,
 

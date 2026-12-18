@@ -14,7 +14,6 @@ using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Startup;
 using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Dialogue;
-using Vocaterra.Game.UI.Hud;
 using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Language.Intent;
 
@@ -394,11 +393,10 @@ public sealed class SpeechUxFrontendTests
         Assert.Equal([SpeechAction.Repeat, SpeechAction.Slower, SpeechAction.Help, SpeechAction.DontKnow, SpeechAction.Type], layout.Buttons.Select(static b => b.Action));
         Assert.Equal([SpeechAction.Choice1, SpeechAction.Choice2], layout.Choices.Select(static b => b.Action));
         Assert.True(layout.Choices[0].Box.Bottom <= layout.Buttons[0].Box.Y);
-        Assert.Null(layout.ActionAt(layout.Panel.X + 2, layout.Panel.Y + 2)); // the title bar
+        Assert.Null(layout.ActionAt(layout.Panel.X + 2, layout.Panel.Y + 2)); // the margin
         Assert.Null(layout.ActionAt(layout.Buttons[0].Box.Right + 1, layout.Buttons[0].Box.Y + 1)); // the gap between two buttons
         Assert.Null(layout.InputBox);
-        Assert.True(layout.HeardY > layout.LinesTop && layout.HeardY < layout.Choices[0].Box.Y);
-        Assert.True(layout.LinesBottom > layout.LinesTop);
+        Assert.True(layout.Panel.Y >= DialogueLayout.LineHeight);
     }
 
     [Fact]
@@ -414,23 +412,7 @@ public sealed class SpeechUxFrontendTests
 
         var small = new DialogueLayout(640, 480, static t => t.Length * 8f, ["a", "b", "c"], SpeechButtons.For(RouteScene.Shipped.Words.Buttons), typing: true);
         Assert.True(small.Panel.Y >= 0 && small.Panel.Bottom <= 480);
-        Assert.True(small.LinesBottom > small.LinesTop); // still room for the conversation
-    }
-
-    [Fact]
-    public void TheWordCardStandsAboveTheDialoguePanelNotUnderIt()
-    {
-        var panel = DialogueLayout.PanelBox(1280, 720);
-        var head = ConversationCards.HeadRect(640, 180, 290);
-        var layout = ConversationLayout.Compute(1280, 720, head, null, panel, [ConversationCards.NewWord]);
-        var toast = Assert.Single(layout.Cards);
-        var free = WordCardLayer.BoxFor(1280, 720);
-
-        Assert.Equal(CardPresence.Full, toast.State);
-        Assert.False(ConversationLayout.Overlaps(toast.Box, panel), "the toast must not overlap the panel"); // S6 left it hidden behind the panel
-        Assert.False(ConversationLayout.Overlaps(toast.Box, head), "nor the speaker (S22)");
-        Assert.True(toast.Box.Y >= 0);
-        Assert.True(free.Y > toast.Box.Y); // without the panel it sits above the hotbar as before
+        Assert.True(small.Panel.Y >= DialogueLayout.LineHeight); // still room for the conversation
     }
 
     [Fact]
@@ -693,7 +675,7 @@ public sealed class SpeechUxFrontendTests
     public void TheOldTabHoldToTalkHintIsReplacedByTheButtonKeysAndTheSpanishStringsAreListedForTheReview()
     {
         Assert.DoesNotContain("Tab (mantener)", DialoguePanel.KeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), StringComparison.Ordinal);
-        Assert.Contains("Hold V/Space", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
+        Assert.Contains("Hold V to speak", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
         Assert.Equal("¿Escribes?", new DialogueModel(new InputFocus(), "Hola.", RouteScene.Shipped).TypeOfferText);
         Assert.Equal("Heard: (nothing) · Expected: «Hola.»", new HeardLine(string.Empty, "Hola.", "hola").Text(RouteScene.Shipped.Locale));
         Assert.Equal(["Continue", "Try again", "Skip"], new[] { MicCheckButton.Continue, MicCheckButton.Retry, MicCheckButton.Skip }.Select(static b => MicCheckModel.LabelOf(RouteScene.Shipped.Locale, b)));

@@ -40,7 +40,7 @@ public sealed class TeacherConversationTests
         }
 
         Stage.TeleportToNpc(session, "innkeeper");
-        _ = session.OpenTalk("innkeeper", teachKeyWords: true);
+        _ = session.OpenTalk("innkeeper");
         _ = session.Say("Me llamo Sam.");
         _ = session.Say("Sí, por favor.");
         session.EndTalk();
@@ -94,9 +94,9 @@ public sealed class TeacherConversationTests
     }
 
     [Theory]
-    [InlineData("No, gracias.")]
-    [InlineData("Hola.")]
-    public void AfterDecliningOrChattingTheStartButtonStillWorksWithoutTakingAnUnrelatedYes(string line)
+    [InlineData("No, gracias.", true)]
+    [InlineData("Hola.", false)]
+    public void AfterDecliningOrChattingTheStartButtonStillWorksWithoutTakingAnUnrelatedYes(string line, bool declined)
     {
         var session = TestGame.NewSessionWithShippedLessons();
         session.Lessons.CountAsCompleted("first-words", 1);
@@ -115,7 +115,8 @@ public sealed class TeacherConversationTests
 
         var onReturn = Talk(session, "guide");
         Assert.True(onReturn.State().Offer?.Resume);
-        Assert.True(onReturn.PressKey(LessonKey.L));
+        Assert.Equal(declined, onReturn.Handles(LessonKey.L));
+        Assert.True(declined ? onReturn.PressKey(LessonKey.L) : session.Say("Sí.").LessonHandled);
         Assert.Equal(pausedAt, session.Lessons.Current?.Id);
     }
 
@@ -138,7 +139,6 @@ public sealed class TeacherConversationTests
         var npc = runner.Book.Find(lessonId)!.Npc;
         Stage.TeleportToNpc(session, npc);
         _ = Talk(session, npc);
-        session.FinishKeyWords();
         Assert.Equal(lessonId, runner.OfferStandingAt(npc));
         var invitation = session.LastLineOf(npc);
         var repeat = session.Say("Otra vez, por favor.");
@@ -212,8 +212,8 @@ public sealed class TeacherConversationTests
         session.Day = 2;
         Stage.TeleportToNpc(session, "guide");
         var runner = session.Lessons;
-        var talk = Talk(session, "guide");
-        Assert.True(talk.PressKey(LessonKey.L));
+        _ = Talk(session, "guide");
+        Assert.True(session.Say("Sí.").LessonHandled);
         while (runner.Current?.Id != "t4-slower")
         {
             _ = LessonDriver.DoStep(session);
@@ -234,7 +234,7 @@ public sealed class TeacherConversationTests
     {
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
         var lesson = new LessonFrontend(session, dialogue, static _ => { });
-        dialogue.Open(session.OpenTalk(npc, teachKeyWords: true), session.Data.Npcs.TitleOf(npc), session.ReviewLine, session.RetryNote);
+        dialogue.Open(session.OpenTalk(npc), session.Data.Npcs.TitleOf(npc), session.ReviewLine, session.RetryNote);
         lesson.Pump();
         return lesson;
     }

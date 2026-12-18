@@ -170,7 +170,7 @@ public sealed class On04JournalTests
         Assert.True(session.PinObjective("meet-guide"));
         Assert.Equal("meet-guide", session.PinnedObjectiveId);
 
-        var tracker = session.ObjectiveTracker(lessonStripShown: false);
+        var tracker = session.ObjectiveTracker();
         Assert.NotEmpty(tracker.Lines);
         Assert.Equal(session.Locale.ObjectiveHudLine("meet-guide"), string.Concat(tracker.Lines[0].Pieces.Select(static p => p.Text)));
 

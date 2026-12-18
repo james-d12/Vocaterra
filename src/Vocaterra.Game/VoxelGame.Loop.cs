@@ -16,7 +16,6 @@ using Vocaterra.Game.Graphics.Sky;
 using Vocaterra.Game.Graphics.World;
 using Vocaterra.Game.Scripted;
 using Vocaterra.Game.UI.Hud;
-using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Overlays;
 
 namespace Vocaterra.Game;
@@ -59,7 +58,7 @@ public sealed partial class VoxelGame
         }
 
         _log?.Pump(_session); // the replay records and the events of this frame (S11)
-        _ = _support.Pump(SayAfterKeyWords); // the shopkeeper's question follows the key words he says (#36)
+        _ = _support.Pump(SayHandoverReply);
         _lesson.Pump(); // a lesson step's line goes on the panel (S16)
         _endingFlow.Update(); // the session's ending (S17): Rosa's farewell and the log
 
@@ -174,13 +173,9 @@ public sealed partial class VoxelGame
         view.Mouse = !_options.IsScreenshotRun && GraphicsDevice.Viewport.Bounds.Contains(mouse.Position) ? _canvas.ToCanvas(mouse.Position) : null;
 
         view.DebugOverlayBottom = _debug.PanelFor(view)?.Bottom ?? 0;
-        var (headingStep, headingOffer) = _lesson.State();
-        view.LessonStep = headingStep;
-        view.LessonOffer = headingOffer;
-        view.LessonStripBox = _dialogue.IsOpen ? null : (LessonLayer.LayoutFor(view, _lesson) is { } lessonStrip ? lessonStrip.Box : null); // ON03: no competing strip while talking
-        view.LessonHeading = headingStep is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingStep) : headingOffer is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingOffer) : null; // the panel's header (U02)
+        (view.LessonStep, view.LessonOffer) = _lesson.State();
         view.SleepPrompt = FireOffersSleep ? SleepOffer.PromptText(_session) : null;
-        view.PlotLine = _session.PlotHudLine(); // Y10: the plot's size and price, or "Your land", near it or with the stake in hand
+        view.PlotLine = _session.PlotHudLine();
         view.SleepPrompt ??= BedLocked ? SleepOffer.LockedBedText(_session) : null; // Y05: at the inn's bed before lodging, the bed says it is the inn's
         view.FadeAlpha = (float)_collapseFade;
         view.Needs = _needsHud;
@@ -192,7 +187,7 @@ public sealed partial class VoxelGame
 
         var look = SkyLook.At(SkyLookInput.At(_sim.Atmosphere, _sim.Weather.Data.CloudAltitude)); // the day clock's hour, daylight and phase and the weather's channels for this frame (E02, E05)
         _drawer.Renderer.SetPlayerLight(_session.Data.Light, StatRules.Read(_sim.Stats, StatKeys.Light), eye); // I05b: the worn items' light, drawn at the player's eye at night and underground
-        _drawer.DrawWorld(GraphicsDevice, _camera.Camera, _sim.Target?.Block, _beacon.Beacon.Target, _sim.Tick, shoulder ? _figures.Avatar() : null, shoulder ? null : _arm.Frame(eye, _drawer.Renderer.Lights, look), look, _camera.CurrentEye);
+        _drawer.DrawWorld(GraphicsDevice, _camera.Camera, _sim.Target?.Block, _dialogue.IsOpen ? null : _beacon.Beacon.Target, _sim.Tick, shoulder ? _figures.Avatar() : null, shoulder || _dialogue.IsOpen ? null : _arm.Frame(eye, _drawer.Renderer.Lights, look), look, _camera.CurrentEye);
         _drawer.DrawLayers(width, height, canvasWidth, canvasHeight);
         _reportScreen.TakePictureIfRequested(); // F8's frame: the picture as the player saw it, before the report panel is drawn (the panel opens after this frame)
 
@@ -215,8 +210,7 @@ public sealed partial class VoxelGame
     // The tile for "¿qué es esto?": the block under the crosshair (the scripted run has the same crosshair).
     private GuideCell? CursorCell() => _session.AimedCell;
 
-    // The opening that waited for the key-word cards (the shopkeeper's «¿Qué necesitas?»): queued after the words he is saying, never over them (#36).
-    private void SayAfterKeyWords(NpcOpening opening)
+    private void SayHandoverReply(NpcOpening opening)
     {
         foreach (var line in opening.Lines)
         {
@@ -270,7 +264,7 @@ public sealed partial class VoxelGame
     // The sleep at a bed or a lit fire (V12c), from E there or the script's --sleep: the session's own save is restored into it as the next
     // play session (SaveGame.Sleep: the state a load of that save gives), so the session log ends the old session and starts the next as a quit and a load into the same
     // folder write them, the autosave writes the ending session (a load of it starts the session the sleep starts) and starts again as a load starts it, and the
-    // front-end's own state goes back to a new run's: the word cards not yet shown, the toasts waiting, the beacon of the start.
+    // front-end's own state goes back to a new run's: the toasts waiting, the beacon of the start.
     private void SleepNow(string how)
     {
         if (!_session.CanSleep || _dialogue.IsOpen || _session.AtLockedBed) // Y05: a bed that is not the player's yet refuses the scripts' aid too, which sleeps from anywhere while a fire is lit
@@ -380,7 +374,6 @@ public sealed partial class VoxelGame
         SaveGame.Sleep(_session, document, collapse);
         SessionStart.Begin(_log, _options, _session, micCheck: false, check: false); // the session that begins
         _autosave?.Restart(_sim.Tick, _session.Events.Count);
-        _cards.Clear();
         _beacon.Restart();
         _toasts.Clear(); // the old session's toasts are not the new one's: it opens with the morning
         _toasts.Show(SleepOffer.MorningText(_session));
@@ -406,10 +399,6 @@ public sealed partial class VoxelGame
         }
 
         _turns.Apply();
-        if (_session.KeyWordsPending)
-        {
-            _session.FinishKeyWords();
-        }
 
         _ = _session.TakeOpening(); // an opening that waits is only what the panel says: the save holds the NPCs' states, not the lines
     }

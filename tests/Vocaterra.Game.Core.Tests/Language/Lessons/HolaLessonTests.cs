@@ -84,6 +84,7 @@ public sealed class HolaLessonTests
         var turn = session.Say(said);
 
         Assert.Equal("ask_name", turn.Intent);
+        Assert.True(turn.AnswerAccepted);
         Assert.Equal("h6-nice", session.Lessons.Current!.Id);
         Assert.Contains(("h5-your-name", StepOutcome.Done), session.Lessons.OutcomesOf("first-words").Select(static o => (o.StepId, o.Outcome)));
         Assert.Contains(session.Events.OfType<PhraseUse>(), static u => u.PhraseId == "me-llamo-player" && u.Correct); // the use is counted, whatever the name
@@ -97,6 +98,7 @@ public sealed class HolaLessonTests
         var turn = session.Say("¿cómo te llamas?");
 
         Assert.Equal("ask_name", turn.Intent);
+        Assert.False(turn.AnswerAccepted);
         Assert.Equal("h5-your-name", session.Lessons.Current!.Id); // not credited
         Assert.Equal("She asked about you. Say me llamo (I am called), and then your name.", session.Lessons.View!.Hint);
     }

@@ -30,7 +30,7 @@ public sealed class TipLayer : IFrameLayer
     /// <param name="font">The small font.</param>
     internal static (PixelBox? Box, IReadOnlyList<string> Rows, int HintY, PixelBox Block)? PlanFor(FrameView view, FontStashSharp.SpriteFontBase font)
     {
-        if (!view.ShowControlsHint || view.Check is not null || view.MicCheck is { IsActive: true })
+        if (!view.ShowControlsHint || (view.Dialogue.IsOpen && view.Session.Tips.Current is null) || view.Check is not null || view.MicCheck is { IsActive: true })
         {
             return null;
         }

@@ -2,7 +2,6 @@ using System.Text.RegularExpressions;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Language.Speech;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
@@ -89,7 +88,7 @@ public sealed class SoundFrontendTests
     public void AFramesCuesAreFoldedBeforeTheyPlay()
     {
         var (sound, output, _) = Make();
-        sound.ObserveTurn(Turn(), new WordTurnResult([], [], []));
+        sound.ObserveTurn(Turn());
         sound.Queue(SoundCue.StepDone);
         sound.Queue(SoundCue.StepDone);
         sound.Flush(3);
@@ -194,13 +193,13 @@ public sealed class SoundFrontendTests
         sound.Mixer.SetTick(42);
         var request = sound.Mixer.Play(SoundCue.GatherStone)!.Value;
         sound.Mixer.SetTick(1234567);
-        _ = sound.Mixer.Play(SoundCue.WordLearnt);
+        _ = sound.Mixer.Play(SoundCue.AnswerUnderstood);
         sound.Mixer.WriteSummary();
 
         Assert.Matches("^000042 sfx     gather_stone      take=[0-2] gain=0\\.\\d\\d pitch=[+-]0\\.\\d\\d$", log.Lines[0]);
         Assert.Equal(SoundMixer.FormatLine(42, request), log.Lines[0]);
-        Assert.Matches("^1234567 ui      word_learnt       take=0 gain=0\\.\\d\\d pitch=\\+0\\.00$", log.Lines[1]);
-        Assert.Equal("# summary: 2 played (gather_stone=1 word_learnt=1)", log.Lines[2]);
+        Assert.Matches("^1234567 ui      answer_understood take=0 gain=0\\.\\d\\d pitch=\\+0\\.00$", log.Lines[1]);
+        Assert.Equal("# summary: 2 played (answer_understood=1 gather_stone=1)", log.Lines[2]);
         Assert.Equal("# held back: recording=0 volume=0 off=0", log.Lines[3]);
         Assert.All(log.Lines.Take(2), static l => Assert.Matches(new Regex("^\\d{6,} (sfx|ui|ambient|mark) "), l));
     }

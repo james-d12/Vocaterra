@@ -21,7 +21,7 @@ public sealed class CrosshairLayer : IFrameLayer
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
-        if (view.Voxel is not { } sim)
+        if (view.Dialogue.IsOpen || view.Voxel is not { } sim)
         {
             return;
         }
@@ -160,18 +160,12 @@ public sealed class BeaconArrowLayer : IFrameLayer
         return ui.Plural("ui.beaconDistance", blocks, ("label", label ?? string.Empty)).Trim();
     }
 
-    /// <summary>
-    /// The beacon's arrow, label text and label box for a frame (S22), or <see langword="null"/> when the beacon has no target. The box is <see langword="null"/> while the
-    /// target is on the screen (the label then hangs at the target); otherwise it is clamped inside the window and clear of <paramref name="avoid"/>.
-    /// </summary>
-    /// <param name="view">The frame's view.</param>
-    /// <param name="avoid">Rectangles the label never overlaps (the panel and the lesson strip while a talk is open).</param>
-    /// <param name="soft">Rectangles the label keeps clear of when there is room (the head and the bubble), or <see langword="null"/> to treat <paramref name="avoid"/> alone, as before.</param>
-    internal static (EdgeArrow Arrow, string Text, PixelBox? Box)? LabelFor(FrameView view, IReadOnlyList<PixelBox> avoid, IReadOnlyList<PixelBox>? soft = null)
+    /// <inheritdoc />
+    public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
-        if (view.Beacon is not { Target: { } target } beacon || view.Camera3D is not { } camera)
+        if (view.Dialogue.IsOpen || view.Beacon is not { Target: { } target } beacon || view.Camera3D is not { } camera)
         {
-            return null;
+            return;
         }
 
         var width = view.ViewportWidth;
@@ -181,70 +175,28 @@ public sealed class BeaconArrowLayer : IFrameLayer
         var arrow = EdgeArrow.For(point, width, height, EdgeMargin);
         var distance = Math.Sqrt(Math.Pow(target.X + 0.5 - eye.X, 2) + Math.Pow(target.Z + 0.5 - eye.Z, 2));
         var text = BeaconText(view.Session.Locale, beacon.Label, distance);
-        if (arrow.OnScreen)
-        {
-            return (arrow, text, null);
-        }
-
-        var font = view.Fonts.Get(FontProvider.NativeSize);
-        return (arrow, text, soft is null ? Called.Place(width, height, arrow.X, arrow.Y, DrawHelpers.Width(font, text), avoid) : Called.TryPlace(width, height, arrow.X, arrow.Y, DrawHelpers.Width(font, text), avoid, soft));
-    }
-
-    /// <inheritdoc />
-    public void Draw(SpriteBatch spriteBatch, FrameView view)
-    {
-        var avoid = new List<PixelBox>();
-        if (view.Dialogue.IsOpen)
-        {
-            avoid.Add(DialogueLayout.PanelBox(view.ViewportWidth, view.ViewportHeight));
-        }
-
-        if (LabelFor(view, avoid) is not { } beacon)
-        {
-            return;
-        }
-
         var font = view.Fonts.Get(FontProvider.NativeSize);
         var pixel = view.Pixel;
-        var (arrow, text, _) = beacon;
-        if (arrow.OnScreen)
+        var textWidth = DrawHelpers.Width(font, text);
+        var plain = arrow.OnScreen
+            ? Called.Clamp(new PixelBox((int)(arrow.X - (textWidth / 2)) - Called.Padding, (int)arrow.Y - (Called.Height / 2),
+                (int)textWidth + (2 * Called.Padding), Called.Height), width, height)
+            : Called.Place(width, height, arrow.X, arrow.Y, textWidth, []);
+        if (view.Needs is { Visible: true } hud)
         {
-            DrawLabel(spriteBatch, pixel, font, text, new Vector2((float)arrow.X, (float)arrow.Y), view.ViewportWidth, view.ViewportHeight);
-            return;
+            plain = Called.AboveNeeds(plain, NeedsHudLayer.PlaceFor(view, hud, view.Fonts.Get()));
         }
 
-        var from = new Vector2((float)arrow.X, (float)arrow.Y) - (new Vector2(MathF.Cos((float)arrow.Angle), MathF.Sin((float)arrow.Angle)) * (ArrowLength * 0.5f));
-        DrawArrow(spriteBatch, pixel, from, (float)arrow.Angle, ArrowLength);
-
-        // The label stays inside the window and clear of the conversation's panel, head, bubble and cards (S22): the frame places it first and the cards keep clear of it.
-        var box = new Rectangle(0, 0, 0, 0);
-        if (view.Dialogue.IsOpen)
+        if (!arrow.OnScreen)
         {
-            if (ConversationFrame.For(view).Called is not { } placed)
-            {
-                return; // no free place for the label on this canvas (a tall lesson strip over the panel): the arrow stays, the label is left out (X08)
-            }
-
-            box = new Rectangle(placed.X, placed.Y, placed.Width, placed.Height);
-        }
-        else if (beacon.Box is { } plain)
-        {
-            box = new Rectangle(plain.X, plain.Y, plain.Width, plain.Height);
+            var from = new Vector2((float)arrow.X, (float)arrow.Y) - (new Vector2(MathF.Cos((float)arrow.Angle), MathF.Sin((float)arrow.Angle)) * (ArrowLength * 0.5f));
+            DrawArrow(spriteBatch, pixel, from, (float)arrow.Angle, ArrowLength);
         }
 
+        var box = new Rectangle(plain.X, plain.Y, plain.Width, plain.Height);
         spriteBatch.Draw(pixel, box, new Color(0, 0, 0, 190));
         DrawHelpers.Border(spriteBatch, pixel, box, 1, Gold);
         DrawHelpers.Outlined(spriteBatch, font, text, new Vector2(box.X + Called.Padding, box.Y + 2), Color.White);
-    }
-
-    private static void DrawLabel(SpriteBatch spriteBatch, Texture2D pixel, FontStashSharp.SpriteFontBase font, string text, Vector2 centre, int viewportWidth, int viewportHeight)
-    {
-        var width = DrawHelpers.Width(font, text);
-        var placed = Called.Clamp(new PixelBox((int)(centre.X - (width / 2)) - 6, (int)centre.Y - 11, (int)width + 12, 22), viewportWidth, viewportHeight);
-        var box = new Rectangle(placed.X, placed.Y, placed.Width, placed.Height);
-        spriteBatch.Draw(pixel, box, new Color(0, 0, 0, 190));
-        DrawHelpers.Border(spriteBatch, pixel, box, 1, Gold);
-        DrawHelpers.Outlined(spriteBatch, font, text, new Vector2(box.X + 6, box.Y + 2), Color.White);
     }
 
     private static void DrawArrow(SpriteBatch spriteBatch, Texture2D pixel, Vector2 from, float angle, float length)

@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Sound;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -120,22 +119,14 @@ public sealed class SoundEventMapperTests
     [Fact]
     public void AnUnderstoodAnswerIsPositiveAndEverythingElseIsNeutral()
     {
-        Assert.Equal([SoundCue.AnswerUnderstood], Mapper.ForTurn(Turn(), null));
-        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn(communicated: false), null)); // not understood
-        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn(uncertain: true), null)); // "try again"
-        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn("dont_know"), null)); // no sé
-        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn("ask_help"), null));
-        Assert.Empty(Mapper.ForTurn(null, null)); // a failed request is silent
-        Assert.Equal([SoundCue.CheckAnswered], Mapper.ForTurn(null, null, isCheck: true));
-        Assert.Equal([SoundCue.CheckAnswered], Mapper.ForTurn(Turn(communicated: false), null, isCheck: true)); // whatever the answer was
-    }
-
-    [Fact]
-    public void ANewKnownWordAddsTheSparkle()
-    {
-        var words = new WordTurnResult(["agua"], ["agua"], []);
-        Assert.Equal([SoundCue.AnswerUnderstood, SoundCue.WordLearnt], Mapper.ForTurn(Turn(), words));
-        Assert.Equal([SoundCue.AnswerUnderstood], Mapper.ForTurn(Turn(), new WordTurnResult(["agua"], [], [])));
+        Assert.Equal([SoundCue.AnswerUnderstood], Mapper.ForTurn(Turn()));
+        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn(communicated: false))); // not understood
+        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn(uncertain: true))); // "try again"
+        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn("dont_know"))); // no sé
+        Assert.Equal([SoundCue.AnswerNeutral], Mapper.ForTurn(Turn("ask_help")));
+        Assert.Empty(Mapper.ForTurn(null)); // a failed request is silent
+        Assert.Equal([SoundCue.CheckAnswered], Mapper.ForTurn(null, isCheck: true));
+        Assert.Equal([SoundCue.CheckAnswered], Mapper.ForTurn(Turn(communicated: false), isCheck: true)); // whatever the answer was
     }
 
     [Fact]
@@ -162,10 +153,8 @@ public sealed class SoundEventMapperTests
         Assert.Equal([SoundCue.UnitDone], SoundEventMapper.Collapse([SoundCue.AnswerUnderstood, SoundCue.StepDone, SoundCue.UnitDone]));
         Assert.Equal([SoundCue.LessonDone], SoundEventMapper.Collapse([SoundCue.UnitDone, SoundCue.LessonDone]));
         Assert.Equal([SoundCue.SessionDone], SoundEventMapper.Collapse([SoundCue.ObjectiveDone, SoundCue.SessionDone, SoundCue.FireLight]).Where(static c => c != SoundCue.FireLight).ToArray());
-        Assert.Equal([SoundCue.AnswerUnderstood, SoundCue.WordLearnt], SoundEventMapper.Collapse([SoundCue.AnswerUnderstood, SoundCue.WordLearnt]));
         Assert.Equal([SoundCue.PickUp], SoundEventMapper.Collapse([SoundCue.PickUp, SoundCue.PickUp])); // a duplicate plays once
         Assert.Equal([SoundCue.BreakWood, SoundCue.PickUp], SoundEventMapper.Collapse([SoundCue.BreakWood, SoundCue.PickUp])); // the order is kept
-        Assert.Equal([SoundCue.WordLearnt], SoundEventMapper.Collapse([SoundCue.AnswerNeutral, SoundCue.WordLearnt])); // neutral gives way to anything positive
         Assert.Equal([SoundCue.AnswerNeutral], SoundEventMapper.Collapse([SoundCue.AnswerNeutral]));
     }
 }

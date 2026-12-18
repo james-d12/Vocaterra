@@ -290,6 +290,9 @@ public sealed partial class VoxelGame
                 _drawer.ApplyGrass(_settings.Get(SettingId.Grass));
                 Console.WriteLine($"grass: {_settings.Get(SettingId.Grass)} percent");
                 break;
+            case SettingId.EnglishTranslations:
+                _drawer.View.EnglishTranslations = _settings.EnglishTranslations;
+                break;
             case SettingId.Font:
                 _drawer.View.Fonts.Face = _settings.Font;
                 Console.WriteLine($"font: {PlayerSettings.FontIds[_settings.Font]}");

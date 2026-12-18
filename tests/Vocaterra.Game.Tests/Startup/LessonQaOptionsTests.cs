@@ -45,7 +45,7 @@ public sealed class LessonQaOptionsTests
             previous = world.Options.SessionDir;
             Assert.Equal(previous, Path.GetDirectoryName(world.Options.SavePath));
             Directory.Delete(previous);
-            _ = session.OpenTalk(session.Lessons.CurrentNpc!, teachKeyWords: true);
+            _ = session.OpenTalk(session.Lessons.CurrentNpc!);
             Assert.Equal(1, session.Lessons.View?.CheckNumber);
             Assert.True(session.Lessons.Pick(session.Lessons.CurrentCheck!.Correct));
             Assert.True(session.Lessons.Continue());

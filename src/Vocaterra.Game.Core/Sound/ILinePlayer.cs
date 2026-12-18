@@ -13,8 +13,7 @@ public interface ILinePlayer
     void Play(string npc, string line, bool slow);
 
     /// <summary>
-    /// Plays a line after what is playing instead of replacing it (S8: the phrase support's sounds follow the NPC's line, and the two key words follow
-    /// each other). A player with no queue replaces, as <see cref="Play"/> does.
+    /// Plays a line after what is playing instead of replacing it so phrase support follows the NPC's line. A player with no queue replaces, as <see cref="Play"/> does.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
     /// <param name="line">The Spanish text of the line.</param>

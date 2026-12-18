@@ -55,6 +55,7 @@ public sealed class PlayerSettings
         new(SettingId.Font, SettingKind.Choice, 0, 2, 1, 0, "settingsFont", ChoiceKeys: ["fontLexend", "fontAtkinson", "fontPixel"]),
         new(SettingId.CraftAnything, SettingKind.Toggle, 0, 1, 1, 0, "settingsCraftAnything", ChoiceKeys: OnOff),
         new(SettingId.DiaryAtBedtime, SettingKind.Toggle, 0, 1, 1, 1, "settingsDiaryAtBedtime", ChoiceKeys: OnOff),
+        new(SettingId.EnglishTranslations, SettingKind.Toggle, 0, 1, 1, 1, "settingsEnglishTranslations", ChoiceKeys: OnOff),
     ];
 
     private readonly int[] _values;
@@ -172,6 +173,9 @@ public sealed class PlayerSettings
     /// <summary>Whether sleeping at a fire or bed offers the diary once before the night (DY05; on by default).</summary>
     public bool DiaryAtBedtime => Get(SettingId.DiaryAtBedtime) == 1;
 
+    /// <summary>Show available English translations in dialogue and history.</summary>
+    public bool EnglishTranslations => Get(SettingId.EnglishTranslations) == 1;
+
     /// <summary>The value of a setting, as the menu counts it (see <see cref="SettingId"/>).</summary>
     /// <param name="id">The setting.</param>
     public int Get(SettingId id) => _values[(int)id];
@@ -239,6 +243,7 @@ public sealed class PlayerSettings
             settings._values[(int)SettingId.Fly] = clean.FlyCheat ? 1 : 0;
             settings._values[(int)SettingId.FlySpeed] = clean.EffectiveOf(SettingId.FlySpeed);
             settings._values[(int)SettingId.BreakAll] = clean.BreakAllCheat ? 1 : 0;
+            settings._values[(int)SettingId.EnglishTranslations] = clean.EnglishTranslationsOff ? 0 : 1;
             settings._values[(int)SettingId.Font] = clean.EffectiveOf(SettingId.Font);
             settings._values[(int)SettingId.CraftAnything] = clean.CraftAnythingCheat ? 1 : 0;
             settings._values[(int)SettingId.DiaryAtBedtime] = clean.DiaryAtBedtimeOff ? 0 : 1;
@@ -417,7 +422,8 @@ public sealed class PlayerSettings
         BreakAllCheat: BreakAll,
         Font: SaveSettings.OmitDefault(SettingId.Font, Font),
         CraftAnythingCheat: CraftAnything,
-        DiaryAtBedtimeOff: !DiaryAtBedtime).Clamped();
+        DiaryAtBedtimeOff: !DiaryAtBedtime,
+        EnglishTranslationsOff: !EnglishTranslations).Clamped();
 
     /// <summary>The drive rate as the menu and the console write it (<c>×1.25</c>).</summary>
     /// <param name="rate">The rate.</param>

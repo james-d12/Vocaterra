@@ -36,13 +36,12 @@ public sealed record SupportCard(string PhraseId, string Phrase, string Meaning,
 }
 
 /// <summary>
-/// A sound the front-end is to play (the audio hook of S8): the model audio of a phrase when its card appears or when its prompt appears at
-/// <see cref="SupportLevel.AudioOnly"/>, and a key word of the stall's word cards. S9 makes the hook audible; until then the front-end's line player is silent.
+/// A phrase or lesson recording to play after the speaker.
 /// </summary>
 /// <param name="Npc">The NPC the sound belongs to (the one the panel is open on).</param>
-/// <param name="Text">The Spanish text of the line (for a phrase, the phrase's own Spanish; for a key word, the card's phrase <c>el agua</c>).</param>
+/// <param name="Text">The Spanish text of the line.</param>
 /// <param name="LineId">The exact recording line id (<c>phrase.&lt;id&gt;.&lt;npc&gt;</c>), or <see langword="null"/> when no recording exists.</param>
-/// <param name="Reason">Why: <c>card</c>, <c>help</c>, <c>audio-only</c>, <c>suggestion</c> or <c>key-word</c>.</param>
+/// <param name="Reason">Why: <c>card</c>, <c>help</c>, <c>audio-only</c>, <c>suggestion</c> or <c>lesson</c>.</param>
 /// <param name="PhraseId">The phrase sheet's id when this cue is for a learner phrase, or <see langword="null"/>.</param>
 public sealed record AudioCue(string Npc, string Text, string? LineId, string Reason, string? PhraseId = null);
 
@@ -363,7 +362,7 @@ public sealed class PhraseSupport
         return cues;
     }
 
-    /// <summary>Queues a sound for the front-end (the key words of the stall use it too).</summary>
+    /// <summary>Queues a sound for the front-end.</summary>
     /// <param name="cue">The sound.</param>
     public void Enqueue(AudioCue cue)
     {

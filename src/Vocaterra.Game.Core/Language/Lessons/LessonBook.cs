@@ -286,7 +286,7 @@ public sealed record TaughtVerbForm(string Lemma, string Person, string Number, 
 /// <param name="Npc">The NPC it is attached to (an agent id); it is offered when the player talks to that NPC.</param>
 /// <param name="Title">The lesson's English title.</param>
 /// <param name="English">One line of English about what the lesson is.</param>
-/// <param name="AutoStart">Whether the lesson starts by itself the first time the player talks to its NPC (otherwise it is offered, and L starts it).</param>
+/// <param name="AutoStart">Whether the lesson starts by itself the first time the player talks to its NPC (otherwise the player can accept or decline).</param>
 /// <param name="After">The id of a lesson that must be completed first, or <see langword="null"/>.</param>
 /// <param name="Steps">The steps, in order.</param>
 /// <param name="Summary">What the learner can say once the lesson is done, in English (the book's line for a completed lesson, S20), or <see langword="null"/>.</param>

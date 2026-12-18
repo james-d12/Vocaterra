@@ -24,7 +24,7 @@ public sealed record ButtonWords(string Repeat, string Slower, string Help, stri
 /// <summary>The headings of the support cards (S8, S16), in the target language.</summary>
 /// <param name="CardTag">The label on a support card (<c>Puedes decir</c>).</param>
 /// <param name="ListenChip">The audio-only chip (<c>Escuchar la frase</c>).</param>
-/// <param name="KeyWordsHeading">The heading over the key-word cards (<c>Palabras nuevas</c>).</param>
+/// <param name="KeyWordsHeading">Legacy bundle text retained by the grammar export.</param>
 public sealed record SupportWords(string CardTag, string ListenChip, string KeyWordsHeading);
 
 /// <summary>The obligation, <c>tener que</c> + infinitive (V21b, the book's column «must»): the verb and the word that joins it to the infinitive.</summary>

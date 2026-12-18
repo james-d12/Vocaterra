@@ -32,7 +32,7 @@ public interface IAudioOutput : IDisposable
 /// <summary>
 /// The NPC voices of S9: plays the pre-rendered WAV of an NPC line (the bundle's <c>speech/</c> folder, read through the core's
 /// <see cref="StaticLineStore"/>) when the panel shows it, and the slow file for <c>Más despacio</c>. A turn's lines play one after the other;
-/// a new utterance (a turn, the opening, <c>Repetir</c>, a word card) replaces what plays.
+/// a new utterance (a turn, the opening, <c>Repetir</c>) replaces what plays.
 /// </summary>
 /// <remarks>
 /// <b>Degradation.</b> <c>--mute</c> plays nothing. Without a sound device the first start fails, the voice logs <c>no audio device</c> once and

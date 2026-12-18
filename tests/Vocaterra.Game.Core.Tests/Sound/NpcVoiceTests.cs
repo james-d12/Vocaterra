@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Language.Speech;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
@@ -72,7 +71,7 @@ public sealed class NpcVoiceTests
     }
 
     [Fact]
-    public void WordCardsSayTheirNounInTheGuidesVoice()
+    public void JournalNounsPlayInTheGuidesVoice()
     {
         var logs = new List<string>();
         var voice = Voice(new FakeOutput(), logs, muted: false);
@@ -190,10 +189,8 @@ public sealed class NpcVoiceTests
     }
 
     [Fact]
-    public void TheShopkeepersKeyWordsPlayInHisVoiceOneAfterTheOtherAndHisQuestionFollows()
+    public void AppendedRecordingsPlayInOrderWithoutCuttingEachOtherOff()
     {
-        // #36: the key-word cards («el agua», «el pan») are queued as he opens the talk and his question after them (VoxelGame appends the opening that waited for the
-        // cards): each clip starts when the one before has ended, in his voice, none dropped.
         var output = new FakeOutput();
         var logs = new List<string>();
         var voice = Voice(output, logs, muted: false);
@@ -216,14 +213,11 @@ public sealed class NpcVoiceTests
     }
 
     [Fact]
-    public void TheCardOfAnItemAnNpcHandsOverWaitsForHisWholeTurn()
+    public void AnItemHandOverPlaysOnlyTheNpcsLines()
     {
-        // #53: «Quiero agua» -> «Toma la botella. El agua está en el río.» and «¿Quieres pan?», and the bottle's first card in the same frame. The card replaced
-        // the queue, so the first line was cut off and the question never played; it now follows the turn.
         var session = TestGame.NewSession();
         Stage.TeleportToNpc(session, NpcService.ShopkeeperAgent);
-        _ = session.OpenTalk(NpcService.ShopkeeperAgent, teachKeyWords: true);
-        session.FinishKeyWords();
+        _ = session.OpenTalk(NpcService.ShopkeeperAgent);
         var output = new FakeOutput();
         var logs = new List<string>();
         var voice = Voice(output, logs, muted: false);
@@ -231,7 +225,6 @@ public sealed class NpcVoiceTests
 
         var turn = session.Say("quiero agua, por favor");
         voice.Say(turn.Npc, turn.GuideLines);
-        new WordCardPresenter(session, new WordCardQueue(), sound, voice).AfterTick([]);
         for (var i = 0; i < 3; i++)
         {
             output.Finish();
@@ -240,9 +233,9 @@ public sealed class NpcVoiceTests
 
         Assert.Equal(2, turn.GuideLines.Count);
         var played = Played(logs);
-        Assert.Equal(3, played.Length);
+        Assert.Equal(2, played.Length);
         Assert.StartsWith("shopkeeper.give.", played[0], StringComparison.Ordinal);
-        Assert.Equal(["shopkeeper.offer.1", "card.botella"], played[1..]);
+        Assert.Equal(["shopkeeper.offer.1"], played[1..]);
         Assert.Equal(0, output.Stops);
         Assert.DoesNotContain(logs, static line => line.StartsWith("voice: cut off", StringComparison.Ordinal));
         Assert.False(voice.Busy);

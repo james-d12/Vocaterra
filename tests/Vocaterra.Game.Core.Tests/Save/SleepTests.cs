@@ -72,8 +72,6 @@ public sealed class SleepTests
         Assert.Equal(loaded.Retries.Asked, slept.Retries.Asked);
         Assert.Equal(loaded.Tips.Current, slept.Tips.Current);
         Assert.Equal(loaded.CurrentNpc, slept.CurrentNpc);
-        Assert.Equal(loaded.KeyWordCards, slept.KeyWordCards);
-        Assert.Equal(loaded.TakeWordCards(), slept.TakeWordCards());
         Assert.Equal(loaded.TakeHints(), slept.TakeHints());
         Assert.Equal(loaded.Migration, slept.Migration);
         Assert.Equal(loaded.SkippedTo, slept.SkippedTo);

@@ -9,27 +9,6 @@ using Vocaterra.Game.Core.Session;
 
 namespace Vocaterra.Game.Core.Dialogue;
 
-/// <summary>An action inside the collapsible "Puedes decir" suggestions drawer (ON03).</summary>
-public enum SuggestionActionKind
-{
-    /// <summary>Expand or fold the suggestions list.</summary>
-    Toggle,
-
-    /// <summary>Play one suggestion at normal speed in the current NPC's voice.</summary>
-    PlayNormal,
-
-    /// <summary>Play one suggestion at slow speed in the current NPC's voice.</summary>
-    PlaySlow,
-
-    /// <summary>Toggle favourite on one suggestion (earns no speaking credit).</summary>
-    ToggleFavourite,
-}
-
-/// <summary>A hit-tested action in the collapsible suggestions drawer (ON03).</summary>
-/// <param name="Kind">Which button was hit.</param>
-/// <param name="PhraseId">The target phrase id, or <see langword="null"/> for <see cref="SuggestionActionKind.Toggle"/>.</param>
-public sealed record SuggestionHit(SuggestionActionKind Kind, string? PhraseId = null);
-
 /// <summary>
 /// The dialogue panel as plain state, with no engine type: whether it is open, the text box, the lines shown so far and a request to send.
 /// The panel layer draws it and the game feeds it keys; keeping it here makes the typing, the focus and the turn flow testable without a window.
@@ -52,6 +31,7 @@ public sealed class DialogueModel
     private readonly NpcRoster _npcs;
     private readonly LocaleText _ui;
     private int _cancelled;
+    private int _visitStart;
 
     /// <summary>The text of the hint line that offers typing (the watchdog, or two uncertain recognitions in a row): <c>¿Escribes?</c> (<c>game/words.json</c>).</summary>
     public string TypeOfferText => _words.TypeOffer;
@@ -144,44 +124,6 @@ public sealed class DialogueModel
     /// <summary>The heard line as the panel shows it, in the support language (<see cref="HeardLine.Text"/>), or <see langword="null"/>.</summary>
     public string? HeardText => Heard?.Text(_ui);
 
-    /// <summary>Whether the collapsible "Puedes decir" suggestions list is currently expanded (ON03; folded by default).</summary>
-    public bool SuggestionsExpanded { get; private set; }
-
-    /// <summary>Selected suggestion index when the suggestions list is expanded (ON03).</summary>
-    public int SelectedSuggestionIndex { get; private set; }
-
-    /// <summary>Folds or expands the "Puedes decir" suggestions list (ON03).</summary>
-    public void ToggleSuggestions()
-    {
-        SuggestionsExpanded = !SuggestionsExpanded;
-        if (!SuggestionsExpanded)
-        {
-            SelectedSuggestionIndex = 0;
-        }
-    }
-
-    /// <summary>Explicitly sets whether the "Puedes decir" suggestions list is expanded (ON03).</summary>
-    public void SetSuggestionsExpanded(bool expanded)
-    {
-        SuggestionsExpanded = expanded;
-        if (!expanded)
-        {
-            SelectedSuggestionIndex = 0;
-        }
-    }
-
-    /// <summary>Moves keyboard selection across visible suggestions when expanded (ON03).</summary>
-    public void MoveSuggestion(int delta, int count)
-    {
-        if (count <= 0)
-        {
-            SelectedSuggestionIndex = 0;
-            return;
-        }
-
-        SelectedSuggestionIndex = Math.Clamp(SelectedSuggestionIndex + delta, 0, count - 1);
-    }
-
     /// <summary>
     /// Whether the older lines show (U02): the panel starts each opening on the current exchange only, and the expand key (<see cref="ToggleExpanded"/>) shows the rest
     /// of the page (<see cref="MaxLines"/> lines). The book's "What I said" keeps the whole history either way.
@@ -228,13 +170,13 @@ public sealed class DialogueModel
 
     /// <summary>
     /// The index in <see cref="Lines"/> where the current exchange starts: the learner's last line (the lines before it, the prompt it answered included, are the older
-    /// lines), or 0 while the learner has said nothing yet.
+    /// lines), or the start of this visit until the learner speaks.
     /// </summary>
     public int ExchangeStart
     {
         get
         {
-            for (var i = _lines.Count - 1; i >= 0; i--)
+            for (var i = _lines.Count - 1; i >= _visitStart; i--)
             {
                 if (_lines[i].Speaker is DialogueSpeaker.Player or DialogueSpeaker.PlayerSpoken)
                 {
@@ -242,7 +184,7 @@ public sealed class DialogueModel
                 }
             }
 
-            return 0;
+            return _visitStart;
         }
     }
 
@@ -250,7 +192,7 @@ public sealed class DialogueModel
     public int HiddenLineCount => Expanded ? 0 : ExchangeStart;
 
     /// <summary>
-    /// The rows the panel shows (U02). Expanded: every line, as they are. Collapsed: the current exchange, that is the learner's last line, the NPC's lines after it and
+    /// The rows the panel shows (U02). Expanded: the transcript without routine success messages. Collapsed: the current exchange, that is the learner's last line, the NPC's lines after it and
     /// the one <see cref="CoachingLine"/> in place of the correction, accent and plain-English feedback stack (those stay in <see cref="Lines"/>); the developer's verdict note
     /// only when <see cref="ShowVerdictNotes"/>. <see cref="PanelRow.Index"/> is the line's index in <see cref="Lines"/>, or -1 for the coaching line.
     /// </summary>
@@ -259,8 +201,16 @@ public sealed class DialogueModel
         var rows = new List<PanelRow>();
         if (Expanded)
         {
+            // Keep the saved transcript intact. Filter before measuring scroll offsets
+            // so one scroll step always moves through a visible entry.
+            var praise = _locale?.Text("feedback.outcome.understood", ("npc", _locale.NpcName(Npc)));
             for (var i = 0; i < _lines.Count; i++)
             {
+                if (_lines[i].Speaker == DialogueSpeaker.English && _lines[i].Text == praise)
+                {
+                    continue;
+                }
+
                 rows.Add(new PanelRow(i, _lines[i]));
             }
 
@@ -277,10 +227,17 @@ public sealed class DialogueModel
                 continue;
             }
 
+            // The numbered buttons already list the repair phrases. The spoken
+            // version stays in the transcript for replay and history.
+            if (Choices.Count > 0 && line.Speaker == DialogueSpeaker.Guide && line.Text == LastTurn?.Repair)
+            {
+                continue;
+            }
+
             rows.Add(new PanelRow(i, line));
         }
 
-        if (CoachingLine is { } coaching)
+        if (CoachingLine is { } coaching && (Choices.Count == 0 || LastTurn is { Uncertain: true }))
         {
             rows.Add(new PanelRow(-1, new DialogueLine(DialogueSpeaker.Coaching, coaching)));
         }
@@ -302,6 +259,19 @@ public sealed class DialogueModel
 
     /// <summary>The simulation tick until which <see cref="HighlightedLine"/> is drawn highlighted.</summary>
     public long HighlightUntilTick { get; private set; }
+
+    private SpeechAction? _pressedAction;
+    private long _pressedAt;
+
+    internal void Flash(SpeechAction action, long tick)
+    {
+        _pressedAction = action;
+        _pressedAt = tick;
+    }
+
+    /// <summary>A short acknowledgement for a successful keyboard or mouse action, in simulation ticks.</summary>
+    public bool Flashing(SpeechAction action, long tick) =>
+        IsOpen && action == _pressedAction && tick - _pressedAt is >= 0 and < 15;
 
     /// <summary>Whether the push-to-talk key is held and the microphone is recording: the panel shows "Listening…".</summary>
     public bool Listening { get; set; }
@@ -350,9 +320,7 @@ public sealed class DialogueModel
     }
 
     /// <summary>
-    /// Opens the panel on an NPC (S6) and gives it the keyboard. The NPC's lines are added when they came from a core host turn or delivery (every time) or
-    /// when it is the first talk with this NPC or the page is empty (the prompt's text); each NPC keeps its own page (U06), so a talk with another NPC than the last shows that NPC's earlier lines. The guide's review
-    /// question, when she asks one, follows her opening.
+    /// Start the live exchange with the same opening the voice plays. Older visits remain on the NPC's history page.
     /// </summary>
     /// <param name="opening">What the NPC says first (<c>GuideSession.OpenTalk</c>).</param>
     /// <param name="displayName">The NPC's name as the title shows it.</param>
@@ -374,13 +342,19 @@ public sealed class DialogueModel
         Sent.Clear(); // a new conversation: Up brings back only its own lines
         Mode = PanelMode.Buttons;
         _focus.TextEntryActive = true;
-        var first = _opened.Add(opening.Npc);
-        if (opening.HostTurn || opening.Delivered || first || _lines.Count == 0)
+        _opened.Add(opening.Npc);
+        BeginExchange();
+
+        // Reuse an unchanged greeting on an immediate reopen. A different prompt or a
+        // player turn since that greeting must never suppress the newly spoken line.
+        if (!opening.HostTurn && !opening.Delivered && opening.Lines.Count == 1 &&
+            _lines.LastOrDefault() is { Speaker: DialogueSpeaker.Guide } last && last.Text == opening.Lines[0])
         {
-            foreach (var line in opening.Lines)
-            {
-                Add(DialogueSpeaker.Guide, line);
-            }
+            _visitStart--;
+        }
+        else
+        {
+            AddOpening(opening);
         }
 
         if (englishNote is not null)
@@ -395,7 +369,7 @@ public sealed class DialogueModel
     }
 
     /// <summary>
-    /// Adds the lines of an opening that came after the panel was opened (S8: the shopkeeper's first question follows the key-word cards by itself).
+    /// Adds the lines of an opening that came after the panel was opened after a handover.
     /// Does nothing when the panel is closed.
     /// </summary>
     /// <param name="opening">What the NPC says now.</param>
@@ -443,6 +417,19 @@ public sealed class DialogueModel
         }
     }
 
+    // Advancing a lesson manually starts a fresh exchange while retaining the transcript.
+    internal void BeginExchange()
+    {
+        _visitStart = _lines.Count;
+        Heard = null;
+        Choices = [];
+        CoachingLine = null;
+        HighlightedLine = -1;
+        UncertainStreak = 0;
+        Expanded = false;
+        ScrollBack = 0;
+    }
+
     // A talk with another NPC than the last one switches to that NPC's page; what belongs to the last exchange resets.
     private void SwitchTo(string npc, string displayName)
     {
@@ -461,10 +448,10 @@ public sealed class DialogueModel
             _pages[npc] = page;
         }
 
+        _pressedAction = null;
         _lines = page;
+        _visitStart = 0;
         Expanded = false; // each opening starts on the current exchange only (U02)
-        SuggestionsExpanded = false; // ON03: suggestions start folded so the conversation stays clean
-        SelectedSuggestionIndex = 0;
         Npc = npc;
         NpcName = displayName;
     }
@@ -507,8 +494,6 @@ public sealed class DialogueModel
         PendingSpeech = null;
         PendingListenSeconds = null;
         Listening = false;
-        SuggestionsExpanded = false;
-        SelectedSuggestionIndex = 0;
         _focus.TextEntryActive = false;
     }
 
@@ -696,7 +681,11 @@ public sealed class DialogueModel
         TypingOffered = false;
         if (applied.Turn is not { } turn)
         {
-            Add(DialogueSpeaker.Hint, applied.Outcome.Problem ?? _ui.Ui("turnNotChecked"));
+            var problem = applied.Outcome.Problem ?? _ui.Ui("turnNotChecked");
+            if (_lines.Count <= _visitStart || _lines[^1].Speaker != DialogueSpeaker.Hint || _lines[^1].Text != problem)
+            {
+                Add(DialogueSpeaker.Hint, problem);
+            }
             return null;
         }
 
@@ -745,6 +734,7 @@ public sealed class DialogueModel
     private void Show(GuideTurn turn, double milliseconds)
     {
         LastTurn = turn;
+        Expanded = false;
         ScrollBack = 0;
         CoachingLine = CoachingFor(turn);
         LastTurnMilliseconds = milliseconds;
@@ -849,6 +839,7 @@ public sealed class DialogueModel
         {
             var dropped = _lines.Count - MaxLines;
             _lines.RemoveRange(0, dropped);
+            _visitStart = Math.Max(0, _visitStart - dropped);
             HighlightedLine = HighlightedLine < dropped ? -1 : HighlightedLine - dropped;
         }
     }

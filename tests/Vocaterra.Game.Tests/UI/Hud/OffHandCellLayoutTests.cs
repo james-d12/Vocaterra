@@ -51,61 +51,15 @@ public sealed class OffHandCellLayoutTests(ITestOutputHelper output)
         var hotbar = HotbarLayer.BoxFor(width, height);
         var spanish = TestGame.Data.Words.HudLine("need.thirst.4")!;
         var english = TestGame.Data.Locale.Text("need.thirst.4");
-        var beside = 0;
-
-        foreach (var icons in new[] { 0, 3, 4 })
-        {
-            foreach (var stamina in new[] { false, true })
-            {
-                foreach (var withLine in new[] { false, true })
-                {
-                    var boxes = NeedsHudLayout.Place(width, height, icons, stamina, withLine ? spanish : null, withLine ? english : null, Small, offHand: true);
-                    var parts = new List<PixelBox> { boxes.Block, boxes.Health };
-                    parts.AddRange(boxes.Icons);
-                    if (boxes.Stamina is { } staminaBar)
-                    {
-                        parts.Add(staminaBar);
-                    }
-
-                    if (boxes.Line is { } line)
-                    {
-                        parts.Add(line);
-                    }
-
-                    beside += boxes.Beside ? 1 : 0;
-                    Assert.All(parts, part =>
-                    {
-                        Assert.True(Apart(part, cell), $"{part} overlaps the off-hand cell {cell} on {width}x{height}");
-                        Assert.True(Apart(part, hotbar), $"{part} overlaps the hotbar {hotbar} on {width}x{height}");
-                        Assert.True(part.X >= 0, $"{part} leaves the canvas");
-                    });
-
-                    var raise = BreathHudLayout.RaiseAbove(width, height, boxes);
-                    Assert.All(BreathHudLayout.Bubbles(width, height, raise), bubble => Assert.True(Apart(bubble, cell), $"a bubble overlaps the off-hand cell on {width}x{height}"));
-                }
-            }
-        }
-
-        output.WriteLine($"{width}x{height}: cell {cell}, hotbar {hotbar}, block beside the hotbar in {beside} of 12 placements");
-    }
-
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void Given_NoOffHandItem_When_TheNeedsHudIsPlaced_Then_ItIsExactlyWhereItWasBeforeTheCellExisted(int windowWidth, int windowHeight, int scale)
-    {
-        var (width, height) = UiScale.Canvas(scale, windowWidth, windowHeight);
-
-        var without = NeedsHudLayout.Place(width, height, 3, true, "Tengo sed.", "I'm thirsty.", Small);
-        var explicitFalse = NeedsHudLayout.Place(width, height, 3, true, "Tengo sed.", "I'm thirsty.", Small, offHand: false);
-
-        Assert.Equal(without.Block, explicitFalse.Block);
-        Assert.Equal(without.Health, explicitFalse.Health);
-        Assert.Equal(without.Line, explicitFalse.Line);
-        Assert.Equal(without.Beside, explicitFalse.Beside);
-        var hotbar = HotbarLayer.BoxFor(width, height);
-        var besideBefore = hotbar.X - NeedsHudLayout.Spacing - NeedsHudLayout.BarWidth >= HudLayout.Margin; // the rule as it was before the cell
-        Assert.Equal(besideBefore, without.Beside);
-        Assert.Equal(besideBefore ? hotbar.X - NeedsHudLayout.Spacing - NeedsHudLayout.BarWidth : hotbar.X, without.Block.X);
+        var needs = NeedsHudLayout.Place(width, height, spanish, english, Small, offHand: true);
+        Assert.True(Apart(needs.Block, cell) && Apart(needs.Block, hotbar));
+        Assert.True(Apart(needs.Line!.Value, cell) && Apart(needs.Line.Value, hotbar));
+        Assert.Equal(hotbar.Right, needs.Block.Right);
+        Assert.True(needs.Centre.Width >= 108);
+        var raise = BreathHudLayout.RaiseAbove(width, height, needs);
+        Assert.All(BreathHudLayout.Bubbles(width, height, raise), bubble =>
+            Assert.True(Apart(bubble, cell) && Apart(bubble, needs.Block) && Apart(bubble, needs.Line.Value)));
+        output.WriteLine($"{width}x{height}: cell {cell}, hotbar {hotbar}, needs {needs.Block}");
     }
 
     [Theory]

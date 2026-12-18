@@ -103,8 +103,7 @@ public sealed class LessonReplayTests
     private static void Talk(VoxelSession session, string npc)
     {
         Stage.TeleportToNpc(session, npc);
-        _ = session.OpenTalk(npc, teachKeyWords: true);
-        session.FinishKeyWords();
+        _ = session.OpenTalk(npc);
         _ = session.TakeOpening();
     }
 }

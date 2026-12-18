@@ -28,7 +28,7 @@ public sealed partial record LaunchOptions
         + "  --speak <line>          synthesize the line with Kokoro and say it to the NPC the dialogue is open on as if spoken (Vosk hears it); a step\n"
         + "  --wav <file>            say a recorded WAV file to the NPC the dialogue is open on (16-bit PCM, any rate); a step\n"
         + "  --leave                 close the dialogue (walking on or talking to another NPC closes it too); a step\n"
-        + "  --wait <seconds>        let the game run this many seconds (60 ticks each) before the next step, for example to see the stall's question after the key words; a step\n"
+        + "  --wait <seconds>        let the game run this many seconds (60 ticks each) before the next step; a step\n"
         + "  --skip <seconds>        move the stored time on this many seconds without waiting (the demo of the spacing gaps and of the guide's review); a step\n"
         + "  --shot <path.png>       save the screen at this point of the script and go on (the final --screenshot is saved when the script is done); a step\n"
         + "  --lesson <id>           start the lesson (the guide's is `first-words`) at the NPC it is attached to: walk up, open the dialogue and begin it; a step (S16)\n"
@@ -116,7 +116,7 @@ public sealed partial record LaunchOptions
         + "  --menu                  open the menu (Esc) once the steps are done\n"
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
-        + "  --settings-tab <id>     open the settings page on this tab: sound, graphics, distance, interface, gameplay, speech or testing (with --settings, or --title-page settings; Q06)\n"
+        + "  --settings-tab <id>     open the settings page on this tab: sound, graphics, distance, interface, language, gameplay, speech or testing (with --settings, or --title-page settings; Q06)\n"
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
         + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. A run a person starts opens it by itself, whatever else it is given: --seed, --world and --terrain fill in the New game page,\n"
         + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"
@@ -195,6 +195,6 @@ public sealed partial record LaunchOptions
         + "Push-to-talk: hold V or Space while the dialogue is open, or hold V with the crosshair on an NPC to open it and listen. In the dialogue: R repeat,\n"
         + "  S slower, H help, N \"no sé\", W or Tab type (Tab or Esc back to the buttons), 1 to 3 pick an offered choice, Esc cancels a turn that is thinking, then closes.\n"
         + "F8 reports a bug or asks for a feature: a Markdown file and a screenshot in the session folder (Ctrl+Enter saves, Esc cancels).\n"
-        + "Esc opens the menu; its Controls page lists every key. In a lesson at the guide: L starts it, Enter continues, K skips the step, H helps, 1 to 4 pick an answer.\n";
+        + "Esc opens the menu. Its Controls page lists every key. Say Sí to accept a class or No, gracias to decline. Enter continues, K skips a step, H helps and 1 to 4 pick an answer.\n";
 
 }

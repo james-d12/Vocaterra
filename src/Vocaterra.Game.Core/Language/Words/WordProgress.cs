@@ -138,6 +138,9 @@ public sealed record WordRecord(
     int LastCreditedSession = 0,
     int Lapses = 0)
 {
+    /// <summary>Found in the world. Persisted through the existing Carded list.</summary>
+    public bool Discovered { get; init; }
+
     /// <summary>Whether the learner has used it correctly in three turns.</summary>
     public bool Known => CreditUnits >= WordProgress.UnitsToKnow;
 
@@ -153,8 +156,8 @@ public sealed record WordRecord(
     /// <summary>The colour of the noun's objects: 0 to 1, in sixths at half credit and thirds at full credit.</summary>
     public double Saturation => Math.Min(1.0, CreditUnits / (double)WordProgress.UnitsToKnow);
 
-    /// <summary>Whether the learner has seen the word at all (heard, read, said).</summary>
-    public bool Seen => Heard > 0 || Read > 0 || Spoken > 0;
+    /// <summary>Whether the learner has encountered the noun in the world or in language.</summary>
+    public bool Seen => Discovered || Heard > 0 || Read > 0 || Spoken > 0;
 
     /// <summary>The stage the counts give.</summary>
     public WordStage Stage => Known ? WordStage.Known : CreditUnits > 0 ? WordStage.Learning : Seen ? WordStage.Encountered : WordStage.Unseen;
@@ -294,10 +297,21 @@ public sealed class WordProgress
         Update(lemma, record => record with { Read = record.Read + 1 });
     }
 
-    /// <summary>
-    /// Records that the learner has heard a noun's word outside a guide turn, for example on its word card the first time it is picked up
-    /// (counted as heard, never as a use).
-    /// </summary>
+    /// <summary>Unlock a journal entry without claiming the player read or heard the word.</summary>
+    internal void Discover(string lemma)
+    {
+        if (_catalog.ForLemma(lemma) is null)
+        {
+            throw new ArgumentException($"'{lemma}' is not a catalogue noun.", nameof(lemma));
+        }
+
+        if (!RecordOf(lemma).Discovered)
+        {
+            Update(lemma, static record => record with { Discovered = true });
+        }
+    }
+
+    /// <summary>Records a noun heard outside a guide turn.</summary>
     /// <param name="lemma">A catalogue noun; any other lemma is ignored.</param>
     public void MarkHeard(string lemma)
     {

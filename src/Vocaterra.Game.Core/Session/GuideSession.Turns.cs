@@ -22,7 +22,6 @@ public abstract partial class GuideSession
     public GuideTurn Say(string line, GuideCell? cursor = null)
     {
         ArgumentNullException.ThrowIfNull(line);
-        FinishKeyWords();
         var review = Review;
         var phraseReview = PhraseReview;
         var support = Support.Snapshot();

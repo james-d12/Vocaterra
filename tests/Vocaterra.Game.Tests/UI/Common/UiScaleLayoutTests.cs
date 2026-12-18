@@ -18,7 +18,6 @@ using Vocaterra.Game.UI.Crafting;
 using Vocaterra.Game.UI.Dialogue;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
-using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Menu;
 using Vocaterra.Game.UI.Report;
 using Xunit.Abstractions;
@@ -132,20 +131,25 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         {
             foreach (var choices in new[] { Array.Empty<string>(), ["agua por favor", "ayuda", "ayuda por favor"] })
             {
-                foreach (var hints in new[] { DialoguePanel.KeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), DialoguePanel.SpeechOffKeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), DialoguePanel.SpeechOffButtonHints(RouteScene.Shipped.Locale) })
+                foreach (var unavailable in new[] { false, true })
                 {
-                    var layout = new DialogueLayout(canvas.Width, canvas.Height, Small, choices, SpeechButtons.For(RouteScene.Shipped.Words.Buttons), typing, static b => $"{b.Text} ({English.Value.ButtonSupport(SpeechButtons.KeyOf(b.Action)!)})", hints);
+                    var hints = DialoguePanel.HintsFor(English.Value, RouteScene.Shipped.Words.Typing, typing, unavailable);
+                    var layout = new DialogueLayout(canvas.Width, canvas.Height, Small, choices, typing ? [] : SpeechButtons.For(RouteScene.Shipped.Words.Buttons),
+                        typing, b => DialoguePanel.ShortcutLabel(English.Value, b), hints, speechUnavailable: unavailable);
                     var where = $"{windowWidth}x{windowHeight} at {scale}%, typing {typing}, {choices.Length} choices";
                     Assert.True(Inside(layout.Panel, window), $"{where}: the panel is outside the canvas");
 
                     var pieces = new List<(string Name, PixelBox Box)>();
-                    pieces.Add(("header", new PixelBox(layout.Panel.X + DialogueLayout.Padding, layout.Panel.Y + 8, layout.InnerWidth, DialogueLayout.LineHeight)));
-                    if (layout.LinesBottom > layout.LinesTop)
+                    if (layout.SpeakBox is { } speak)
                     {
-                        pieces.Add(("lines", new PixelBox(layout.Panel.X + DialogueLayout.Padding, layout.LinesTop, layout.InnerWidth, layout.LinesBottom - layout.LinesTop)));
+                        pieces.Add(("speak", speak));
                     }
 
-                    pieces.Add(("heard", new PixelBox(layout.Panel.X + DialogueLayout.Padding, layout.HeardY, layout.InnerWidth, DialogueLayout.LineHeight)));
+                    if (layout.CloseBox is { } close)
+                    {
+                        pieces.Add(("close", close));
+                    }
+
                     pieces.AddRange(layout.Buttons.Select(b => ($"button {b.Action}", b.Box)));
                     pieces.AddRange(layout.Choices.Select(c => ($"choice {c.Action}", c.Box)));
                     if (layout.InputBox is { } input)
@@ -172,7 +176,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
                         }
                     }
 
-                    Assert.True(layout.LinesBottom >= layout.LinesTop, $"{where}: the lines area is upside down");
+                    Assert.True(layout.Panel.Y >= DialogueLayout.LineHeight);
                     combos++;
                 }
             }
@@ -181,22 +185,10 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         output.WriteLine($"{windowWidth}x{windowHeight} at {scale}% (canvas {canvas.Width} x {canvas.Height}): {combos} panel states laid out; compact {DialogueLayout.IsCompact(canvas.Height)}");
     }
 
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void ThePlainPanelKeepsRoomForAtLeastOneLineOfConversationAtEveryScale(int windowWidth, int windowHeight, int scale)
-    {
-        var canvas = Canvas(windowWidth, windowHeight, scale);
-        var layout = new DialogueLayout(canvas.Width, canvas.Height, Small, [], SpeechButtons.For(RouteScene.Shipped.Words.Buttons), typing: false, static b => $"{b.Text} ({English.Value.ButtonSupport(SpeechButtons.KeyOf(b.Action)!)})", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale));
-
-        Assert.True(layout.LinesBottom - layout.LinesTop >= DialogueLayout.LineHeight, $"{canvas.Width}x{canvas.Height}: {layout.LinesBottom - layout.LinesTop} px for the conversation");
-    }
-
-    // ---- The lesson strip, the bubble, the cards and the beacon's label: the conversation screen.
-
     private static LessonView Step(LessonStepType type, string english, string? spanish, string? hint = null, bool canContinue = true, IReadOnlyList<string>? options = null) =>
         new("sample", "A first hello", 4, 37, type, "Listen", english, spanish, null, hint, options ?? [], -1, canContinue, false, false, []);
 
-    private static IReadOnlyList<LessonView> StripCases()
+    private static IReadOnlyList<LessonView> LessonCases()
     {
         // Every step of the shipped lessons, with its text from the locale (C03).
         var views = new List<LessonView>();
@@ -218,209 +210,30 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void TheLessonStripStandsUnderThePanelInsideTheCanvasWithItsButtonsAndAllItsEnglishAtEveryScale(int windowWidth, int windowHeight, int scale)
+    public void TheInlineLessonPagesKeepAllTheInstructionsAtEveryScale(int windowWidth, int windowHeight, int scale)
     {
-        var canvas = Canvas(windowWidth, windowHeight, scale);
-        var window = Whole(canvas);
-        var panel = DialogueLayout.PanelBox(canvas.Width, canvas.Height);
-        var steps = StripCases();
-        var checkedSteps = 0;
-        var paged = 0;
-        foreach (var view in steps)
+        var (width, height) = Canvas(windowWidth, windowHeight, scale);
+        var inner = DialogueLayout.ContentWidth(width, height);
+        var compact = DialogueLayout.IsCompact(height);
+        foreach (var view in LessonCases())
         {
-            var layout = LessonStripLayout.For(English.Value, view, null, canvas.Width, canvas.Height, panel.Y, Small, Large)!;
-            var where = $"{canvas.Width}x{canvas.Height} step '{view.English[..Math.Min(30, view.English.Length)]}'";
-            Assert.True(Inside(layout.Box, window), $"{where}: the strip {layout.Box} is outside the canvas");
-            Assert.True(layout.Box.Y >= LessonStripLayout.MinTop, $"{where}: the strip starts at {layout.Box.Y}");
-            Assert.True(layout.Box.Bottom <= panel.Y, $"{where}: the strip ends at {layout.Box.Bottom}, past the panel at {panel.Y}");
-            Assert.True(Apart(layout.Box, panel));
-            var inner = layout.Box.Width - (2 * layout.Pad);
-            foreach (var row in layout.EnglishRows)
+            var expected = TextWrap.Wrap(view.English, inner, Small);
+            var shown = new List<string>();
+            var page = 0;
+            do
             {
-                Assert.True(Small(row) <= inner, $"{where}: English row '{row}' ({Small(row)} px) is wider than the strip ({inner} px)");
-            }
-
-            foreach (var row in layout.SpanishRows)
-            {
-                Assert.True(Large(row) <= inner, $"{where}: Spanish row '{row}' ({Large(row)} px) is wider than the strip ({inner} px)");
-            }
-
-            foreach (var row in layout.HintRows)
-            {
-                Assert.True(Small(row) <= inner, $"{where}: hint row '{row}' ({Small(row)} px) is wider than the strip ({inner} px)");
-            }
-
-
-            var buttons = layout.Buttons;
-            foreach (var (action, box, _) in buttons)
-            {
-                Assert.True(Inside(box, layout.Box), $"{where}: button {action} {box} is outside the strip {layout.Box}");
-            }
-
-            for (var i = 0; i < buttons.Count; i++)
-            {
-                for (var j = i + 1; j < buttons.Count; j++)
+                var input = DialoguePanel.BuildInlineLesson(English.Value, view, null, inner, Small, page++, compact)!;
+                Assert.InRange(input.InstructionRows.Count, 0, compact ? 2 : 3);
+                shown.AddRange(input.InstructionRows);
+                if (shown.Count < expected.Count)
                 {
-                    Assert.True(Apart(buttons[i].Box, buttons[j].Box), $"{where}: button {buttons[i].Action} overlaps {buttons[j].Action}");
+                    Assert.Contains(input.Buttons, button => button.Action == LessonAction.More);
                 }
             }
+            while (shown.Count < expected.Count && page <= expected.Count);
 
-            // The text stands above the buttons.
-            var textBottom = layout.EnglishY + (layout.EnglishRows.Count * LessonStripLayout.LineHeight) + (layout.HintRows.Count * LessonStripLayout.LineHeight);
-            Assert.True(textBottom <= buttons.Min(static b => b.Box.Y), $"{where}: the text reaches {textBottom}, into the buttons at {buttons.Min(static b => b.Box.Y)}");
-
-            // No English is left out: the pages together are the whole text.
-            var wrapped = TextWrap.Wrap(DialoguePanel.SupportPrefix(RouteScene.Shipped.Locale) + view.English, inner, Small);
-            var all = new List<string>();
-            for (var page = 0; page < layout.EnglishPages; page++)
-            {
-                all.AddRange(LessonStripLayout.For(English.Value, view, null, canvas.Width, canvas.Height, panel.Y, Small, Large, page)!.EnglishRows);
-            }
-
-            Assert.Equal(wrapped, all);
-            if (layout.EnglishPages > 1)
-            {
-                paged++;
-                Assert.Contains(buttons, static b => b.Action == LessonAction.More);
-            }
-            else
-            {
-                Assert.DoesNotContain(buttons, static b => b.Action == LessonAction.More);
-            }
-
-            checkedSteps++;
+            Assert.Equal(expected, shown);
         }
-
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: {checkedSteps} steps laid out under the panel at y {panel.Y}, {paged} of them over more than one page of English");
-    }
-
-    [Fact]
-    public void ALongEnglishTextGoesOverPagesOnAShortCanvasAndNotOnATallOne()
-    {
-        var text = string.Join(' ', Enumerable.Repeat("a sentence of plain English", 10)); // 279 characters: three rows on a wide strip, five on a narrow one
-        var view = Step(LessonStepType.Explain, text, null);
-        var tall = Canvas(1280, 720, 100);
-        var short_ = Canvas(800, 600, 150);
-
-        var onTall = LessonStripLayout.For(English.Value, view, null, tall.Width, tall.Height, DialogueLayout.PanelBox(tall.Width, tall.Height).Y, Small, Large)!;
-        var onShort = LessonStripLayout.For(English.Value, view, null, short_.Width, short_.Height, DialogueLayout.PanelBox(short_.Width, short_.Height).Y, Small, Large)!;
-
-        Assert.Equal(1, onTall.EnglishPages);
-        Assert.True(onShort.EnglishPages > 1, "a 533 x 400 canvas has no room for it on one page");
-        Assert.Equal("[M] More (1/" + onShort.EnglishPages + ")", onShort.Buttons.Single(static b => b.Action == LessonAction.More).Text);
-        Assert.Equal(LessonAction.More, LessonActions.ForKey(LessonKey.M));
-        Assert.Equal("M", LessonActions.KeyLabel(LessonAction.More));
-        var wrapped = onShort.EnglishPages;
-        Assert.Equal(onShort.EnglishRows, LessonStripLayout.For(English.Value, view, null, short_.Width, short_.Height, DialogueLayout.PanelBox(short_.Width, short_.Height).Y, Small, Large, wrapped)!.EnglishRows); // the pages wrap round
-    }
-
-    private static readonly (double X, double Y)[] HeadSpots = [(0.5, 0.25), (0.2, 0.3), (0.8, 0.3), (0.5, 0.08), (0.05, 0.4), (0.95, 0.4)];
-
-    private static readonly ConversationCardRequest[] CardSets0 = [];
-
-    private static readonly ConversationCardRequest[] CardSets3 = [ConversationCards.NewWord, ConversationCards.Support, ConversationCards.Support];
-
-    private static readonly ConversationCardRequest[] CardSets5 = [ConversationCards.NewWord, ConversationCards.Support, ConversationCards.Support, ConversationCards.KeyWord(false), ConversationCards.KeyWord(false)];
-
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void TheConversationScreenKeepsTheStripTheBubbleTheCardsTheCalledAndThePanelApartAtEveryScale(int windowWidth, int windowHeight, int scale)
-    {
-        var canvas = Canvas(windowWidth, windowHeight, scale);
-        var window = Whole(canvas);
-        var panel = DialogueLayout.PanelBox(canvas.Width, canvas.Height);
-        var strips = new[]
-        {
-            Step(LessonStepType.Explain, "Luna tells you her name. “Me llamo” means “my name is”. You only need to understand this one, not say it.", "Me llamo Luna."),
-            Step(LessonStepType.Listen, "What does she say?", "Necesitamos agua.", "Listen again.", false, ["She asks for water", "She says goodbye", "She offers bread"]),
-            null,
-        };
-        var cases = 0;
-        foreach (var view in strips)
-        {
-            PixelBox? strip = view is null ? null : LessonStripLayout.For(English.Value, view, null, canvas.Width, canvas.Height, panel.Y, Small, Large)!.Box;
-            foreach (var spot in HeadSpots)
-            {
-                foreach (var cards in new[] { CardSets0, CardSets3, CardSets5 })
-                {
-                    var x = spot.X * canvas.Width;
-                    var y = spot.Y * canvas.Height;
-                    var head = ConversationCards.HeadRect(x, y, y + 110);
-                    var inset = DialogueBubble.Margin;
-                    if (strip is { } s)
-                    {
-                        inset = Math.Max(inset, s.Bottom + ConversationLayout.Gap);
-                    }
-
-                    var bubble = DialogueBubble.PlaceBetween(canvas.Width, canvas.Height, x, y, 340, 100, inset, panel.Y - ConversationLayout.Gap);
-                    PixelBox? bubbleBox = bubble is { } b ? new PixelBox(b.Box.X, b.Box.Y, b.Box.Width, b.Box.Height + DialogueBubble.TailHeight) : null;
-                    var hard = new List<PixelBox> { panel };
-                    if (strip is { } st)
-                    {
-                        hard.Add(st);
-                    }
-
-                    var label = Called.TryPlace(canvas.Width, canvas.Height, canvas.Width - 56, canvas.Height * 0.45, Small("campamento  111 blocks"), hard, [ConversationLayout.Union(head, bubbleBox)]);
-                    var extra = new List<PixelBox>();
-                    if (label is { } placedLabel)
-                    {
-                        extra.Add(placedLabel);
-                    }
-
-                    if (strip is { } st2)
-                    {
-                        extra.Add(st2);
-                    }
-
-                    var layout = ConversationLayout.Compute(canvas.Width, canvas.Height, head, bubbleBox, panel, cards, extra);
-                    var where = $"{canvas.Width}x{canvas.Height} head {spot} cards {cards.Length} strip {(strip is null ? "none" : "up")}";
-
-                    if (label is { } lb)
-                    {
-                        Assert.True(Inside(lb, window), $"{where}: the beacon label {lb} is outside the canvas");
-                        Assert.True(Apart(lb, panel), $"{where}: the beacon label overlaps the panel");
-                        Assert.True(strip is not { } sl || Apart(lb, sl), $"{where}: the beacon label overlaps the lesson strip");
-                    }
-
-                    if (strip is { } st3)
-                    {
-                        if (bubbleBox is { } bb)
-                        {
-                            Assert.True(Apart(bb, st3), $"{where}: the bubble overlaps the lesson strip");
-                        }
-                    }
-
-                    if (bubbleBox is { } bb2)
-                    {
-                        Assert.True(Inside(bb2, window), $"{where}: the bubble {bb2} is outside the canvas");
-                        Assert.True(Apart(bb2, panel), $"{where}: the bubble overlaps the panel");
-                    }
-
-                    var placed = layout.Cards.Where(static c => c.State != CardPresence.Hidden).ToList();
-                    foreach (var card in placed)
-                    {
-                        Assert.True(Inside(card.Box, window), $"{where}: a card {card.Box} is outside the canvas");
-                        Assert.True(Apart(card.Box, panel), $"{where}: a card overlaps the panel");
-                        Assert.True(Apart(card.Box, head), $"{where}: a card overlaps the head");
-                        Assert.True(label is not { } lc || Apart(card.Box, lc), $"{where}: a card overlaps the beacon label");
-                        Assert.True(bubbleBox is not { } bbx || Apart(card.Box, bbx), $"{where}: a card overlaps the bubble");
-                        Assert.True(strip is not { } sx || Apart(card.Box, sx), $"{where}: a card overlaps the lesson strip");
-                    }
-
-                    for (var i = 0; i < placed.Count; i++)
-                    {
-                        for (var j = i + 1; j < placed.Count; j++)
-                        {
-                            Assert.True(Apart(placed[i].Box, placed[j].Box), $"{where}: cards {i} and {j} overlap");
-                        }
-                    }
-
-                    cases++;
-                }
-            }
-        }
-
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: {cases} conversation screens composed");
     }
 
     // ---- The bubble's band.
@@ -790,7 +603,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             SetAutosaveOn = static _ => { },
             SaveNow = static () => { },
         };
-        var tabs = MenuRows.Tabs(new PlayerSettings(), hooks, new SpeechModelsPanel(new NoDownloads(), ui)); // with the Speech tab (G03), so the seven tabs and its rows are held to the same layout rules
+        var tabs = MenuRows.Tabs(new PlayerSettings(), hooks, new SpeechModelsPanel(new NoDownloads(), ui)); // with the Speech tab (G03), so all tabs and their rows are held to the same layout rules
 
         // The menu's font runs to about 7.3 px a character on the canvas (measured on an 800 x 600 window at 150 percent); a label or note that fits at 7.4 is not cut with an ellipsis.
         static double Width(string text) => text.Length * 7.4;
@@ -898,7 +711,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
     {
         var canvas = Canvas(windowWidth, windowHeight, scale);
         var window = Whole(canvas);
-        var panel = DialogueLayout.PanelBox(canvas.Width, canvas.Height);
+        var panel = new DialogueLayout(canvas.Width, canvas.Height, Small, [], SpeechButtons.For(RouteScene.Shipped.Words.Buttons), typing: false).Panel;
         var text = Small("campamento  111 blocks");
         foreach (var (ax, ay) in new[] { (0.0, 0.0), (canvas.Width * 1.0, canvas.Height * 1.0), (canvas.Width * 0.5, 4.0), (4.0, canvas.Height * 0.5), (canvas.Width - 4.0, canvas.Height * 0.9) })
         {

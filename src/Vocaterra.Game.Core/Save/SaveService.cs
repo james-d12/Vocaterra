@@ -37,7 +37,7 @@ public sealed class SaveService
     {
         if (!_session.CanSave)
         {
-            _log($"save: not written {why}: the guide is still thinking, or the key words are on show");
+            _log($"save: not written {why}: a turn or handover is still pending");
             return false;
         }
 

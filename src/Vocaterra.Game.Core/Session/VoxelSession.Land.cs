@@ -21,9 +21,6 @@ public sealed partial class VoxelSession
     /// <summary>The hint for a block refused on a road or the bridge (<c>ui.landRoad</c>).</summary>
     public const string LandRoadHint = "landRoad";
 
-    /// <summary>How near the player stands to a plot, in blocks, for the HUD line to show (Y10; the outline is drawn from a little farther).</summary>
-    public const int PlotHudReach = 24;
-
     // The ui keys of the stake's lines (content/locale/en/ui.json, Y10).
     private const string PlotVillageHint = "plotVillage";
     private const string PlotCampHint = "plotCamp";
@@ -155,33 +152,26 @@ public sealed partial class VoxelSession
         return use;
     }
 
-    /// <summary>
-    /// The HUD line of the plot (Y10): <c>Plot 10 × 10 · price 10 coins</c> for the pending plot, <c>Your land</c> for the owned one, while the player stands within <see cref="PlotHudReach"/>
-    /// blocks of the plot or holds the stake (the stake in hand shows the pending plot from anywhere); <see langword="null"/> when there is nothing to say.
-    /// </summary>
+    /// <summary>Show the plot's size and price or ownership only while the player holds the stake.</summary>
     public string? PlotHudLine()
     {
-        var feet = Simulation.Player.FeetBlock;
-        var holdsStake = !Simulation.SelectedStack.IsEmpty && Simulation.SelectedStack.Item == ItemId.Stake;
-        if (Land.Owned is { } owned && (holdsStake || Near(owned, feet.X, feet.Z)))
+        if (Simulation.SelectedStack is not { IsEmpty: false, Item: ItemId.Stake })
+        {
+            return null;
+        }
+
+        if (Land.Owned is not null)
         {
             return Locale.Ui(PlotHudOwnedKey);
         }
 
-        if (Land.Pending is { } pending && (holdsStake || Near(pending, feet.X, feet.Z)))
+        if (Land.Pending is { } pending)
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             return Locale.Ui(PlotHudKey, ("width", pending.Width.ToString(inv)), ("depth", pending.Depth.ToString(inv)), ("price", Land.Rules.PlotPrice.ToString(inv)));
         }
 
         return null;
-    }
-
-    private static bool Near(Plot plot, int x, int z)
-    {
-        var dx = Math.Max(Math.Max(plot.X - x, x - (plot.X + plot.Width - 1)), 0);
-        var dz = Math.Max(Math.Max(plot.Z - z, z - (plot.Z + plot.Depth - 1)), 0);
-        return (dx * dx) + (dz * dz) <= PlotHudReach * PlotHudReach;
     }
 
     /// <summary>The English line that says why a plot cannot be marked (Y10): a protection's own words (the village, the camp, the road), or the fault's (the meadows, water, a tree, the ground, the slope).</summary>

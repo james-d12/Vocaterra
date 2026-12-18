@@ -4,7 +4,7 @@ using Vocaterra.Game.Core.Needs;
 namespace Vocaterra.Game.Core.Menu;
 
 /// <summary>
-/// The settings page (Q06): a row of tabs, each its own short list of <see cref="MenuRow"/>s. Sound, Graphics, Distance, Interface and Gameplay hold what a player changes at runtime; Graphics ends with
+/// The settings page (Q06): a row of tabs, each its own short list of <see cref="MenuRow"/>s. Sound, Graphics, Distance, Interface, Language and Gameplay hold what a player changes at runtime; Graphics ends with
 /// a note on what needs a restart. The Testing tab holds the testing section: it is left out of a playtest (its tools would change what the playtest measures) and of the title (it needs a world); in
 /// every other run it is shown, labelled, and nothing in it is kept in the save.
 /// </summary>
@@ -71,6 +71,12 @@ public static class MenuRows
                     MenuRow.Subheading("headingMouse"),
                     MenuRow.Of(settings, SettingId.MouseSensitivity),
                     MenuRow.Of(settings, SettingId.InvertY),
+                ]),
+            new(
+                SettingsTab.Language,
+                [
+                    MenuRow.Of(settings, SettingId.EnglishTranslations),
+                    MenuRow.Note("translationNote"),
                 ]),
             new(
                 SettingsTab.Gameplay,

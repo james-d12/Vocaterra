@@ -133,11 +133,9 @@ Stats/            the player's stats (I03a): StatSheet (read-only sums and facto
   Containers/     moving items by hand (I02, under Items/): ISlotContainer (one address scheme, a container id and a slot index, with read, can-put and put), BagContainer, EquipmentContainer (its accept check is the equip rules) and TrashContainer, HeldStack (the cursor, also a container), SlotContainers (the registry the commands name by id), InventoryOps (the moves), MoveAction, MoveReason and MoveResult (the reasons), IQuickTarget
 Land/             where the player may build and where land is bought (Y09, D-game-32 (c)): LandData (game/land.json) and LandValidator, LandRules (a mask per column built once from the scene and the file: protected, eligible; `CheckPlot` reads the grid for water, trees, the ground on top and the slope and answers a PlotCheck: yes or a PlotFault), Plot, Protection (village, camp, road), LandRegister (the pending and the owned plot, and the IBuildRules hook the simulation asks: protected columns refuse any block but a torch, planks come back only on owned land) and LandSave (`systems.land`)
 Dialogue/         DialogueModel and its records, the speech buttons, TextWrap, the turn flow (TurnPump, SpeechActionRunner, SupportFrontend,
-                  TurnPresenter, GuideGreeting) and DialogueScreen (U06: the wheel scrolls the panel, `PanelScrollbar` computes the bar, `DialogueModel.Pages` keeps one page per NPC id)
-                  (U02: the panel's rows, `DialogueModel.PanelRows`: the current exchange from the learner's last line, the one `CoachingLine`
-                  in place of the correction, accent and English feedback stack, `Expanded` for the older lines; the lines themselves, and so
-                  the book's history, are unchanged. The lesson heading reaches the panel's header as `FrameView.LessonHeading` (beside the NPC's name, which is the panel's title at 32 px, 16 px when compact: `DialogueLayout.Header`, U05); the strip has
-                  no heading row, `LessonStripLayout.HeadingRow` = 0.)
+                  TurnPresenter, GuideGreeting) and DialogueScreen.
+                  DialogueModel keeps one transcript per NPC. PanelRows returns the current exchange or the expanded history.
+                  LessonFrontend provides the current step or offer for the same conversation.
 Language/         Book/ (the book's model, pages, tables, recordings, speakers, geometry and BookScreen; U07: a page is `BookLine`s of a `BookLineKind` (Section, Entry, Meta, Gap, Tiles, Detail), the list drops the details, which are the right page's block, and the layer reports the right page's speaker buttons to `BookModel.RightButtons` for the mouse), Checks/ (the battery's bank, plan,
                   grader, CheckScreen, CheckBattery and ICheckLog), Learner/, Lessons/ (LessonRunner, LessonFrontend, LessonActions),
                   Phrases/ (phrase progress, the support ladder, PhraseJournalRows), Speech/ (the evaluators, MicCheck, MicCheckModel,
@@ -157,7 +155,7 @@ Menu/             the menu (the menu issue): MenuScreen (pages, keys and mouse),
 Scripted/         the scripts' steps (ScriptStep, VoxelStep and their kinds), VoxelScript, ScenarioScript, CheckScript, ScreenshotGate, ShotRequest
 Session/          VoxelSession, GuideSession, TurnWorker, the objectives (ObjectiveBook reads game/session.json and game/objectives/), PlaytestEnd,
                   GuideApproach, SessionEnding, ObjectiveAnnouncer,
-                  WordCardPresenter, PlaytestFlow
+                  PlaytestFlow
 Simulation/       VoxelSimulation (the fixed 60 Hz tick: gathering, placing, crafting) and its commands, TickAccumulator, TurnWatchdog, the
                   observer pattern (ITickObserver, DelegateTickObserver), LiveVoxelInput, LookControl, WorldStepper
 Sound/            the mixer, the cues and their mapping, the ambient beds, the footsteps, the NPC voice, SoundFrame, SoundTickObserver,
@@ -198,15 +196,14 @@ UI/
   Hud/            HudLayers (ObjectiveLayer: the tracker, U01), HudLayout (TrackerRows, TipBlock, ObjectiveBox: the top of the HUD kept apart), HotbarLayer, ToastLayer, TipLayer, BeaconLabel, NeedsHudLayout, NeedsHudLayer, NeedIcons, ViewEffectsLayer, DeathScreenLayer (N05), VoxelLayers, VoxelDebugText
   Overlays/       LoadingLayer
   Menu/           MenuLayer (the menu's three pages), MenuLayout (their numbers; the settings tab bar from measured label widths, `MenuTabBar`: padding shrinks first, then the bar wraps, and its height comes out of the rows' room, Q06), MenuMetrics (the pointer's answers, Core's IMenuMetrics), ControlsPageLines and ControlsPageCache (the controls table wrapped)
-  Dialogue/       DialoguePanel, DialogueLayout, DialogueBubble, DialogueBubbleLayer, ConversationFrame, ConversationLayout, ConversationCards,
-                  VoxelTalkLayers, SupportLayer, SupportLayout
+  Dialogue/       DialoguePanel (Cinematic speech, translations, feedback and history), DialogueLayout (controls and hit targets),
+                  DialogueBubble, DialogueBubbleLayer, ConversationLayout
   Book/           BookLayer (the page by line kind, the right page by detail role, U07), ConjugationLayout
   Checks/         CheckLayer, CheckCardLayout, MicCheckLayer, MicCheckLayout
   Crafting/       CraftingLayer, CraftingLayout, RecipePanelLayer
   Creative/       CreativeLayer, CreativeLayout (the craft-anything screen, J01)
   Station/        StationLayer, StationLayout, InstructionStripLayer, InstructionStripLayout (the strip's boxes and text lines, for a box the caller gives)
   Inventory/      InventoryLayer (the equipment panel's drawing), InventoryLayout (its geometry), StatIcons and StatLinePlacer (the stats line), HeadingText (a column heading as the room shrinks), HeldPlacement (where the held stack is drawn)
-  Lesson/         LessonLayer, LessonStripLayout
   Report/         ReportLayer, ReportLayout, ReportScreen (it reads the frame's pixels)
 ```
 
@@ -300,8 +297,8 @@ only where the hook exists, for `PlankTakeBackTicks`, and only on owned land; el
 a use (mouse captured, so no talk or panel is open; stake selected; a block aimed at), `WorldInput` then calls the session's `UseStake(BlockPos)`, which marks the pending plot with the aimed column as the plot's **middle**
 (`LandRules.PlotAround`: the 10 by 10 plot spans five columns west and north of it and four east and south; the outline lands round the cell the player points at) and says the answer on the hint line: `ui.plotMarked`, or the
 refusal's own line (`plotVillage`, `plotCamp`, `plotRoad`, `plotOutside`, `plotWater`, `plotTree`, `plotNotGround`, `plotSteep`), or `plotOwnedHere` / `plotOwnedAlready` once land is owned (the stake then marks nothing). A refusal keeps the
-old pending plot; marking again moves it and costs nothing. `PlotHudLine()` is the HUD text (`ui.plotHud` with size and price from `land.json`, or `ui.plotHudOwned`), shown by `PlotHudLayer` under the crosshair while the player is within
-24 blocks of a plot or holds the stake. The outline is Game's: `OverlayMeshes.PlotOutline(plot, surface, owned)` builds four corner posts and a low rail round the plot, each at the ground height of its own column (`LandRules.GroundOf`);
+old pending plot; marking again moves it and costs nothing. `PlotHudLine()` is the HUD text (`ui.plotHud` with size and price from `land.json`, or `ui.plotHudOwned`), shown by `PlotHudLayer` under the crosshair only while
+the player holds the stake. The outline is Game's: `OverlayMeshes.PlotOutline(plot, surface, owned)` builds four corner posts and a low rail round the plot, each at the ground height of its own column (`LandRules.GroundOf`);
 the pending plot has bare amber posts and a broken rail (every second column), the owned plot white posts with a green flag each and a solid rail, so the two differ by shape as well as colour. `SceneDrawer.DrawWorld` builds the meshes
 for plots within 64 blocks of the eye and `VoxelRenderer.DrawWorld` draws them after the figures in the sun's light (the figures' diffuse colour, so they dim at night). The dev aid `--mark-plot x,z` is `MarkPlotWithHint`.
 

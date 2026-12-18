@@ -37,7 +37,6 @@ public abstract partial class GuideSession
         Deck.Reset();
         Support.Clear();
         _talkOpen = false;
-        _keyWordCards = [];
         CurrentNpc = NpcService.GuideAgent;
     }
 

@@ -27,11 +27,17 @@ public sealed class SpeechActionRunner(GuideSession session, DialogueModel dialo
     /// <returns>Whether the press did something.</returns>
     public bool Perform(SpeechAction action)
     {
-        if (!dialogue.IsOpen)
+        if (!dialogue.IsOpen || !TryPerform(action))
         {
             return false;
         }
 
+        dialogue.Flash(action, session.CurrentTick);
+        return true;
+    }
+
+    private bool TryPerform(SpeechAction action)
+    {
         switch (action)
         {
             case SpeechAction.Repeat:
@@ -84,30 +90,6 @@ public sealed class SpeechActionRunner(GuideSession session, DialogueModel dialo
         }
 
         _ = session.CancelPending();
-        return true;
-    }
-
-    /// <summary>
-    /// Plays one chosen suggestion in the current NPC's voice at normal or slow speed (ON01), separate from replaying the last NPC line.
-    /// Never substitutes another phrase or switches speakers; leaves the suggestion's text visible when audio is missing.
-    /// </summary>
-    /// <param name="phraseId">The chosen suggestion's phrase id.</param>
-    /// <param name="slow">Whether to play the slow recording.</param>
-    /// <returns>Whether the suggestion existed and playback was attempted.</returns>
-    public bool PlaySuggestion(string phraseId, bool slow)
-    {
-        ArgumentNullException.ThrowIfNull(phraseId);
-        if (!dialogue.IsOpen || session.Support.SuggestionCue(phraseId) is not { } cue)
-        {
-            return false;
-        }
-
-        session.LogVoice(slow ? VoiceEventKind.Slower : VoiceEventKind.Replay, cue.Text);
-        if (cue.LineId is not null)
-        {
-            _ = player.PlayLine(cue.LineId, slow);
-        }
-
         return true;
     }
 

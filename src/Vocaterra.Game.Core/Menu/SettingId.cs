@@ -109,4 +109,7 @@ public enum SettingId
 
     /// <summary>Offer the diary at bedtime (DY05): 1 on (the default: sleeping at a fire or bed offers to open the diary once per day), 0 off.</summary>
     DiaryAtBedtime,
+
+    /// <summary>Show available English translations under NPC speech.</summary>
+    EnglishTranslations,
 }

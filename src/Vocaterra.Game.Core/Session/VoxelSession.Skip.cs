@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Npc;
 
 namespace Vocaterra.Game.Core.Session;
 
@@ -36,9 +35,7 @@ public sealed partial class VoxelSession
             throw new InvalidOperationException("The bag cannot hold the shopkeeper's bottle of water.");
         }
 
-        // The shopkeeper gave that bottle, at a first visit that taught his key words (V09): without his part a later visit failed forward with a
-        // second bottle and a use of his phrase the learner never made, and his key words stood alone again.
-        MarkKeyWordsTaught(NpcService.ShopkeeperAgent);
+        // Avoid granting a second bottle on the next visit.
         Conversation.SkipShopkeeperBottle();
     }
 
@@ -104,16 +101,5 @@ public sealed partial class VoxelSession
         }
     }
 
-    /// <summary>
-    /// Puts back the word records and the carded nouns of before the skip and drops the word cards it queued (V12c): an item an NPC gave in a session that was not played
-    /// was not met, so no word moves (the skip fakes no practice) and its card shows when the learner first meets it.
-    /// </summary>
-    /// <param name="words">The word records before the skip.</param>
-    /// <param name="carded">The carded nouns before the skip.</param>
-    internal void ForgetSkippedWords(IEnumerable<Language.Words.WordRecord> words, IEnumerable<string> carded)
-    {
-        Words.Restore(words);
-        RestoreCarded(carded);
-        _newCards.Clear();
-    }
+
 }
