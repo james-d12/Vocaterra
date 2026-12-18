@@ -395,6 +395,7 @@ public sealed record LessonsSave(IReadOnlyList<LessonProgressSave> Lessons, stri
 /// <param name="RepeatUses">The requests to say the line again (S19; 0 in a version 1 save).</param>
 /// <param name="CompletedSession">The session the lesson was last completed in (S19; null when never, or unknown in a version 1 save).</param>
 /// <param name="EverCompleted">Whether the lesson was ever completed, which stays true while a replay of it runs (S26; null in a save before version 4: then a completed lesson was done).</param>
+/// <param name="ChecksDone">Questions answered and acknowledged in the active recap.</param>
 public sealed record LessonProgressSave(
     string Id,
     LessonStatus Status,
@@ -407,7 +408,8 @@ public sealed record LessonProgressSave(
     int DontKnowUses = 0,
     int RepeatUses = 0,
     int? CompletedSession = null,
-    bool? EverCompleted = null);
+    bool? EverCompleted = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] int ChecksDone = 0);
 
 /// <summary>How one finished lesson step ended.</summary>
 /// <param name="StepId">The step's id.</param>

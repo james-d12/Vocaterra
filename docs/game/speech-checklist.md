@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2272 of the 2272 files have no mark (guide 714, mayor 308, baker 278, farmer 234, shopkeeper 222, fisher 206, smith 178, innkeeper 132). Two files a line: the normal speed and the slow one.
+**To hear:** 2296 of the 2296 files have no mark (guide 714, mayor 316, baker 280, farmer 234, shopkeeper 228, fisher 210, smith 182, innkeeper 132). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -165,6 +165,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker.lesson_proc_madera.1 | speech/baker/baker.lesson_proc_madera.1.wav | baker | 1.0 | Pon la madera en el horno. |  |
 | baker.lesson_proc_masa.1 | speech/baker/baker.lesson_proc_masa.1.slow.wav | baker | 0.8 | Pon la masa en el horno. |  |
 | baker.lesson_proc_masa.1 | speech/baker/baker.lesson_proc_masa.1.wav | baker | 1.0 | Pon la masa en el horno. |  |
+| baker.lesson_sale_price.1 | speech/baker/baker.lesson_sale_price.1.slow.wav | baker | 0.8 | Un bloque de madera, una moneda. |  |
+| baker.lesson_sale_price.1 | speech/baker/baker.lesson_sale_price.1.wav | baker | 1.0 | Un bloque de madera, una moneda. |  |
 | baker.listen.1 | speech/baker/baker.listen.1.slow.wav | baker | 0.8 | Escucha. |  |
 | baker.listen.1 | speech/baker/baker.listen.1.wav | baker | 1.0 | Escucha. |  |
 | baker.name.1 | speech/baker/baker.name.1.slow.wav | baker | 0.8 | Me llamo Luz. |  |
@@ -679,6 +681,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher.job.1 | speech/fisher/fisher.job.1.wav | fisher | 0.9 | Soy el pescador. Pesco en el río. |  |
 | fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.slow.wav | fisher | 0.72 | ¡Hola, Luna! ¿Qué tal? |  |
 | fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.wav | fisher | 0.9 | ¡Hola, Luna! ¿Qué tal? |  |
+| fisher.lesson_count_fruit.1 | speech/fisher/fisher.lesson_count_fruit.1.slow.wav | fisher | 0.72 | Una, dos, tres. Tres frutas. |  |
+| fisher.lesson_count_fruit.1 | speech/fisher/fisher.lesson_count_fruit.1.wav | fisher | 0.9 | Una, dos, tres. Tres frutas. |  |
+| fisher.lesson_fruit_price.1 | speech/fisher/fisher.lesson_fruit_price.1.slow.wav | fisher | 0.72 | Tres frutas, dos monedas. |  |
+| fisher.lesson_fruit_price.1 | speech/fisher/fisher.lesson_fruit_price.1.wav | fisher | 0.9 | Tres frutas, dos monedas. |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.slow.wav | fisher | 0.72 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_near.1 | speech/fisher/fisher.lesson_near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
@@ -1009,40 +1015,48 @@ whose text changed or whose file was recorded again differently is listed again 
 | mayor.help.1 | speech/mayor/mayor.help.1.wav | mayor | 1.0 | Puedes preguntar: «¿Dónde está el río?». |  |
 | mayor.job.1 | speech/mayor/mayor.job.1.slow.wav | mayor | 0.8 | Soy el alcalde. Trabajo en el pueblo. |  |
 | mayor.job.1 | speech/mayor/mayor.job.1.wav | mayor | 1.0 | Soy el alcalde. Trabajo en el pueblo. |  |
-| mayor.land_cant_pay.1 | speech/mayor/mayor.land_cant_pay.1.slow.wav | mayor | 0.8 | Necesitas diez monedas. Vende madera a Luz. |  |
-| mayor.land_cant_pay.1 | speech/mayor/mayor.land_cant_pay.1.wav | mayor | 1.0 | Necesitas diez monedas. Vende madera a Luz. |  |
+| mayor.land_cant_pay.1 | speech/mayor/mayor.land_cant_pay.1.slow.wav | mayor | 0.8 | El terreno cuesta diez monedas. |  |
+| mayor.land_cant_pay.1 | speech/mayor/mayor.land_cant_pay.1.wav | mayor | 1.0 | El terreno cuesta diez monedas. |  |
 | mayor.land_help_sell.1 | speech/mayor/mayor.land_help_sell.1.slow.wav | mayor | 0.8 | Puedes decir: «Quiero un terreno, por favor». |  |
 | mayor.land_help_sell.1 | speech/mayor/mayor.land_help_sell.1.wav | mayor | 1.0 | Puedes decir: «Quiero un terreno, por favor». |  |
-| mayor.land_help_stake.1 | speech/mayor/mayor.land_help_stake.1.slow.wav | mayor | 0.8 | Puedes decir: «Sí, por favor». |  |
-| mayor.land_help_stake.1 | speech/mayor/mayor.land_help_stake.1.wav | mayor | 1.0 | Puedes decir: «Sí, por favor». |  |
+| mayor.land_help_stake.1 | speech/mayor/mayor.land_help_stake.1.slow.wav | mayor | 0.8 | La estaca es gratis. ¿Sí o no? |  |
+| mayor.land_help_stake.1 | speech/mayor/mayor.land_help_stake.1.wav | mayor | 1.0 | La estaca es gratis. ¿Sí o no? |  |
+| mayor.land_info.1 | speech/mayor/mayor.land_info.1.slow.wav | mayor | 0.8 | El terreno cuesta diez monedas. ¿Quieres una estaca? |  |
+| mayor.land_info.1 | speech/mayor/mayor.land_info.1.wav | mayor | 1.0 | El terreno cuesta diez monedas. ¿Quieres una estaca? |  |
 | mayor.land_no.1 | speech/mayor/mayor.land_no.1.slow.wav | mayor | 0.8 | Está bien. Vuelve cuando quieras. |  |
 | mayor.land_no.1 | speech/mayor/mayor.land_no.1.wav | mayor | 1.0 | Está bien. Vuelve cuando quieras. |  |
-| mayor.land_no_plot.1 | speech/mayor/mayor.land_no_plot.1.slow.wav | mayor | 0.8 | Primero pon la estaca en el campo. |  |
-| mayor.land_no_plot.1 | speech/mayor/mayor.land_no_plot.1.wav | mayor | 1.0 | Primero pon la estaca en el campo. |  |
+| mayor.land_no_plot.1 | speech/mayor/mayor.land_no_plot.1.slow.wav | mayor | 0.8 | Usa la estaca. |  |
+| mayor.land_no_plot.1 | speech/mayor/mayor.land_no_plot.1.wav | mayor | 1.0 | Usa la estaca. |  |
 | mayor.land_no_room.1 | speech/mayor/mayor.land_no_room.1.slow.wav | mayor | 0.8 | Tu bolsa está llena. No hay lugar para el equipo. |  |
 | mayor.land_no_room.1 | speech/mayor/mayor.land_no_room.1.wav | mayor | 1.0 | Tu bolsa está llena. No hay lugar para el equipo. |  |
-| mayor.land_no_stake.1 | speech/mayor/mayor.land_no_stake.1.slow.wav | mayor | 0.8 | Primero necesitas una estaca. Toma. |  |
-| mayor.land_no_stake.1 | speech/mayor/mayor.land_no_stake.1.wav | mayor | 1.0 | Primero necesitas una estaca. Toma. |  |
+| mayor.land_no_stake.1 | speech/mayor/mayor.land_no_stake.1.slow.wav | mayor | 0.8 | ¿Quieres una estaca? Es gratis. |  |
+| mayor.land_no_stake.1 | speech/mayor/mayor.land_no_stake.1.wav | mayor | 1.0 | ¿Quieres una estaca? Es gratis. |  |
 | mayor.land_owned.1 | speech/mayor/mayor.land_owned.1.slow.wav | mayor | 0.8 | El terreno ya es tuyo. |  |
 | mayor.land_owned.1 | speech/mayor/mayor.land_owned.1.wav | mayor | 1.0 | El terreno ya es tuyo. |  |
-| mayor.land_plot_offer.1 | speech/mayor/mayor.land_plot_offer.1.slow.wav | mayor | 0.8 | El terreno cuesta diez monedas. ¿Lo quieres? |  |
-| mayor.land_plot_offer.1 | speech/mayor/mayor.land_plot_offer.1.wav | mayor | 1.0 | El terreno cuesta diez monedas. ¿Lo quieres? |  |
+| mayor.land_plot_offer.1 | speech/mayor/mayor.land_plot_offer.1.slow.wav | mayor | 0.8 | El terreno cuesta diez monedas. ¿Quieres el terreno? |  |
+| mayor.land_plot_offer.1 | speech/mayor/mayor.land_plot_offer.1.wav | mayor | 1.0 | El terreno cuesta diez monedas. ¿Quieres el terreno? |  |
 | mayor.land_price.1 | speech/mayor/mayor.land_price.1.slow.wav | mayor | 0.8 | El terreno cuesta diez monedas. ¿Quieres el terreno? |  |
 | mayor.land_price.1 | speech/mayor/mayor.land_price.1.wav | mayor | 1.0 | El terreno cuesta diez monedas. ¿Quieres el terreno? |  |
 | mayor.land_sold.1 | speech/mayor/mayor.land_sold.1.slow.wav | mayor | 0.8 | ¡Muy bien! El terreno es tuyo. Toma el equipo. |  |
 | mayor.land_sold.1 | speech/mayor/mayor.land_sold.1.wav | mayor | 1.0 | ¡Muy bien! El terreno es tuyo. Toma el equipo. |  |
 | mayor.land_sold.2 | speech/mayor/mayor.land_sold.2.slow.wav | mayor | 0.8 | ¡Claro! El terreno es tuyo. Toma el equipo. |  |
 | mayor.land_sold.2 | speech/mayor/mayor.land_sold.2.wav | mayor | 1.0 | ¡Claro! El terreno es tuyo. Toma el equipo. |  |
-| mayor.land_stake_gave.1 | speech/mayor/mayor.land_stake_gave.1.slow.wav | mayor | 0.8 | Está bien. Toma la estaca. Pon la estaca en el campo. |  |
-| mayor.land_stake_gave.1 | speech/mayor/mayor.land_stake_gave.1.wav | mayor | 1.0 | Está bien. Toma la estaca. Pon la estaca en el campo. |  |
-| mayor.land_stake_given.1 | speech/mayor/mayor.land_stake_given.1.slow.wav | mayor | 0.8 | ¡Muy bien! Toma la estaca. Pon la estaca en el campo. |  |
-| mayor.land_stake_given.1 | speech/mayor/mayor.land_stake_given.1.wav | mayor | 1.0 | ¡Muy bien! Toma la estaca. Pon la estaca en el campo. |  |
-| mayor.land_stake_given.2 | speech/mayor/mayor.land_stake_given.2.slow.wav | mayor | 0.8 | ¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo. |  |
-| mayor.land_stake_given.2 | speech/mayor/mayor.land_stake_given.2.wav | mayor | 1.0 | ¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo. |  |
-| mayor.land_stake_offer.1 | speech/mayor/mayor.land_stake_offer.1.slow.wav | mayor | 0.8 | Hola. ¿Quieres un terreno? Necesitas una estaca. |  |
-| mayor.land_stake_offer.1 | speech/mayor/mayor.land_stake_offer.1.wav | mayor | 1.0 | Hola. ¿Quieres un terreno? Necesitas una estaca. |  |
+| mayor.land_stake_gave.1 | speech/mayor/mayor.land_stake_gave.1.slow.wav | mayor | 0.8 | Aquí tienes la estaca. |  |
+| mayor.land_stake_gave.1 | speech/mayor/mayor.land_stake_gave.1.wav | mayor | 1.0 | Aquí tienes la estaca. |  |
+| mayor.land_stake_given.1 | speech/mayor/mayor.land_stake_given.1.slow.wav | mayor | 0.8 | Aquí tienes la estaca. |  |
+| mayor.land_stake_given.1 | speech/mayor/mayor.land_stake_given.1.wav | mayor | 1.0 | Aquí tienes la estaca. |  |
+| mayor.land_stake_given.2 | speech/mayor/mayor.land_stake_given.2.slow.wav | mayor | 0.8 | Toma la estaca. |  |
+| mayor.land_stake_given.2 | speech/mayor/mayor.land_stake_given.2.wav | mayor | 1.0 | Toma la estaca. |  |
+| mayor.land_stake_offer.1 | speech/mayor/mayor.land_stake_offer.1.slow.wav | mayor | 0.8 | ¿Quieres una estaca? Es gratis. |  |
+| mayor.land_stake_offer.1 | speech/mayor/mayor.land_stake_offer.1.wav | mayor | 1.0 | ¿Quieres una estaca? Es gratis. |  |
 | mayor.lesson_luna.1 | speech/mayor/mayor.lesson_luna.1.slow.wav | mayor | 0.8 | ¿Qué quiere Luna? |  |
 | mayor.lesson_luna.1 | speech/mayor/mayor.lesson_luna.1.wav | mayor | 1.0 | ¿Qué quiere Luna? |  |
+| mayor.lesson_luz_news.1 | speech/mayor/mayor.lesson_luz_news.1.slow.wav | mayor | 0.8 | Ayer Luz hizo pan. Domingo compró madera. |  |
+| mayor.lesson_luz_news.1 | speech/mayor/mayor.lesson_luz_news.1.wav | mayor | 1.0 | Ayer Luz hizo pan. Domingo compró madera. |  |
+| mayor.lesson_mar_news.1 | speech/mayor/mayor.lesson_mar_news.1.slow.wav | mayor | 0.8 | Mar fue a la panadería. Luego pescó en el río. |  |
+| mayor.lesson_mar_news.1 | speech/mayor/mayor.lesson_mar_news.1.wav | mayor | 1.0 | Mar fue a la panadería. Luego pescó en el río. |  |
+| mayor.lesson_past_bread.1 | speech/mayor/mayor.lesson_past_bread.1.slow.wav | mayor | 0.8 | Ayer compré pan. |  |
+| mayor.lesson_past_bread.1 | speech/mayor/mayor.lesson_past_bread.1.wav | mayor | 1.0 | Ayer compré pan. |  |
 | mayor.lesson_sign.1 | speech/mayor/mayor.lesson_sign.1.slow.wav | mayor | 0.8 | El letrero dice: tienda, río, montaña. |  |
 | mayor.lesson_sign.1 | speech/mayor/mayor.lesson_sign.1.wav | mayor | 1.0 | El letrero dice: tienda, río, montaña. |  |
 | mayor.name.1 | speech/mayor/mayor.name.1.slow.wav | mayor | 0.8 | Me llamo Tomás. |  |
@@ -1335,6 +1349,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
 | phrase.hola.mayor | speech/mayor/phrase.hola.mayor.slow.wav | mayor | 0.8 | Hola. |  |
 | phrase.hola.mayor | speech/mayor/phrase.hola.mayor.wav | mayor | 1.0 | Hola. |  |
+| phrase.hola.shopkeeper | speech/shopkeeper/phrase.hola.shopkeeper.slow.wav | shopkeeper | 0.8 | Hola. |  |
+| phrase.hola.shopkeeper | speech/shopkeeper/phrase.hola.shopkeeper.wav | shopkeeper | 1.0 | Hola. |  |
 | phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.slow.wav | guide | 0.8 | Iré a la panadería. |  |
 | phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.wav | guide | 1.0 | Iré a la panadería. |  |
 | phrase.ire-a-la-panaderia.smith | speech/smith/phrase.ire-a-la-panaderia.smith.slow.wav | smith | 0.8 | Iré a la panadería. |  |
@@ -1775,8 +1791,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.mayor.open | speech/mayor/prompt.mayor.open.wav | mayor | 1.0 | Hola. |  |
 | prompt.mayor.sell | speech/mayor/prompt.mayor.sell.slow.wav | mayor | 0.8 | ¿Quieres el terreno? |  |
 | prompt.mayor.sell | speech/mayor/prompt.mayor.sell.wav | mayor | 1.0 | ¿Quieres el terreno? |  |
-| prompt.mayor.stake | speech/mayor/prompt.mayor.stake.slow.wav | mayor | 0.8 | ¿Quieres un terreno? |  |
-| prompt.mayor.stake | speech/mayor/prompt.mayor.stake.wav | mayor | 1.0 | ¿Quieres un terreno? |  |
+| prompt.mayor.stake | speech/mayor/prompt.mayor.stake.slow.wav | mayor | 0.8 | ¿Quieres una estaca? |  |
+| prompt.mayor.stake | speech/mayor/prompt.mayor.stake.wav | mayor | 1.0 | ¿Quieres una estaca? |  |
 | prompt.numeros-y-pan.coins | speech/baker/prompt.numeros-y-pan.coins.slow.wav | baker | 0.8 | ¿Cuántas monedas tienes? |  |
 | prompt.numeros-y-pan.coins | speech/baker/prompt.numeros-y-pan.coins.wav | baker | 1.0 | ¿Cuántas monedas tienes? |  |
 | prompt.numeros-y-pan.wood_plan | speech/baker/prompt.numeros-y-pan.wood_plan.slow.wav | baker | 0.8 | Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer? |  |
@@ -1851,6 +1867,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | shopkeeper.help_offer.1 | speech/shopkeeper/shopkeeper.help_offer.1.wav | shopkeeper | 1.0 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
 | shopkeeper.job.1 | speech/shopkeeper/shopkeeper.job.1.slow.wav | shopkeeper | 0.8 | Vendo cosas en la tienda. |  |
 | shopkeeper.job.1 | speech/shopkeeper/shopkeeper.job.1.wav | shopkeeper | 1.0 | Vendo cosas en la tienda. |  |
+| shopkeeper.lesson_count_eight.1 | speech/shopkeeper/shopkeeper.lesson_count_eight.1.slow.wav | shopkeeper | 0.8 | Seis, siete, ocho. Ocho monedas. |  |
+| shopkeeper.lesson_count_eight.1 | speech/shopkeeper/shopkeeper.lesson_count_eight.1.wav | shopkeeper | 1.0 | Seis, siete, ocho. Ocho monedas. |  |
+| shopkeeper.lesson_count_ten.1 | speech/shopkeeper/shopkeeper.lesson_count_ten.1.slow.wav | shopkeeper | 0.8 | Nueve, diez. Diez monedas. |  |
+| shopkeeper.lesson_count_ten.1 | speech/shopkeeper/shopkeeper.lesson_count_ten.1.wav | shopkeeper | 1.0 | Nueve, diez. Diez monedas. |  |
 | shopkeeper.lesson_need.1 | speech/shopkeeper/shopkeeper.lesson_need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesita usted? |  |
 | shopkeeper.lesson_need.1 | speech/shopkeeper/shopkeeper.lesson_need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
 | shopkeeper.name.1 | speech/shopkeeper/shopkeeper.name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. |  |
@@ -2237,6 +2257,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith.cant_pay.1 | speech/smith/smith.cant_pay.1.wav | smith | 1.0 | Necesitas más monedas. |  |
 | smith.cant_sell.1 | speech/smith/smith.cant_sell.1.slow.wav | smith | 0.8 | No tienes madera. |  |
 | smith.cant_sell.1 | speech/smith/smith.cant_sell.1.wav | smith | 1.0 | No tienes madera. |  |
+| smith.class_offer.1 | speech/smith/smith.class_offer.1.slow.wav | smith | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
+| smith.class_offer.1 | speech/smith/smith.class_offer.1.wav | smith | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
 | smith.delivered.1 | speech/smith/smith.delivered.1.slow.wav | smith | 0.8 | ¡Gracias! Toma el hacha. |  |
 | smith.delivered.1 | speech/smith/smith.delivered.1.wav | smith | 1.0 | ¡Gracias! Toma el hacha. |  |
 | smith.greet.1 | speech/smith/smith.greet.1.slow.wav | smith | 0.8 | ¡Hola! Esta es mi herrería. |  |
@@ -2247,6 +2269,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith.help.1 | speech/smith/smith.help.1.wav | smith | 1.0 | Puedes preguntar: «¿Cómo te llamas?». |  |
 | smith.job.1 | speech/smith/smith.job.1.slow.wav | smith | 0.8 | Soy el herrero. Trabajo con fuego y madera. |  |
 | smith.job.1 | speech/smith/smith.job.1.wav | smith | 1.0 | Soy el herrero. Trabajo con fuego y madera. |  |
+| smith.lesson_torch.1 | speech/smith/smith.lesson_torch.1.slow.wav | smith | 0.8 | Dos bloques de madera. Una antorcha. |  |
+| smith.lesson_torch.1 | speech/smith/smith.lesson_torch.1.wav | smith | 1.0 | Dos bloques de madera. Una antorcha. |  |
 | smith.name.1 | speech/smith/smith.name.1.slow.wav | smith | 0.8 | Me llamo Domingo. |  |
 | smith.name.1 | speech/smith/smith.name.1.wav | smith | 1.0 | Me llamo Domingo. |  |
 | smith.none_asked.1 | speech/smith/smith.none_asked.1.slow.wav | smith | 0.8 | Hay hierro, armadura, escudos, faroles y antorchas. ¿Cuánto quieres? |  |

@@ -97,6 +97,7 @@
     },
     {
       "id": "c3-want",
+      "word": "manzana",
       "type": "answer",
       "phrase": "quiero-una-manzana-roja-por-favor",
       "prompt": "como-es.apple_want",
@@ -111,6 +112,7 @@
     },
     {
       "id": "c4-plan",
+      "word": "agua",
       "type": "answer",
       "phrase": "voy-a-buscar-agua",
       "prompt": "como-es.water_plan",
@@ -153,7 +155,8 @@
     },
     {
       "id": "c6-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [1, 2]
     }
   ]
 }

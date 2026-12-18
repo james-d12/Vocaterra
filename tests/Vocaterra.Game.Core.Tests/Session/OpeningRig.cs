@@ -13,10 +13,7 @@ internal static class OpeningRig
     {
         Stage.TeleportToNpc(session, NpcService.GuideAgent);
         _ = session.OpenTalk(NpcService.GuideAgent);
-        while (session.Lessons.Engaged)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         session.EndTalk();
     }

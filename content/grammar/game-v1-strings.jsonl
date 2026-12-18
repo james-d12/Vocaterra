@@ -47,6 +47,7 @@
 {"id":"dialogue:baker.lesson_proc_harina.1","text":"Pon la harina en el bol.","kind":"npc"}
 {"id":"dialogue:baker.lesson_proc_madera.1","text":"Pon la madera en el horno.","kind":"npc"}
 {"id":"dialogue:baker.lesson_proc_masa.1","text":"Pon la masa en el horno.","kind":"npc"}
+{"id":"dialogue:baker.lesson_sale_price.1","text":"Un bloque de madera, una moneda.","kind":"npc"}
 {"id":"dialogue:baker.listen.1","text":"Escucha.","kind":"npc"}
 {"id":"dialogue:baker.name.1","text":"Me llamo Luz.","kind":"npc"}
 {"id":"dialogue:baker.none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
@@ -205,6 +206,8 @@
 {"id":"dialogue:fisher.help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
 {"id":"dialogue:fisher.job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_bridge_luna.1","text":"¡Hola, Luna! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:fisher.lesson_count_fruit.1","text":"Una, dos, tres. Tres frutas.","kind":"npc"}
+{"id":"dialogue:fisher.lesson_fruit_price.1","text":"Tres frutas, dos monedas.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_went.1","text":"¿Fuiste a la panadería?","kind":"npc"}
@@ -381,23 +384,27 @@
 {"id":"dialogue:mayor.hello.1","text":"Hola.","kind":"npc"}
 {"id":"dialogue:mayor.help.1","text":"Puedes preguntar: «¿Dónde está el río?».","kind":"npc"}
 {"id":"dialogue:mayor.job.1","text":"Soy el alcalde. Trabajo en el pueblo.","kind":"npc"}
-{"id":"dialogue:mayor.land_cant_pay.1","text":"Necesitas diez monedas. Vende madera a Luz.","kind":"npc"}
+{"id":"dialogue:mayor.land_cant_pay.1","text":"El terreno cuesta diez monedas.","kind":"npc"}
 {"id":"dialogue:mayor.land_help_sell.1","text":"Puedes decir: «Quiero un terreno, por favor».","kind":"npc"}
-{"id":"dialogue:mayor.land_help_stake.1","text":"Puedes decir: «Sí, por favor».","kind":"npc"}
+{"id":"dialogue:mayor.land_help_stake.1","text":"La estaca es gratis. ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:mayor.land_info.1","text":"El terreno cuesta diez monedas. ¿Quieres una estaca?","kind":"npc"}
 {"id":"dialogue:mayor.land_no.1","text":"Está bien. Vuelve cuando quieras.","kind":"npc"}
-{"id":"dialogue:mayor.land_no_plot.1","text":"Primero pon la estaca en el campo.","kind":"npc"}
+{"id":"dialogue:mayor.land_no_plot.1","text":"Usa la estaca.","kind":"npc"}
 {"id":"dialogue:mayor.land_no_room.1","text":"Tu bolsa está llena. No hay lugar para el equipo.","kind":"npc"}
-{"id":"dialogue:mayor.land_no_stake.1","text":"Primero necesitas una estaca. Toma.","kind":"npc"}
+{"id":"dialogue:mayor.land_no_stake.1","text":"¿Quieres una estaca? Es gratis.","kind":"npc"}
 {"id":"dialogue:mayor.land_owned.1","text":"El terreno ya es tuyo.","kind":"npc"}
-{"id":"dialogue:mayor.land_plot_offer.1","text":"El terreno cuesta diez monedas. ¿Lo quieres?","kind":"npc"}
+{"id":"dialogue:mayor.land_plot_offer.1","text":"El terreno cuesta diez monedas. ¿Quieres el terreno?","kind":"npc"}
 {"id":"dialogue:mayor.land_price.1","text":"El terreno cuesta diez monedas. ¿Quieres el terreno?","kind":"npc"}
 {"id":"dialogue:mayor.land_sold.1","text":"¡Muy bien! El terreno es tuyo. Toma el equipo.","kind":"npc"}
 {"id":"dialogue:mayor.land_sold.2","text":"¡Claro! El terreno es tuyo. Toma el equipo.","kind":"npc"}
-{"id":"dialogue:mayor.land_stake_gave.1","text":"Está bien. Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
-{"id":"dialogue:mayor.land_stake_given.1","text":"¡Muy bien! Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
-{"id":"dialogue:mayor.land_stake_given.2","text":"¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.","kind":"npc"}
-{"id":"dialogue:mayor.land_stake_offer.1","text":"Hola. ¿Quieres un terreno? Necesitas una estaca.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_gave.1","text":"Aquí tienes la estaca.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_given.1","text":"Aquí tienes la estaca.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_given.2","text":"Toma la estaca.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_offer.1","text":"¿Quieres una estaca? Es gratis.","kind":"npc"}
 {"id":"dialogue:mayor.lesson_luna.1","text":"¿Qué quiere Luna?","kind":"npc"}
+{"id":"dialogue:mayor.lesson_luz_news.1","text":"Ayer Luz hizo pan. Domingo compró madera.","kind":"npc"}
+{"id":"dialogue:mayor.lesson_mar_news.1","text":"Mar fue a la panadería. Luego pescó en el río.","kind":"npc"}
+{"id":"dialogue:mayor.lesson_past_bread.1","text":"Ayer compré pan.","kind":"npc"}
 {"id":"dialogue:mayor.lesson_sign.1","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
 {"id":"dialogue:mayor.name.1","text":"Me llamo Tomás.","kind":"npc"}
 {"id":"dialogue:mayor.point.1","text":"Mira, está allí.","kind":"npc"}
@@ -448,6 +455,8 @@
 {"id":"dialogue:shopkeeper.help_ask.1","text":"Puedes decir: «Quiero agua, por favor».","kind":"npc"}
 {"id":"dialogue:shopkeeper.help_offer.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
 {"id":"dialogue:shopkeeper.job.1","text":"Vendo cosas en la tienda.","kind":"npc"}
+{"id":"dialogue:shopkeeper.lesson_count_eight.1","text":"Seis, siete, ocho. Ocho monedas.","kind":"npc"}
+{"id":"dialogue:shopkeeper.lesson_count_ten.1","text":"Nueve, diez. Diez monedas.","kind":"npc"}
 {"id":"dialogue:shopkeeper.lesson_need.1","text":"¿Qué necesita usted?","kind":"npc"}
 {"id":"dialogue:shopkeeper.name.1","text":"Me llamo Pablo.","kind":"npc"}
 {"id":"dialogue:shopkeeper.need.1","text":"¿Qué necesitas?","kind":"npc"}
@@ -485,11 +494,13 @@
 {"id":"dialogue:smith.bye.2","text":"Hasta luego.","kind":"npc"}
 {"id":"dialogue:smith.cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
 {"id":"dialogue:smith.cant_sell.1","text":"No tienes madera.","kind":"npc"}
+{"id":"dialogue:smith.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
 {"id":"dialogue:smith.delivered.1","text":"¡Gracias! Toma el hacha.","kind":"npc"}
 {"id":"dialogue:smith.greet.1","text":"¡Hola! Esta es mi herrería.","kind":"npc"}
 {"id":"dialogue:smith.hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:smith.help.1","text":"Puedes preguntar: «¿Cómo te llamas?».","kind":"npc"}
 {"id":"dialogue:smith.job.1","text":"Soy el herrero. Trabajo con fuego y madera.","kind":"npc"}
+{"id":"dialogue:smith.lesson_torch.1","text":"Dos bloques de madera. Una antorcha.","kind":"npc"}
 {"id":"dialogue:smith.name.1","text":"Me llamo Domingo.","kind":"npc"}
 {"id":"dialogue:smith.none_asked.1","text":"Hay hierro, armadura, escudos, faroles y antorchas. ¿Cuánto quieres?","kind":"npc"}
 {"id":"dialogue:smith.none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
@@ -608,7 +619,7 @@
 {"id":"prompts:mayor.lesson_works","text":"¿Dónde trabaja Domingo?","kind":"npc"}
 {"id":"prompts:mayor.open","text":"Hola.","kind":"npc"}
 {"id":"prompts:mayor.sell","text":"¿Quieres el terreno?","kind":"npc"}
-{"id":"prompts:mayor.stake","text":"¿Quieres un terreno?","kind":"npc"}
+{"id":"prompts:mayor.stake","text":"¿Quieres una estaca?","kind":"npc"}
 {"id":"prompts:numeros-y-pan.coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
 {"id":"prompts:numeros-y-pan.wood_plan","text":"Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?","kind":"npc"}
 {"id":"prompts:personas.hay_pan","text":"¿Qué buscas?","kind":"npc"}
@@ -1562,6 +1573,8 @@
 {"id":"answer-sets/lesson-going:going.alias4","text":"voy a la herrería","kind":"learner"}
 {"id":"answer-sets/lesson-going:going.alias5","text":"voy a la tienda","kind":"learner"}
 {"id":"answer-sets/lesson-going:going.alias6","text":"voy al pueblo","kind":"learner"}
+{"id":"answer-sets/lesson-going:going.alias7","text":"voy a la panadería del pueblo","kind":"learner"}
+{"id":"answer-sets/lesson-going:going.alias8","text":"voy a la panadería en el pueblo","kind":"learner"}
 {"id":"answer-sets/lesson-going:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-going:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-going:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2036,6 +2049,8 @@
 {"id":"answer-sets/lesson-need:need.alias9","text":"necesito pan","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias10","text":"necesito pan por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias11","text":"yo necesito pan","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias12","text":"necesito monedas pero no tengo","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias13","text":"necesito dinero pero no tengo","kind":"learner"}
 {"id":"answer-sets/lesson-need:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2425,6 +2440,8 @@
 {"id":"answer-sets/lesson-wellbeing:how.alias1","text":"cómo estás","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:how.alias2","text":"y tú","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:how.alias3","text":"bien gracias y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias4","text":"estoy bien y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias5","text":"estoy bien gracias y tú","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2687,6 +2704,7 @@
 {"id":"answer-sets/lesson-yesno-plain:yes.alias7","text":"claro","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:yes.alias8","text":"claro que sí","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:yes.alias9","text":"sí es madera","kind":"learner"}
+{"id":"answer-sets/lesson-yesno-plain:yes.alias10","text":"sí es agua","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no","text":"no","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no.alias1","text":"no gracias","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no.alias2","text":"no muchas gracias","kind":"learner"}
@@ -5199,8 +5217,8 @@
 {"id":"checks.json:hear.necesito-dos-bloques","text":"¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?","kind":"npc"}
 {"id":"checks.json:hear.mis-manzanas-son-rojas","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
 {"id":"checks.json:hear.mis-plantas-necesitan-agua","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"checks.json:hear.ayer-queria-pan","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
-{"id":"checks.json:hear.el-dia-de-ayer","text":"Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.","kind":"npc"}
+{"id":"checks.json:hear.ayer-compre-pan","text":"Ayer compré pan.","kind":"npc"}
+{"id":"checks.json:hear.el-dia-de-ayer","text":"Ayer Luz hizo pan. Domingo compró madera.","kind":"npc"}
 {"id":"checks.json:hear.adonde-fueron","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
 {"id":"checks.json:hear.que-haras-manana","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"checks.json:hear.tendre-pan","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}

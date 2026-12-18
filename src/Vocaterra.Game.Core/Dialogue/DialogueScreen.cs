@@ -29,7 +29,7 @@ public sealed class DialogueScreen : IScreen
 
     private static readonly (GameKey Key, LessonKey Lesson)[] LessonKeys =
     [
-        (ControlTable.Key("lessonContinue"), LessonKey.Enter), (ControlTable.Key("lessonSkip"), LessonKey.K), (ControlTable.Key("lessonMore"), LessonKey.M),
+        (ControlTable.Key("lessonContinue"), LessonKey.Enter), (ControlTable.Key("lessonSkip"), LessonKey.K), (ControlTable.Key("lessonStart"), LessonKey.L), (ControlTable.Key("lessonMore"), LessonKey.M),
         .. WithPad([(ControlTable.Key("lessonPick", 0), LessonKey.D1), (ControlTable.Key("lessonPick", 1), LessonKey.D2), (ControlTable.Key("lessonPick", 2), LessonKey.D3), (ControlTable.Key("lessonPick", 3), LessonKey.D4)]),
     ];
 
@@ -399,7 +399,7 @@ public sealed class DialogueScreen : IScreen
         switch (kind)
         {
             case ScriptStepKind.LessonStart:
-                if (!_session.Lessons.Start(value))
+                if (!_session.Lessons.Start(value, scripted: true))
                 {
                     _console($"lesson: cannot start '{value}' (unknown, or another lesson is active)");
                     return;

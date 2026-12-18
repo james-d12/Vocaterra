@@ -109,6 +109,7 @@ public static class ControlTable
         new("choose", ControlGroup.Conversation, [GameKey.D1, GameKey.D2, GameKey.D3], Range: true),
         new("history", ControlGroup.Conversation, [GameKey.O], MouseControl.Wheel),
 
+        new("lessonStart", ControlGroup.Lessons, [GameKey.L]),
         new("lessonContinue", ControlGroup.Lessons, [GameKey.Enter]),
         new("lessonSkip", ControlGroup.Lessons, [GameKey.K]),
         new("lessonMore", ControlGroup.Lessons, [GameKey.M]),

@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
@@ -480,6 +481,7 @@ public static class BookPages
         ArgumentNullException.ThrowIfNull(lessons);
         ArgumentNullException.ThrowIfNull(sheet);
         var lines = new List<BookLine>();
+        var active = lessons.FirstOrDefault(static l => l.Status == LessonStatus.InProgress);
         if (lessons.Count > 0 && lessons.All(static l => l.Status == LessonStatus.Completed))
         {
             lines.Add(new BookLine(BookTone.Gold, ui.Ui("bookLessonsAllDone", ("count", N(lessons.Count))), Kind: BookLineKind.Meta));
@@ -491,20 +493,32 @@ public static class BookPages
             var units = UnitsOf(lesson);
             var doneUnits = units.Count(static unit => unit.Ticked);
             var wait = lesson.Status == LessonStatus.NotStarted && waits is not null && waits.TryGetValue(lesson.LessonId, out var found) ? found : null;
+            var next = lesson.Status == LessonStatus.InProgress || wait is { Kind: LessonWaitKind.Next or LessonWaitKind.Open or LessonWaitKind.Meet };
             var (tone, mark, state) = lesson.Status switch
             {
                 LessonStatus.Completed => (BookTone.Known, BookMark.Done, lesson.CompletedSession is { } session ? ui.Ui("bookLessonCompletedIn", ("session", N(session))) : ui.Ui("bookLessonCompleted")),
                 LessonStatus.InProgress => (BookTone.Learning, BookMark.Half, ui.Ui("bookLessonInProgress", ("done", N(doneUnits)), ("units", N(units.Count)))),
                 _ => (
-                    wait is { Kind: LessonWaitKind.Next } ? BookTone.Gold : wait is { Kind: LessonWaitKind.Open } ? BookTone.Seen : BookTone.Unseen,
-                    wait is { Kind: LessonWaitKind.Next } ? BookMark.Next : BookMark.Wait,
+                    next ? BookTone.Gold : BookTone.Unseen,
+                    next ? BookMark.Next : BookMark.Wait,
                     wait is null ? ui.Ui("bookLessonNotStarted") : WaitText(ui, wait, lessons)),
             };
-            var practise = lesson.Status == LessonStatus.Completed || wait is { Kind: LessonWaitKind.Open } || (lesson.Class && lesson.Status == LessonStatus.InProgress) ? lesson.LessonId : null;
-            lines.Add(new BookLine(tone, LessonDefinition.ShortOf(lesson.Title), Aside: state, Mark: mark, Practise: practise, Next: wait is { Kind: LessonWaitKind.Next }, Ask: lesson.Status != LessonStatus.Completed));
+            var practise = lesson.Status switch
+            {
+                LessonStatus.Completed when active is null => lesson.LessonId,
+                LessonStatus.InProgress when lesson.Class || lesson.CompletedSession is not null => lesson.LessonId,
+                LessonStatus.NotStarted when wait is { Kind: LessonWaitKind.Open } => lesson.LessonId,
+                _ => null,
+            };
+            lines.Add(new BookLine(tone, LessonDefinition.ShortOf(lesson.Title), Aside: state, Mark: mark, Practise: practise, Next: next, Ask: lesson.Status != LessonStatus.Completed));
             lines.Add(Detail(tone, lesson.Title, BookDetailRole.Title));
             var subTone = mark switch { BookMark.Next => BookTone.Gold, BookMark.Half => BookTone.Seen, _ => BookTone.Hint }; // a lesson done or waiting is quiet; the one to go to is gold
             lines.Add(new BookLine(subTone, state, Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
+            if (lesson.Status == LessonStatus.Completed && active is not null)
+            {
+                lines.Add(Detail(BookTone.Hint, ui.Ui("bookLessonBusy", ("title", LessonDefinition.ShortOf(active.Title)))));
+            }
+
             if (lesson.Status == LessonStatus.Completed && lesson.Summary is { } summary)
             {
                 lines.Add(Detail(BookTone.Seen, summary));
@@ -565,6 +579,7 @@ public static class BookPages
     // The line under a lesson not begun (V12c): the NPC by what it is called (game/npcs/<id>.json, through the locale), the earlier lesson by its short title.
     private static string WaitText(LocaleText ui, LessonWait wait, IReadOnlyList<LessonRecordRow> lessons) => wait.Kind switch
     {
+        LessonWaitKind.Journey => ui.Ui("bookLessonJourney"),
         LessonWaitKind.Next => ui.Ui("bookLessonNext", ("npc", ui.Called(wait.Npc))),
         LessonWaitKind.Open => ui.Ui("bookLessonOpen", ("npc", ui.Called(wait.Npc))),
         LessonWaitKind.Meet => ui.Ui("bookLessonMeet", ("npc", ui.Called(wait.Npc))),
@@ -742,7 +757,9 @@ public static class BookPages
             foreach (var obj in group)
             {
                 var pinned = string.Equals(session.PinnedObjectiveId, obj.Id, StringComparison.Ordinal);
-                var label = obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
+                var label = !obj.Complete && obj.Spec.Steps.Any(static step => step.Trigger.Event == WorldEvents.PlotBought)
+                    ? session.LandNextAction()
+                    : obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
                 var mark = obj.Complete ? BookMark.Done : pinned ? BookMark.Next : BookMark.Half;
                 var doneSteps = obj.Steps.Count(static s => s.Done);
                 var right = pinned ? ui.Ui("bookTaskPinned") : obj.IsChecklist ? $"{doneSteps}/{obj.Steps.Count}" : ui.Ui(obj.Complete ? "bookTaskDone" : "bookTaskActive");

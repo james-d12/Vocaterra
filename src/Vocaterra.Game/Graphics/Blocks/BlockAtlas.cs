@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.UI.Common;
 
 namespace Vocaterra.Game.Graphics.Blocks;
@@ -15,8 +14,8 @@ public interface IItemIcons
     /// <summary>Draws an icon by its key (W07: a station fixture's, <c>bowl</c>, <c>spoon</c>, <c>oven</c>, or an item's name); a key with no art draws the plain tile.</summary>
     void DrawKey(SpriteBatch spriteBatch, string key, Rectangle destination, double saturation);
 
-    /// <summary>Draws a side of a block as an icon (S22: the book's nouns that name a block and no item, <c>árbol</c> or <c>río</c>), grey at saturation 0.</summary>
-    void DrawBlock(SpriteBatch spriteBatch, BlockId block, Rectangle destination, double saturation);
+    /// <summary>Draws an atlas cell such as a noun's picture, using its grey copy at saturation 0.</summary>
+    void DrawCell(SpriteBatch spriteBatch, BlockCell cell, Rectangle destination, double saturation);
 }
 
 /// <summary>
@@ -65,10 +64,7 @@ public sealed class BlockAtlas : IItemIcons, IDisposable
         DrawCell(spriteBatch, BlockAtlasLayout.IconForKey(key), destination, saturation);
 
     /// <inheritdoc />
-    public void DrawBlock(SpriteBatch spriteBatch, BlockId block, Rectangle destination, double saturation) =>
-        DrawCell(spriteBatch, BlockAtlasLayout.CellFor(block, BlockFace.East), destination, saturation);
-
-    private void DrawCell(SpriteBatch spriteBatch, BlockCell cell, Rectangle destination, double saturation)
+    public void DrawCell(SpriteBatch spriteBatch, BlockCell cell, Rectangle destination, double saturation)
     {
         var (x, y, w, h) = saturation <= 0 ? BlockAtlasLayout.GreyPixelRectangle(cell) : BlockAtlasLayout.PixelRectangle(cell);
         var colour = cell == BlockCell.White ? new Color(200, 200, 215) : Color.White;

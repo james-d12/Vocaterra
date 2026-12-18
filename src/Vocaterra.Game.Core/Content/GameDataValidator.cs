@@ -76,7 +76,7 @@ public static class GameDataValidator
 {
     /// <summary>Every problem between the files, in a fixed order; empty when the content holds together.</summary>
     /// <param name="data">The content, read without the checks (<see cref="GameData.Read"/>) or loaded.</param>
-    /// <param name="iconKeys">The icon keys the front-end has art for, or <see langword="null"/> when the caller has no front-end (the host's check): an item whose icon is not among them would draw the fallback tile.</param>
+    /// <param name="iconKeys">The icon keys the front-end has art for, or <see langword="null"/> when the caller has no front-end (the host's check): used to check item and journal icon keys.</param>
     public static IReadOnlyList<string> Validate(GameData data, IReadOnlySet<string>? iconKeys = null)
     {
         ArgumentNullException.ThrowIfNull(data);
@@ -142,6 +142,17 @@ public static class GameDataValidator
             if (iconKeys is not null && !iconKeys.Contains(item.Icon))
             {
                 problems.Add($"{File}: the icon '{item.Icon}' of '{item.Name}' has no art in the atlas (it would draw the fallback tile).");
+            }
+        }
+
+        if (iconKeys is not null)
+        {
+            foreach (var (lemma, icon) in data.Nouns.JournalIcons)
+            {
+                if (!iconKeys.Contains(icon))
+                {
+                    problems.Add($"{GameFiles.Nouns}: the journal icon '{icon}' of '{lemma}' has no art in the atlas.");
+                }
             }
         }
 
@@ -236,7 +247,15 @@ public static class GameDataValidator
             allowed.UnionWith(new[] { "title", "text", "summary", "objective" }.Select(field => LessonBook.LessonId(lesson.Id, field)));
             foreach (var step in lesson.Steps)
             {
-                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "valueRetry", "presentNote", "futureNote", "hud" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
+                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "valueRetry", "presentNote", "futureNote", "hud", "pause" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
+                for (var i = 0; i < step.Checks.Count; i++)
+                {
+                    var key = LessonBook.CheckId(step.Id, i + 1);
+                    allowed.Add(LessonBook.StepId(lesson.Id, key, "text"));
+                    allowed.Add(LessonBook.StepId(lesson.Id, key, "help"));
+                    allowed.UnionWith(Enumerable.Range(1, step.Checks[i].Options.Count).Select(n => LessonBook.StepId(lesson.Id, key, "option." + n.ToString(CultureInfo.InvariantCulture))));
+                }
+
                 allowed.UnionWith(Enumerable.Range(1, LessonBook.MaxOptions).Select(n => LessonBook.StepId(lesson.Id, step.Id, "option." + n.ToString(CultureInfo.InvariantCulture))));
             }
         }

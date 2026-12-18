@@ -71,7 +71,7 @@ public sealed partial class DialoguePanel : IFrameLayer
     private static IReadOnlyList<PanelRow> VisibleExchange(DialogueModel dialogue, LessonView? step, LessonOffer? offer)
     {
         var rows = dialogue.PanelRows();
-        if (dialogue.Expanded || (step is null && offer is null))
+        if (dialogue.Expanded || (step is null && offer is not { ShowButton: false }))
         {
             return rows;
         }
@@ -160,7 +160,7 @@ public sealed partial class DialoguePanel : IFrameLayer
         if (step is not null)
         {
             var instruction = step.Type == LessonStepType.Recap && step.RecapLines.Count > 0
-                ? ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines.Take(2))
+                ? step.English + " · " + ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines)
                 : step.English;
             // A dedicated retry or help prompt replaces the original speaking cue.
             // A generic "try again" still needs the question beside it.
@@ -177,7 +177,7 @@ public sealed partial class DialoguePanel : IFrameLayer
                 ? (IReadOnlyList<string>)[]
                 : TextWrap.Wrap(step.Hint, innerWidth, measure);
             var buttons = new List<(LessonAction Action, string Label)>();
-            if (step.Type == LessonStepType.Listen && !step.CanContinue)
+            if (step.Options.Count > 0 && !step.CanContinue)
             {
                 for (var i = 0; i < step.Options.Count && i < 4; i++)
                 {
@@ -196,6 +196,12 @@ public sealed partial class DialoguePanel : IFrameLayer
 
         if (offer is not null)
         {
+            if (offer.ShowButton)
+            {
+                var label = $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui(offer.ActionKey)}";
+                return Paginate([], [], [(LessonAction.Start, label)]);
+            }
+
             var inst = TextWrap.Wrap(offer.English, innerWidth, measure);
             var replies = TextWrap.Wrap(ui.Ui("orderOfferAsk"), innerWidth, measure);
             return Paginate(inst, replies, []);

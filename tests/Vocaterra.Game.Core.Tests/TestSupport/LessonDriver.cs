@@ -12,6 +12,29 @@ namespace Vocaterra.Game.Core.Tests.TestSupport;
 /// </summary>
 internal static class LessonDriver
 {
+    public static void SkipPractice(VoxelSession session)
+    {
+        while (session.Lessons.Engaged)
+        {
+            if (session.Lessons.Current is { Checks.Count: > 0 })
+            {
+                _ = DoStep(session);
+                return;
+            }
+
+            Assert.True(session.Lessons.Skip());
+        }
+    }
+
+    public static void AnswerChecks(LessonRunner runner)
+    {
+        while (runner.CurrentCheck is { } check)
+        {
+            Assert.True(runner.Pick(check.Correct));
+            Assert.True(runner.Continue());
+        }
+    }
+
     /// <summary>One step as the driver did it: the step's id and type, the line the learner sent (if any) and how the step ended.</summary>
     /// <param name="Id">The step's id.</param>
     /// <param name="Type">The wire name of its type.</param>
@@ -31,12 +54,18 @@ internal static class LessonDriver
     public static Done DoStep(VoxelSession session)
     {
         var runner = session.Lessons;
+        if (runner.AtPause)
+        {
+            Assert.True(runner.Continue());
+        }
+
         var step = runner.Current ?? throw new InvalidOperationException("No lesson step is in progress.");
         var lessonId = runner.Active!.Id;
         var before = runner.OutcomesOf(lessonId).Count;
         string? sent = null;
         IReadOnlyList<string> shown = [];
         GuideTurn? turn = null;
+        AnswerChecks(runner);
         switch (step.Type)
         {
             case LessonStepType.Listen:
@@ -56,6 +85,11 @@ internal static class LessonDriver
             default:
                 Assert.True(runner.Continue());
                 break;
+        }
+
+        if (runner.AtPause)
+        {
+            Assert.True(runner.Continue());
         }
 
         // The step ends; a review step after it that has nothing due is skipped at once (X06), so its outcome may follow.

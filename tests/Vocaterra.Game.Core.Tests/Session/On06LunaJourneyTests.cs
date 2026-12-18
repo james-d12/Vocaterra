@@ -73,10 +73,7 @@ public sealed class On06LunaJourneyTests
         Assert.Equal((0, 0), session.Journey.MissingSupplies(session.Simulation.Inventory));
 
         // Skipping lesson exercises must NOT complete the handover!
-        while (session.Lessons.Engaged)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         Assert.False(session.Journey.HandoverDone);
         Assert.Equal(LunaJourneyStage.GatheringSupplies, session.Journey.Stage);
@@ -198,10 +195,7 @@ public sealed class On06LunaJourneyTests
         var session = TestGame.NewSession();
         Stage.TeleportToNpc(session, NpcService.GuideAgent);
         _ = session.OpenTalk(NpcService.GuideAgent);
-        while (session.Lessons.Engaged)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         session.EndTalk();
         var loaded1 = SaveGame.Load(SaveGame.Save(session), TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
@@ -369,10 +363,7 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Berry, 3));
         Stage.TeleportToNpc(session, NpcService.GuideAgent);
         _ = session.OpenTalk(NpcService.GuideAgent);
-        while (session.Lessons.Engaged)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         session.EndTalk();
         Assert.True(session.HandOverToLuna());

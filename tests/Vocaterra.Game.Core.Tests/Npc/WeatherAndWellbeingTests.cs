@@ -191,10 +191,7 @@ public sealed class WeatherAndWellbeingTests
         SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "smith");
         _ = session.OpenTalk("smith");
-        for (var i = 0; session.Lessons.Engaged && i < 50; i++)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         var uses = session.Events.OfType<PhraseUse>().Count();
         var hot = session.Say("hace mucho calor");

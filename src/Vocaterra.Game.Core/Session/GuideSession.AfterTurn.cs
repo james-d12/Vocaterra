@@ -11,11 +11,24 @@ namespace Vocaterra.Game.Core.Session;
 
 public abstract partial class GuideSession
 {
-    // Y14: «sí» or «no» to a class offer (LessonRunner.OnClassTurn) is the answer to the offer, though the NPC's own prompt (the trade's) takes no confirm. The turn is
-    // graded as the class takes it, confirm or deny and understood, before anything records it: the learner's history, the word progress, the phrase log and the panel
-    // all see the same verdict. A turn the core understood, and a spoken one the recognizer was not sure of (D-game-9: the microphone's trouble, logged as such), are left as they are.
+    // Grade the reply in the context of the teacher's question before history, word
+    // progress, the phrase log and the panel record it. Preserve uncertain speech.
     private GuideTurn AsClassAnswer(GuideTurn turn)
     {
+        // A combined reply such as “Estoy bien, ¿y tú?” asks a question in free talk.
+        // In a lesson asking how the player is, credit the answer before that question.
+        if (turn is { Communicated: true, Uncertain: false, Intent: "ask_wellbeing" }
+            && !IsHandOverTurn(turn) && Lessons.CurrentNpc == turn.Npc && Lessons.Focus is { } focus
+            && Phrases.Find(focus.PhraseId) is { Intent: "state_wellbeing" } answerRow)
+        {
+            var line = PhraseSheet.Plain(turn.Line);
+            if (answerRow.Texts.Any(text => line.StartsWith(PhraseSheet.Plain(text) + " ", StringComparison.Ordinal)))
+            {
+                return turn with { Intent = answerRow.Intent };
+            }
+        }
+
+        // An NPC's usual trade prompt may have no way to accept a class invitation.
         if (turn.Communicated || turn.Uncertain || IsHandOverTurn(turn) || Lessons.OfferStandingAt(turn.Npc) is null)
         {
             return turn;
@@ -105,7 +118,10 @@ public abstract partial class GuideSession
             Log(new PhraseUse(tick, time, support.InPlay[0], PhraseUseKind.FailForward, npc, turn.Prompt, turn.Line, turn.Communicated ? turn.Intent : "no request"));
         }
 
-        if (turn.HostEvents.Count > 0)
+        // During a replay, answering a practice prompt must not grant another gift
+        // or change inventory. Conversations outside that lesson are still live.
+        var practiceAnswer = !handOverTurn && Lessons.PractisingAgain && Lessons.UnitFor(npc) is not null;
+        if (!practiceAnswer && turn.HostEvents.Count > 0)
         {
             ApplyHostEvents(npc, turn.HostEvents, turn.FailForward ? "fail_forward" : "request", NpcEffect.CountedSlots(turn.Slots, turn.Line, Data.Words));
         }
@@ -124,17 +140,21 @@ public abstract partial class GuideSession
             _typedTurns++;
         }
 
-        var slow = turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal);
+        // During an invitation, help should repeat the yes/no question slowly. Free-talk
+        // help can otherwise tell the learner to ask for directions or buy something.
+        var classHelp = !handOverTurn && turn.Communicated && !turn.Unsure && IsHelpRequest(turn) && Lessons.OfferStandingAt(npc) is not null;
+        var slow = classHelp || turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal);
         var repeat = turn.Communicated && !turn.Unsure && (slow || turn.HostEvents.Contains(GuideEvents.Repeat, StringComparer.Ordinal));
         // Capture the line before advancing. The new step may itself ask the learner to listen to that line.
-        var last = repeat ? LastLineOf(npc) : null;
+        string? last = null;
         if (repeat)
         {
+            last = handOverTurn ? LastLineOf(npc) : Lessons.ListeningLineAt(npc) ?? LastLineOf(npc);
             Lessons.NoteRepeat(npc);
         }
 
         bool? accepted = null;
-        var handled = !handOverTurn && (Lessons.OnTurn(turn, last, out accepted) || Lessons.OnClassTurn(turn));
+        var handled = classHelp || (!handOverTurn && (Lessons.OnTurn(turn, last, out accepted) || Lessons.OnClassTurn(turn, repeat)));
         var shown = handled || accepted.HasValue
             ? turn with { LessonHandled = handled, AnswerAccepted = accepted }
             : turn;
@@ -162,7 +182,13 @@ public abstract partial class GuideSession
 
         var waited = HandOverOpen;
         shown = HandOverAfter(turn, shown); // issue #42: the line that hands an order over, or a miss at the NPC's receiving prompt
-        LandOfferAfter(turn); // Y11: the mayor's offer is answered, or asked again
+        LandOfferAfter(turn);
+        if (!turn.Unsure && _landOffer == npc && RetryNote is { } landNote)
+        {
+            // A question asked mid-conversation has no opening panel to carry the free-stake explanation.
+            shown = shown with { EnglishNotes = [.. shown.EnglishNotes, landNote] };
+        }
+
         OrderOfferAfter(turn); // issue #54: «sí» to the NPC's offer gives the order, «no» puts it off until the next day (after the lesson's turn: a class offered now waits for the next line)
         if (_talkOpen && string.Equals(Support.Npc, npc, StringComparison.Ordinal) && !turn.Unsure)
         {
@@ -333,7 +359,7 @@ public abstract partial class GuideSession
         var facts = SnapshotFacts();
         var inventory = LiveInventory.Copy();
         return review is null
-            ? new GuideScene(Viewpoint, cursor, Pointer is not null, Inventory: inventory, Facts: facts, PromptOverride: PhraseReview?.Prompt ?? LessonPrompt, Credited: Lessons.CreditedPhrases, OrderHeld: OrderHeldAt(CurrentNpc), ClosedGifts: ClosedGifts, Grant: TeachingNpc is null ? null : PlanGrant(), Offer: BakeOfferOf(CurrentNpc, asked: true), WeatherKey: WeatherKey, Land: PlotFactsFor(CurrentNpc), LessonHolds: Lessons.ShopHeldAt(CurrentNpc))
+            ? new GuideScene(Viewpoint, cursor, Pointer is not null, Inventory: inventory, Facts: facts, PromptOverride: PhraseReview?.Prompt ?? LessonPrompt, Credited: Lessons.CreditedPhrases, OrderHeld: OrderHeldAt(CurrentNpc), ClosedGifts: ClosedGifts, Grant: TeachingNpc is null ? null : PlanGrant(), Offer: BakeOfferOf(CurrentNpc, asked: true), WeatherKey: WeatherKey, Land: PlotFactsFor(CurrentNpc), LessonHolds: Lessons.ShopHeldAt(CurrentNpc), Trade: HandOverOpen ? null : Lessons.TradeAt(CurrentNpc))
             : new GuideScene(Viewpoint, review.Target, Pointer is not null, Review: true, Inventory: inventory, Facts: facts, WeatherKey: WeatherKey);
     }
 }

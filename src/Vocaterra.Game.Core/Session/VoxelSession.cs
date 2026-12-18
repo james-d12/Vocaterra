@@ -141,7 +141,9 @@ public sealed partial class VoxelSession : GuideSession
 
     /// <summary>Whether an objective can count progress this session. Orders start when accepted.</summary>
     /// <param name="spec">The objective.</param>
-    public bool Shown(ObjectiveSpec spec) => spec.IsOrder ? HasOrder(spec.Id) : spec.ShownIn(Day);
+    public bool Shown(ObjectiveSpec spec) => spec.IsOrder ? HasOrder(spec.Id)
+        : spec.Steps.Any(static step => step.Trigger.Event == WorldEvents.PlotBought) ? LandStarted
+        : spec.ShownIn(Day);
 
     /// <summary>The step a save names (<c>camp.wood</c>), or <see langword="null"/> for a key the session's objectives do not have.</summary>
     /// <param name="key">The step's save key, <c>&lt;objective&gt;.&lt;step&gt;</c>.</param>
@@ -223,7 +225,8 @@ public sealed partial class VoxelSession : GuideSession
 
         return current switch
         {
-            null => [new ObjectivePiece(Locale.Ui("objectiveComplete"), ObjectivePieceKind.Support, Done: true)],
+            null => [NextLessonLine()],
+            _ when current == LandObjective => [new ObjectivePiece(LandNextAction(), ObjectivePieceKind.Support)],
             { IsChecklist: true } => Locale.ObjectivePieces(current, lemma => Words.RecordOf(lemma).Known),
             _ => [new ObjectivePiece(Locale.ObjectiveHudLine(current.Id), ObjectivePieceKind.Support)],
         };
@@ -285,6 +288,30 @@ public sealed partial class VoxelSession : GuideSession
     private void PointForObjective(Objective objective)
     {
         var spec = objective.Spec;
+        if (objective == LandObjective)
+        {
+            if (Land.Owned is { } owned)
+            {
+                if (Camp is not null && Simulation.Inventory.Count(ItemId.Torch) == 0)
+                {
+                    PointAtPlace(spec.Person ?? NpcService.GuideAgent, "workbench");
+                    return;
+                }
+
+                PointAtPlot(owned);
+                return;
+            }
+
+            if (Land.Pending is null)
+            {
+                if (Data.Land.Eligible.FirstOrDefault() is { } meadow && Scene.Points.TryGetValue(meadow.Site, out var centre))
+                {
+                    PointAtPlot(Land.Rules.PlotAround(centre.X, centre.Z));
+                }
+                return;
+            }
+        }
+
         // Follow people who can move and recipients of orders. A fixed destination such as the inn has its own marker.
         if (spec.Person is { } person && (spec.IsOrder || person == NpcService.GuideAgent || spec.Destination is null))
         {
@@ -331,16 +358,36 @@ public sealed partial class VoxelSession : GuideSession
 
         if (lines.Count == 0 && lessonLine is null)
         {
-            lines.Add(Single(new ObjectivePiece(Locale.Ui("objectiveComplete"), ObjectivePieceKind.Support, Done: true)));
+            lines.Add(Single(NextLessonLine()));
         }
 
         return new TrackerView(lines.Take(TrackerView.MaxLines).ToList(), Math.Max(0, lines.Count - TrackerView.MaxLines));
+    }
+
+    private ObjectivePiece NextLessonLine()
+    {
+        if (Lessons.Active is { AutoStart: false } paused && (!Lessons.Engaged || !TalkOpen) && Lessons.CurrentNpc is { } npc)
+        {
+            return new ObjectivePiece(Locale.Ui("resumeLesson", ("npc", Data.Npcs.CalledOf(npc)), ("title", paused.ShortTitle)), ObjectivePieceKind.Support);
+        }
+
+        if (Day > 1 && Lessons.Active is null && Lessons.NextLesson is { AutoStart: false, Objective: { } objective })
+        {
+            return new ObjectivePiece(Locale.Ui("nextLesson", ("activity", objective)), ObjectivePieceKind.Support);
+        }
+
+        return new ObjectivePiece(Locale.Ui("objectiveComplete"), ObjectivePieceKind.Support, Done: true);
     }
 
     private static TrackerLine Single(ObjectivePiece piece) => new([piece], [piece]);
 
     private TrackerLine LineOf(Objective objective)
     {
+        if (objective == LandObjective)
+        {
+            return Single(new ObjectivePiece(LandNextAction(), ObjectivePieceKind.Support));
+        }
+
         if (!objective.IsChecklist)
         {
             return Single(new ObjectivePiece(Locale.ObjectiveHudLine(objective.Id), ObjectivePieceKind.Support));
@@ -982,13 +1029,17 @@ public sealed partial class VoxelSession : GuideSession
     protected override string? OrderToOfferAt(string npc) =>
         Objectives.FirstOrDefault(o => o.Spec.IsOrder && !o.Complete && !HasOrder(o.Id) && string.Equals(o.Spec.DeliverTo, npc, StringComparison.Ordinal))?.Id;
 
-    /// <inheritdoc />
-    protected override string? LessonGivingOrder(string order) =>
-        Objectives.FirstOrDefault(o => string.Equals(o.Id, order, StringComparison.Ordinal))?.Spec is { LessonStep: not null } spec ? spec.Lesson : null;
+    internal override bool CanDeliver(string order) =>
+        Data.Objectives.Find(order)?.DeliverTo is { } npc && GoodsHeldOrders(npc).Any(o => o.Id == order);
 
     /// <inheritdoc />
-    protected override void OnLessonStepStarted(LessonEvent step)
+    protected override void OnLessonStepCompleted(LessonEvent step)
     {
+        if (Lessons.IsDone(step.Lesson))
+        {
+            return; // Replaying a conversation never accepts another job.
+        }
+
         foreach (var order in Objectives?.Where(o => o.Spec.IsOrder && !o.Complete && string.Equals(o.Spec.Lesson, step.Lesson, StringComparison.Ordinal)
             && string.Equals(o.Spec.LessonStep, step.StepId, StringComparison.Ordinal)) ?? [])
         {

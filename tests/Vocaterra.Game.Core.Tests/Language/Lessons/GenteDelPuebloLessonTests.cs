@@ -38,6 +38,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var session = NumerosYPanLessonTests.AtStep("(after the last step)", player: player, day: 5); // no step has this id: Números y pan runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("numeros-y-pan"));
         session.EndTalk();
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 6;
         session.Sitting = 6;
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Coin)); // the four coins of the oven went on two loaves
@@ -114,10 +115,10 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("mayor", 5, false, "numeros-y-pan", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 5", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("mayor", 5, false, "diez-monedas", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Contains("Tomás", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the mayor in the square, who shows the smith
-        Assert.Contains("Gente del pueblo", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("people", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("smith", Book.Find("numeros-y-pan")!.Steps[^1].English, StringComparison.Ordinal); // and Números y pan's recap names the smithy as what comes next
         Assert.Equal(["mayor", "smith"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // the mayor, then Domingo: no walk to the farmer
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
@@ -574,9 +575,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     // The class opened at the mayor in session 5 on a session where Números y pan is done by count (the free-talk cases begin before it).
     private static VoxelSession OpenTheClass(VoxelSession session)
     {
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 3);
-        session.Lessons.CountAsCompleted("numeros-y-pan", 4);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 5;
         session.Sitting = 5;
         Stage.TeleportToNpc(session, "mayor");
@@ -589,32 +588,29 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     public void TheClassGivesTheOrderAtItsOrderStepAndTheAnswerIsTheStepsNotTheOffers()
     {
         var session = AtStep("g5-order");
-        Assert.True(session.HasOrder("axe-handle")); // told at the step: it is given when Domingo names the job
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "axe-handle, lesson");
+        Assert.False(session.HasOrder("axe-handle"));
         Assert.Null(session.OrderOffered); // the class owns the talk: no yes-or-no offer stands beside the step
         Assert.Equal((LessonId, "g5-order"), (TestGame.Data.Objectives.Find("axe-handle")!.Lesson, TestGame.Data.Objectives.Find("axe-handle")!.LessonStep));
 
         var turn = session.Say("Sí, por favor");
 
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "axe-handle, lesson");
         Assert.Equal("confirm", turn.Intent);
         Assert.Equal("g5-plan", session.Lessons.Current!.Id);
         Assert.Single(session.GivenOrders, "axe-handle");
     }
 
     [Fact]
-    public void ANoAtTheOrderStepIsNotTheStepsAnswerAndTheOrderStaysGivenAsTheStepBegan()
+    public void ANoAtTheOrderStepLeavesTheJobAndGoesToRecap()
     {
         var session = AtStep("g5-order");
 
         var turn = session.Say("No");
 
         Assert.Equal("deny", turn.Intent);
-        Assert.Equal("g5-order", session.Lessons.Current!.Id); // not credited: the step asks for «sí»
-        Assert.Equal("Not quite. Say: Sí, por favor.", session.Lessons.View!.Hint);
-        Assert.True(session.HasOrder("axe-handle"));
-        _ = session.Say("Sí, por favor");
-        Assert.Equal("g5-plan", session.Lessons.Current!.Id);
-        Assert.Single(session.GivenOrders, "axe-handle");
+        Assert.Equal("g6-recap", session.Lessons.Current!.Id);
+        Assert.Contains(("g5-order", StepOutcome.Skipped), Outcomes(session));
+        Assert.False(session.HasOrder("axe-handle"));
     }
 
     [Theory]
@@ -675,7 +671,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal("g5-order", session.Lessons.Current!.Id);
-        Assert.True(session.HasOrder("axe-handle"));
+        Assert.False(session.HasOrder("axe-handle"));
         _ = session.Say("Sí, por favor");
         Assert.Contains(("g5-order", StepOutcome.Done), Outcomes(session));
     }
@@ -728,6 +724,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         while (session.Lessons.Current is { } step && step.Id != "g6-thanks")
         {
             Assert.NotEqual("g5-order", step.Id);
+            Assert.NotEqual("g5-wood", step.Id);
             _ = Walk(session, step);
         }
 
@@ -745,9 +742,9 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonPausedAtTheOrderStepAndTakenUpAgainAsksTheOrderStepAgain()
     {
-        // Esc at the order step pauses the class; the order was given when the step began, but the step is the learner's still: only a step reached from the one before is skipped.
+        // Closing before answering leaves the invitation open and the job unaccepted.
         var session = AtStep("g5-order");
-        Assert.True(session.HasOrder("axe-handle"));
+        Assert.False(session.HasOrder("axe-handle"));
         session.EndTalk();
         Stage.TeleportToNpc(session, "smith");
 
@@ -783,7 +780,9 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
             _ = Walk(session, step);
         }
 
-        Assert.True(session.HasOrder("axe-handle")); // the step that tells the order gives it, with no offer of his own
+        Assert.False(session.HasOrder("axe-handle"));
+        _ = session.Say("Sí, por favor");
+        Assert.True(session.HasOrder("axe-handle"));
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Npc == "smith" && e.Detail == "axe-handle, lesson");
         Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderOffered && e.Npc == "smith");
         Assert.False(session.Objectives.Single(static o => o.Id == "axe-handle").Complete);

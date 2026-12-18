@@ -3,6 +3,7 @@ using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Language.Lessons;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Xunit.Abstractions;
 
@@ -66,6 +67,26 @@ public sealed class SpokenRouteTests(ITestOutputHelper output)
         }
 
         throw new TimeoutException("The turn did not come back from the worker.");
+    }
+
+    [ModelFact(needsKokoro: false)]
+    [Trait(TestSpeed.Trait, TestSpeed.Slow)]
+    public void PabloHearsPanAfterTheWaterOfferInEnLaTienda()
+    {
+        foreach (var recording in new[] { "quiero-pan-por-favor", "quiero-pan-por-favor.slow", "necesito-pan", "necesito-pan.slow" })
+        {
+            using var session = EnLaTiendaLessonTests.AtBreadRequestAfterWaterOffer();
+            Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
+
+            _ = session.SubmitWav(Repo.Bundle("speech", "guide", $"phrase.{recording}.wav"));
+            var turn = Drain(session).Turn!;
+            output.WriteLine($"Vosk heard '{turn.Line}' on {turn.Prompt} ({turn.Confidence:0.00})");
+            Assert.Contains("pan", turn.Line.Split(' '));
+            Assert.Equal("shopkeeper.need", turn.Prompt);
+            Assert.Equal("request_item", turn.Intent);
+            Assert.Equal(1, session.Simulation.Inventory.Count(TestItems.Bread));
+            Assert.Equal("s4-got", session.Lessons.Current?.Id);
+        }
     }
 
     [ModelFact(needsKokoro: false)]

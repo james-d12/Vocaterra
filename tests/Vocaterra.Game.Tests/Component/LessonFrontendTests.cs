@@ -120,7 +120,7 @@ public sealed class LessonFrontendTests
             switch (kind)
             {
                 case ScriptStepKind.LessonStart:
-                    Assert.True(Session.Lessons.Start(value));
+                    Assert.True(Session.Lessons.Start(value, scripted: true));
                     Lesson.Pump();
                     break;
                 case ScriptStepKind.LessonContinue:
@@ -364,13 +364,27 @@ public sealed class LessonFrontendTests
     }
 
     [Fact]
+    public void RecapQuestionsShowAnswersUntilThePlayerCanContinue()
+    {
+        var step = Step(LessonStepType.Recap, "What did you buy?", options: ["Bread", "Water", "Wood"]) with { CanSkip = false, CheckNumber = 1 };
+        var question = DialoguePanel.BuildInlineLesson(English, step, null, 800, Measure)!;
+        Assert.Equal([step.English], question.InstructionRows);
+        Assert.Equal([LessonAction.Option1, LessonAction.Option2, LessonAction.Option3], question.Buttons.Select(b => b.Action));
+
+        var answered = DialoguePanel.BuildInlineLesson(English, step with { CanContinue = true, Hint = "Correct." }, null, 800, Measure)!;
+        Assert.Equal(["Correct."], answered.HintRows);
+        Assert.Equal(LessonAction.Continue, Assert.Single(answered.Buttons).Action);
+    }
+
+    [Fact]
     public void TheLessonKeysMapToTheirActions()
     {
+        Assert.Equal(LessonAction.Start, LessonActions.ForKey(LessonKey.L));
         Assert.Equal(LessonAction.Continue, LessonActions.ForKey(LessonKey.Enter));
         Assert.Equal(LessonAction.Skip, LessonActions.ForKey(LessonKey.K));
         Assert.Equal([0, 1, 2, 3], new[] { LessonKey.D1, LessonKey.D2, LessonKey.D3, LessonKey.D4 }.Select(static k => LessonActions.OptionIndex(LessonActions.ForKey(k)!.Value)!.Value));
         Assert.Null(LessonActions.OptionIndex(LessonAction.Skip));
-        Assert.Equal(["Enter", "K", "H", "1", "2", "3", "4", "M"], Enum.GetValues<LessonAction>().Select(LessonActions.KeyLabel));
+        Assert.Equal(["L", "Enter", "K", "H", "1", "2", "3", "4", "M"], Enum.GetValues<LessonAction>().Select(LessonActions.KeyLabel));
     }
 
     // ---- The front-end.
@@ -420,6 +434,8 @@ public sealed class LessonFrontendTests
         var (view, offer) = lesson.State();
         Assert.Null(view);
         Assert.Equal("sample", offer!.LessonId);
+        Assert.False(offer.ShowButton);
+        Assert.False(lesson.Handles(LessonKey.L));
         Assert.False(lesson.Handles(LessonKey.K)); // nothing to skip yet
         Assert.False(lesson.Handles(LessonKey.Enter));
 
@@ -444,7 +460,12 @@ public sealed class LessonFrontendTests
         Assert.NotNull(lesson.State().Offer);
         Assert.True(session.Say("No, gracias").LessonHandled);
         Assert.NotNull(session.Lessons.OfferFor("guide"));
-        Assert.Equal((null, null), lesson.State());
+        var offer = lesson.State().Offer;
+        Assert.True(offer?.ShowButton);
+        var panel = DialoguePanel.BuildInlineLesson(English, null, offer, 800, Measure)!;
+        Assert.Empty(panel.HintRows);
+        Assert.Equal(LessonAction.Start, Assert.Single(panel.Buttons).Action);
+        Assert.True(lesson.PressKey(LessonKey.L));
     }
 
     [Fact]

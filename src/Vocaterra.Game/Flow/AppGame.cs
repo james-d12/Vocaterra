@@ -39,6 +39,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private const int ScriptedFrames = 4;
 
     private readonly LaunchOptions _options;
+    private readonly LessonQa? _qa;
     private readonly LocaleText _ui;
     private readonly SettingsTabMemory _tabMemory = new(); // the settings page's last tab, kept across the title and the worlds while the game runs (Q06)
     private readonly WorldStore _store;
@@ -96,7 +97,8 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     /// <param name="notice">A line the title shows on its first page, or <see langword="null"/>.</param>
     /// <param name="terrainOptions">The bundle's terrain options, one slider each on the New game page (Q03).</param>
     /// <param name="speechDownloads">The speech models' downloads (G03), or <see langword="null"/> for a run that offers none (a scripted run): the title's settings and every world get the Speech tab and the mic check's download offer.</param>
-    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions, ISpeechModelDownloads? speechDownloads = null)
+    /// <param name="qa">The dedicated lesson picker, only in a QA run.</param>
+    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions, ISpeechModelDownloads? speechDownloads = null, LessonQa? qa = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(ui);
@@ -104,6 +106,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         ArgumentNullException.ThrowIfNull(readSettings);
         ArgumentNullException.ThrowIfNull(randomSeed);
         _options = options;
+        _qa = qa;
         _ui = ui;
         _store = store;
         _settingsPath = settingsPath;
@@ -208,10 +211,29 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         switch (_phase)
         {
             case Phase.Title:
-                UpdateTitle();
+                if (_qa is null)
+                {
+                    UpdateTitle();
+                }
+                else
+                {
+                    UpdateLessonPicker();
+                }
                 break;
             case Phase.Making:
-                Make();
+                if (_qa is null)
+                {
+                    Make();
+                }
+                else if (_qa.Build(_options) is { } started)
+                {
+                    StartWorld(started);
+                    Window.Title = $"{_ui.Ui("qaTitle")} · {_qa.Selection}    {_ui.Ui("qaControls")}";
+                }
+                else
+                {
+                    _phase = Phase.Title;
+                }
                 break;
             case Phase.World:
                 _world!.Update(gameTime);
@@ -247,6 +269,10 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         if (_phase == Phase.Making)
         {
             TitleDrawer.DrawMaking(_spriteBatch, _pixel!, _fonts!, _ui, canvasWidth, canvasHeight);
+        }
+        else if (_phase == Phase.Title && _qa is not null)
+        {
+            _qa.Draw(_spriteBatch, _pixel!, _fonts!, canvasWidth, canvasHeight);
         }
         else if (_phase == Phase.Title)
         {
@@ -357,6 +383,26 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         _title.Start(page, notice);
         _titleFrames = 0;
         _titleWait = ScriptedFrames; // a page is drawn for a few frames before the script's first step at it
+    }
+
+    private void UpdateLessonPicker()
+    {
+        _titleFrames++;
+        if (_options.IsScreenshotRun || !IsActive)
+        {
+            return;
+        }
+
+        var input = _devices.Read();
+        _devices.Commit(input);
+        if (input.Pressed(GameKey.Escape))
+        {
+            Exit();
+        }
+        else if (_qa!.Choose(input, _canvas.Width, _canvas.Height))
+        {
+            _phase = Phase.Making;
+        }
     }
 
     private void UpdateTitle()
@@ -521,8 +567,16 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private void EndWorld()
     {
         var back = _world!.ReturnToTitle;
+        var restart = _world.RestartLessonQa;
         CloseWorld();
-        if (back)
+        if (_qa is not null && (back || restart))
+        {
+            _devices.Start();
+            IsMouseVisible = true;
+            Window.Title = $"Vocaterra · {_ui.Ui("qaTitle")}";
+            _phase = restart ? Phase.Making : Phase.Title;
+        }
+        else if (back)
         {
             Console.WriteLine("menu: back to the title screen");
             (_title, _canvas, _devices) = MakeTitle(PlayerSettings.Resolve(_readSettings(), _options.WithoutStartFlags().ToLaunchSettings()));

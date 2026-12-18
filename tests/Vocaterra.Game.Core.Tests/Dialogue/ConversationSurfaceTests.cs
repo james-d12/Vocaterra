@@ -102,6 +102,17 @@ public sealed class ConversationSurfaceTests : IDisposable
         Assert.Single(dialogue.PanelRows(), row => row.Line.Text == "No audio");
     }
 
+    [Fact]
+    public void ChoosingWhetherToTakeAStakeShowsTheFreeChoiceInTheCollapsedPanel()
+    {
+        var (dialogue, session) = Panel();
+        var note = session.Locale.Ui("landStakeAsk");
+        Say(dialogue, Turn("¿Cuánto cuesta el terreno?", spoken: true) with { EnglishNotes = [note] });
+
+        Assert.False(dialogue.Expanded);
+        Assert.Contains(dialogue.PanelRows(), row => row.Line.Text == note);
+    }
+
     // ---- The coaching line: one, by case.
 
     [Fact]

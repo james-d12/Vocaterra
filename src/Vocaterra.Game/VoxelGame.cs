@@ -599,6 +599,8 @@ public sealed partial class VoxelGame : IDisposable
     /// <summary>Whether the player chose Main menu (Q01): the world was saved and closed, and the program goes back to the title screen instead of ending.</summary>
     public bool ReturnToTitle { get; private set; }
 
+    internal bool RestartLessonQa { get; private set; }
+
     /// <summary>Loads what the drawing needs from the graphics device (the window is open): call it once, when the world starts.</summary>
     public void Load()
     {
@@ -610,6 +612,19 @@ public sealed partial class VoxelGame : IDisposable
 
         _drawer.Load(GraphicsDevice, MakeView, LayerStack.Build(_debug, _playtest));
         Console.WriteLine($"scene: {_scene.Name}, seed {_scene.Seed}, {_scene.TreeCount} trees, spawn {_scene.Spawn.Feet.X},{_scene.Spawn.Feet.Y},{_scene.Spawn.Feet.Z}, digest {WorldStateDigest.ComputeHex(_scene.Grid, _session.Simulation.StateHeader)[..16]}");
+        if (_options.LessonQa && _session.Lessons.CurrentNpc is { } teacher)
+        {
+            var feet = _scene.Npc(teacher).Feet;
+            var body = _sim.Player;
+            const double Units = Core.Physics.VoxelPhysics.UnitsPerBlock;
+            _look.LookAt(body.EyeX / Units, body.EyeY / Units, body.EyeZ / Units, feet.X + 0.5, feet.Y + 1.2, feet.Z + 0.5);
+            _dialogueScreen.Open(teacher, null);
+            _lesson.Pump();
+            _toasts.Show(_session.Locale.Ui("qaControls"));
+            _devices.Commit(_devices.Read()); // Consume the picker input before the first lesson frame.
+            return;
+        }
+
         _beacon.PlaceAtStart(_scene, _options.Beacon, loaded: _options.LoadPath is not null || _options.SkipToSession is not null); // a skipped game starts where a load would (V12c)
     }
 

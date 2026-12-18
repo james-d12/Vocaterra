@@ -26,7 +26,7 @@ public abstract partial class GuideSession
         var phraseReview = PhraseReview;
         var support = Support.Snapshot();
         var scene = review is null
-            ? new GuideScene(Viewpoint, cursor, Pointer is not null, Inventory: LiveInventory, PromptOverride: phraseReview?.Prompt ?? LessonPrompt, Credited: Lessons.CreditedPhrases, OrderHeld: OrderHeldAt(CurrentNpc), ClosedGifts: ClosedGifts, Grant: TeachingNpc is null ? null : PlanGrant(), Offer: BakeOfferOf(CurrentNpc, asked: true), WeatherKey: WeatherKey, Land: PlotFactsFor(CurrentNpc), LessonHolds: Lessons.ShopHeldAt(CurrentNpc))
+            ? new GuideScene(Viewpoint, cursor, Pointer is not null, Inventory: LiveInventory, PromptOverride: phraseReview?.Prompt ?? LessonPrompt, Credited: Lessons.CreditedPhrases, OrderHeld: OrderHeldAt(CurrentNpc), ClosedGifts: ClosedGifts, Grant: TeachingNpc is null ? null : PlanGrant(), Offer: BakeOfferOf(CurrentNpc, asked: true), WeatherKey: WeatherKey, Land: PlotFactsFor(CurrentNpc), LessonHolds: Lessons.ShopHeldAt(CurrentNpc), Trade: HandOverOpen ? null : Lessons.TradeAt(CurrentNpc))
             : new GuideScene(Viewpoint, review.Target, Pointer is not null, Review: true, Inventory: LiveInventory, WeatherKey: WeatherKey);
         var turn = _npcs.Say(CurrentNpc, line, scene, StoredTime, StateDigest());
         if (review is not null && turn.Communicated)
@@ -421,15 +421,15 @@ public abstract partial class GuideSession
             Lessons.OnEvent(world); // a lesson's do step waits for a world event (S16)
             OnWorldEvent(world);
         }
-        else if (gameEvent is LessonEvent { Kind: LessonEventKind.StepStarted } step)
+        else if (gameEvent is LessonEvent { Kind: LessonEventKind.StepDone, Outcome: StepOutcome.Done } step)
         {
-            OnLessonStepStarted(step); // issue #54: the step of a lesson that tells an order gives it
+            OnLessonStepCompleted(step); // issue #54: a successful answer can accept a job
         }
     }
 
-    /// <summary>A lesson step began (issue #54): the 3D scene gives the order whose lesson tells it at this step (<c>lessonStep</c>). The base game has no orders.</summary>
+    /// <summary>A learner completed a lesson step (issue #54): the 3D scene gives the order whose lesson tells it at this step (<c>lessonStep</c>). The base game has no orders.</summary>
     /// <param name="step">The lesson event.</param>
-    protected virtual void OnLessonStepStarted(LessonEvent step)
+    protected virtual void OnLessonStepCompleted(LessonEvent step)
     {
     }
 

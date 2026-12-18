@@ -9,6 +9,9 @@ public enum LessonKey
     /// <summary>K.</summary>
     K,
 
+    /// <summary>L.</summary>
+    L,
+
     /// <summary>The key 1.</summary>
     D1,
 

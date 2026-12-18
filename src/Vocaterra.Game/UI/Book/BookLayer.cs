@@ -176,9 +176,12 @@ public sealed class BookLayer : IFrameLayer
         DrawRibbons(spriteBatch, pixel, font, geometry, page, view.Session.Locale); // over the leaf: the ribbons hang from the top edge whatever page is turning
 
         var hintRoom = geometry.Panel.Width - 56;
-        var hints = page == BookPage.Diary
-            ? DiaryLayer.HintsFor(font, view.Session.Locale, view.Diary, hintRoom)
-            : Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom);
+        var hints = page switch
+        {
+            BookPage.Diary => DiaryLayer.HintsFor(font, view.Session.Locale, view.Diary, hintRoom),
+            BookPage.Lessons => Fit(font, view.Session.Locale.Ui(view.Session.Lessons.PractisingAgain ? "bookPracticeKeys" : "bookLessonKeys"), hintRoom),
+            _ => Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom),
+        };
         InkText(spriteBatch, font, hints, new Vector2(geometry.Panel.X + 28, geometry.Panel.Bottom - 24), Cream);
     }
 
@@ -420,7 +423,7 @@ public sealed class BookLayer : IFrameLayer
             var box = new Rectangle(right - BookPractise.ButtonWidth, top + 1, BookPractise.ButtonWidth, BookGeometry.LineHeight - 3);
             spriteBatch.Draw(pixel, box, new Color(246, 236, 210));
             DrawHelpers.Border(spriteBatch, pixel, box, 1, InkKnown);
-            var practise = BookPractise.Label(view.Session.Locale, line.Ask);
+            var practise = line.Mark == BookMark.Half ? view.Session.Locale.Ui("bookResume") : BookPractise.Label(view.Session.Locale, line.Ask);
             var labelWidth = (int)DrawHelpers.Width(font, practise);
             InkText(spriteBatch, font, practise, new Vector2(box.X + ((box.Width - labelWidth) / 2), top + 1), InkKnown);
             rightEdge = box.X - BookSpeakers.Gap;
@@ -1012,8 +1015,12 @@ public sealed class BookLayer : IFrameLayer
         spriteBatch.Draw(pixel, new Rectangle(x + 13, y + 3, 1, 10), ink);
     }
 
-    private static void DrawNounIcon(SpriteBatch spriteBatch, FrameView view, string lemma, Rectangle icon, bool grey = false) =>
-        NounIcons.Draw(spriteBatch, view, lemma, icon, PaperShade, grey);
+    private static void DrawNounIcon(SpriteBatch spriteBatch, FrameView view, string lemma, Rectangle icon, bool grey = false)
+    {
+        // Tiles for words not yet met are always grey.
+        var saturation = grey ? 0.0 : NounIcons.Saturation(view.Greyscale, view.Session.Words.RecordOf(lemma).Known);
+        view.VoxelIcons.DrawCell(spriteBatch, NounIcons.CellFor(view.Session.Data, lemma), icon, saturation);
+    }
 
     // The 11 px marks (U07): a lesson's or a unit's state, and how a line the learner said was taken. A box of one pixel with its sign inside, as the mockup draws them.
     private static void DrawMark(SpriteBatch spriteBatch, Texture2D pixel, Rectangle box, BookMark mark, Color accent)

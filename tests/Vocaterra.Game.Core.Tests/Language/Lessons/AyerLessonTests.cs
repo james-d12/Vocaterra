@@ -75,7 +75,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         var expected = new Dictionary<string, string>
         {
             ["y1-how"] = "¡Hola! ¿Qué tal?",
-            ["y2-model"] = "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
+            ["y2-model"] = "Ayer compré pan.",
             ["y2-bought"] = "¿Y tú? ¿Qué compraste ayer?",
             ["y2-more"] = "¿Y qué más compraste?",
             ["y2-where"] = "¿Adónde fuiste ayer?",
@@ -331,9 +331,10 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         Stage.TeleportToNpc(session, "shopkeeper");
         _ = session.OpenTalkForClass("shopkeeper");
 
+        var before = Uses(session, "pedir-agua").Count();
         _ = session.Say("quiero agua, por favor");
 
-        Assert.Single(Uses(session, "pedir-agua"));
+        Assert.Equal(before + 1, Uses(session, "pedir-agua").Count());
     }
 
     [Fact]

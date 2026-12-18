@@ -160,7 +160,7 @@ public sealed class OrderOfferTests
     }
 
     [Fact]
-    public void AClassAtTheSameNpcIsOfferedOnceTheOrdersOfferIsAnsweredAndTheSameSiDoesNotTakeIt()
+    public void AClassComesBeforeAnUnrelatedOrderAndYesOnlyTakesTheClass()
     {
         // Since Z08 Mar's class tells his order, so no shipped class sits beside an order of its own: the case is Mar's order with the class's step taken off it.
         var book = TestGame.Data.Objectives;
@@ -174,17 +174,10 @@ public sealed class OrderOfferTests
         SessionSkip.Apply(session, 3); // El pueblo, Mar's class, is open; his order is not its
         Stage.TeleportToNpc(session, "fisher");
 
-        Assert.Equal([MarOffers], session.OpenTalk("fisher").Lines);
-        Assert.Null(session.Lessons.OfferStandingAt("fisher")); // held back while he waits for the answer
-        var yes = session.Say("Sí.");
-
-        Assert.True(session.HasOrder("fruit-for-mar"));
-        Assert.Equal("el-pueblo", session.Lessons.OfferStandingAt("fisher")); // offered now, in the same talk
-        Assert.False(session.Lessons.Engaged); // the «sí» was the order's
-        Assert.Contains(session.Lessons.TakeLines(), static line => line.Contains("clase", StringComparison.Ordinal));
-        Assert.Equal(["fisher.accept_order"], yes.HostEvents);
-
+        _ = session.OpenTalk("fisher");
+        Assert.Equal("el-pueblo", session.Lessons.OfferStandingAt("fisher"));
         _ = session.Say("Sí.");
+        Assert.False(session.HasOrder("fruit-for-mar"));
         Assert.Equal("el-pueblo", session.Lessons.Active?.Id);
         Assert.True(session.Lessons.Engaged);
     }

@@ -197,16 +197,33 @@ public sealed class PassLockTests
     }
 
     [Fact]
-    public void Given_TheRequiredLessons_When_TheyAreCompared_Then_TheyAreEveryLessonOfTheBookButTheOptionalBakeryClass()
+    public void FollowingTheBookOpensThePassAtTheMarketAndLeavesOnlyBaking()
     {
-        // Z14: the thirteen lessons of the book, first-words to el-mercado, in the book's order; the bakery class (en-la-panaderia) is optional and not required.
-        Assert.Equal(TestGame.Data.Lessons.Lessons.Select(static l => l.Id).Where(static id => id != "en-la-panaderia"), Required);
-        Assert.Equal(13, Required.Count);
-        Assert.Equal(["first-words", "el-mercado"], [Required[0], Required[^1]]);
+        var session = NewSession();
+        var lessons = session.Lessons.Book.Lessons;
+        Assert.Equal("en-la-panaderia", lessons[^1].Id);
+        Assert.Equal("el-mercado", lessons[^2].Id);
+        foreach (var lesson in lessons.SkipLast(1))
+        {
+            Assert.False(session.Pass.IsOpen);
+            if (lesson.Id == "first-class")
+            {
+                session.SkipToEnding();
+                session.Day = 2;
+            }
+
+            session.MarkMet(lesson.Npc);
+            Assert.Equal(lesson.Id, session.Lessons.OfferFor(lesson.Npc)?.LessonId);
+            session.Lessons.CountAsCompleted(lesson.Id, lesson.Session);
+            session.Step([]);
+        }
+
+        Assert.True(session.Pass.IsOpen);
+        Assert.Single(Opened(session));
     }
 
     [Fact]
-    public void Given_ThePassAndTheBakeryClassNotDone_When_TheThirteenLessonsAreDone_Then_ThePassOpens()
+    public void Given_ThePassAndTheBakeryClassNotDone_When_TheMainLessonsAreDone_Then_ThePassOpens()
     {
         var session = NewSession();
         Complete(session, Required);

@@ -30,8 +30,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionThreeAtFisher(string player = "Mateo")
     {
         var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
-        Stage.CountLunasClassesDone(session);
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 3; // Z10b: the lesson's session (its json says 3), so the next lesson (session 4) is a session later
         session.Sitting = 3;
         Stage.TeleportToNpc(session, "fisher");
@@ -62,8 +61,8 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("fisher", 3, false, "en-la-tienda", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 3", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("fisher", 3, false, "tres-frutas", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Contains("Mar", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bridge", lesson.Objective, StringComparison.Ordinal); // the objective line sends the player down the road to the bridge
         Assert.Equal(["fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // no walk: the class stays at the bridge
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
@@ -350,12 +349,12 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     public void TheClassGivesTheOrderAtItsFourthStepAndTheAnswerIsTheStepsNotTheOffers()
     {
         var session = AtStep("r4-order");
-        Assert.True(session.HasOrder("fruit-for-mar")); // told at the step: it is given when Mar asks
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "fruit-for-mar, lesson");
+        Assert.False(session.HasOrder("fruit-for-mar"));
         Assert.Null(session.OrderOffered); // the class owns the talk: no yes-or-no offer stands beside the step
 
         var turn = session.Say("Sí, por favor");
 
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "fruit-for-mar, lesson");
         Assert.Equal("confirm", turn.Intent);
         Assert.Equal("r5-thanks", session.Lessons.Current!.Id);
         Assert.Equal("Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.", session.Lessons.Book.Find(LessonId)!.Steps.Single(static s => s.Id == "r4-order").Line!.Text); // «traer» of his own offer is above A1
@@ -366,7 +365,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     public void WhenTheClassIsOpenMarOffersTheClassAndNotTheOrderAndANoToTheClassLetsHimOfferTheOrderNext()
     {
         var session = NewSession();
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -399,7 +398,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.Contains("fruit-for-mar", session.OrdersDeclinedToday);
 
         // The class opens the same day (the offer is the class's), and its fourth step asks again and gives the order.
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -410,7 +409,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal("r4-order", session.Lessons.Current!.Id);
-        Assert.True(session.HasOrder("fruit-for-mar"));
+        Assert.False(session.HasOrder("fruit-for-mar"));
         _ = session.Say("Sí, por favor");
         Assert.Contains(("r4-order", StepOutcome.Done), Outcomes(session));
     }
@@ -427,7 +426,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.True(session.HasOrder("fruit-for-mar"));
         Assert.Single(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "fruit-for-mar, offer");
 
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -459,7 +458,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.True(session.Objectives.Single(static o => o.Id == "fruit-for-mar").Complete);
         Assert.Equal(2, session.Simulation.Inventory.Count(ItemId.Coin));
 
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -484,9 +483,9 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonPausedAtTheOrderStepAndTakenUpAgainAsksTheOrderStepAgain()
     {
-        // Esc at the fourth step pauses the class; the order was given when the step began, but the step is the learner's still: only a step reached from the one before is skipped.
+        // Closing before answering leaves the invitation open and the job unaccepted.
         var session = AtStep("r4-order");
-        Assert.True(session.HasOrder("fruit-for-mar"));
+        Assert.False(session.HasOrder("fruit-for-mar"));
         session.EndTalk();
         Stage.TeleportToNpc(session, "fisher");
 

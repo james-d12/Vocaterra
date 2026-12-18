@@ -37,7 +37,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return;
         }
 
-        var key = $"{view.LessonId}:{view.StepNumber}";
+        var key = $"{view.LessonId}:{view.StepNumber}:{view.Type}:{view.CheckNumber}";
         if (string.Equals(key, _stepKey, StringComparison.Ordinal))
         {
             return;
@@ -88,15 +88,17 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return (view, null);
         }
 
-        // A class can still be available after a refusal or while a quest owns the
-        // conversation. Only prompt for a reply that this teacher will actually take.
-        if (!dialogue.DeliveryReply && session.Lessons.OfferStandingAt(dialogue.Npc) is { } standing
-            && session.Lessons.OfferFor(dialogue.Npc) is { } offer && offer.LessonId == standing)
+        var npc = dialogue.Npc;
+        if (dialogue.DeliveryReply || session.OrderOffered is not null || session.LandOffered || !session.MayOfferClass(npc))
         {
-            return (null, offer);
+            return (null, null);
         }
 
-        return (null, null);
+        // Only a spoken invitation can be answered with Sí. After a chat, refusal
+        // or completed class the teacher can still offer a separate action.
+        var offer = session.Lessons.OfferFor(npc) ?? session.Lessons.PracticeFor(npc);
+        return (null, offer is null || session.Lessons.OfferStandingAt(npc) == offer.LessonId
+            ? offer : offer with { ShowButton = true });
     }
 
     // The panel is open on the NPC the engaged lesson is attached to: a lesson that stays engaged (autoStart) is not drawn over another NPC's panel.
@@ -115,10 +117,11 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         var (view, offer) = State();
         return LessonActions.ForKey(key) switch
         {
+            LessonAction.Start => offer is { ShowButton: true },
             LessonAction.Continue => view is { CanContinue: true },
-            LessonAction.Skip => view is not null,
+            LessonAction.Skip => view is { CanSkip: true },
             LessonAction.More => view is not null || offer is not null,
-            LessonAction.Option1 or LessonAction.Option2 or LessonAction.Option3 or LessonAction.Option4 => view is { Type: LessonStepType.Listen, CanContinue: false },
+            LessonAction.Option1 or LessonAction.Option2 or LessonAction.Option3 or LessonAction.Option4 => view is { Options.Count: > 0, CanContinue: false },
             _ => false,
         };
     }
@@ -141,6 +144,9 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         bool done;
         switch (action)
         {
+            case LessonAction.Start:
+                done = offerState is { ShowButton: true } offer && runner.Start(offer.LessonId);
+                break;
             case LessonAction.Continue:
                 var lessonId = runner.Active?.Id;
                 var recap = runner.Current is { Type: LessonStepType.Recap };
@@ -179,7 +185,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
 
         if (done)
         {
-            if (action is LessonAction.Continue or LessonAction.Skip)
+            if (action is LessonAction.Start or LessonAction.Continue or LessonAction.Skip)
             {
                 dialogue.BeginExchange();
             }

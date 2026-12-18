@@ -63,7 +63,7 @@ public sealed class ClassTests
 
         _ = session.OpenTalk("shopkeeper");
 
-        Assert.Equal("en-la-tienda", session.Lessons.OfferStandingAt("shopkeeper")); // Z07: the mayor's first class is no longer open on day 2; the stall's is
+        Assert.Equal("una-botella", session.Lessons.OfferStandingAt("shopkeeper")); // Z07: the mayor's first class is no longer open on day 2; the stall's is
         Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "shopkeeper.class_offer.1" && c.Npc == "shopkeeper"); // his offer is in his own voice (his poolPrefix is shop)
         var turn = session.Say("No, gracias.");
         Assert.True(turn.LessonHandled);

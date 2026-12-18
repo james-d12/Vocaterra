@@ -72,7 +72,11 @@ public sealed class TriggerTests
         // V15: El mercado's wood (a pickup's noun) and its purchase of apples (a gift's detail).
         var filters = TestGame.Data.Lessons.Lessons.Where(static l => l.Id != "en-la-tienda").SelectMany(static l => l.Steps).Where(static s => s.Type == LessonStepType.Do && s.Detail is not null).ToList();
 
-        Assert.Equal(9, filters.Count); // Z14 part B: El mercado no longer waits for the apples (item_given manzana, request); W10: the class's bake (procedure_done, pan); Z04: the old first class's fruit pickup went; Z08: El pueblo's two walks (the bakery and the smithy) went with its old twenty-four steps
+        Assert.Equal(11, filters.Count);
+        Assert.Equal(new Trigger(WorldEvents.BottleFilled, Detail: "agua"), filters[0].Trigger);
+        Assert.Equal(new Trigger(WorldEvents.ItemCrafted, Detail: "antorcha"), filters[4].Trigger);
+        filters.RemoveAt(4);
+        filters.RemoveAt(0); // Z14 part B: El mercado no longer waits for the apples (item_given manzana, request); W10: the class's bake (procedure_done, pan); Z04: the old first class's fruit pickup went; Z08: El pueblo's two walks (the bakery and the smithy) went with its old twenty-four steps
         Assert.Equal(
             [new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.OrderDelivered, "baker", "oven-wood"), new Trigger(WorldEvents.ItemGiven, "baker", "pan, request")],
             filters.Take(3).Select(static s => s.Trigger));

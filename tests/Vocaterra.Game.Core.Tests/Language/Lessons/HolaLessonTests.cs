@@ -244,6 +244,7 @@ public sealed class HolaLessonTests
     public void ThePlayersNameFillsTheRecapAndTheSummary()
     {
         var session = AtStep("h15-recap", "Siobhán");
+        LessonDriver.AnswerChecks(session.Lessons);
 
         var view = session.Lessons.View!;
 

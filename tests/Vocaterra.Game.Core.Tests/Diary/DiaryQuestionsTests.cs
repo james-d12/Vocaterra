@@ -36,7 +36,7 @@ public sealed class DiaryQuestionsTests
 
         var questions = DiaryQuestions.Choose(session);
 
-        Assert.Equal(["diary.how", "diary.weather"], questions.Select(static q => q.PromptId));
+        Assert.Equal(["diary.how"], questions.Select(static q => q.PromptId));
     }
 
     [Fact]
@@ -199,7 +199,7 @@ public sealed class DiaryQuestionsTests
         screen.Complete(applied);
 
         Assert.False(model.Thinking);
-        Assert.Equal("diary.weather", model.CurrentQuestion?.PromptId);
+        Assert.Null(model.CurrentQuestion);
         var savedEntry = Assert.Single(session.DiaryJournal.ForDay(session.Day));
         Assert.Equal("diary.how", savedEntry.PromptId);
         Assert.Equal("Estoy bien.", savedEntry.Answer);
@@ -216,7 +216,7 @@ public sealed class DiaryQuestionsTests
         var reopened = new DiaryModel();
         var reopenedScreen = new DiaryScreen(reopened, new InputFocus(), static () => false, session: reloaded);
         Assert.True(reopenedScreen.Open());
-        Assert.Equal("diary.weather", reopened.CurrentQuestion?.PromptId);
+        Assert.Null(reopened.CurrentQuestion);
     }
 
     [Fact]

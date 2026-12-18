@@ -644,7 +644,7 @@
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "text": "¿Quieres un terreno?"
+      "text": "¿Quieres una estaca?"
     },
     {
       "promptId": "mayor.sell",

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Land;
@@ -212,25 +213,30 @@ public sealed partial class VoxelSession
     /// <summary>The play session's objective that waits for the plot to be bought (the one with a step on <c>plot_bought</c>), or <see langword="null"/> when the bundle has none.</summary>
     private Objective? LandObjective => Objectives.FirstOrDefault(static o => o.Spec.Steps.Any(static s => string.Equals(s.Trigger.Event, WorldEvents.PlotBought, StringComparison.Ordinal)));
 
-    /// <summary>
-    /// The offer the NPC who sells the plot opens the talk with (Y11): the stake while the player has none and no plot, marked or owned; the plot once one is marked. Only from the play session the
-    /// land's checklist is shown from (day 2: before it the mayor is still only the villager he was). <see langword="null"/> for any other NPC, and when there is nothing to offer.
-    /// </summary>
-    /// <param name="npc">The NPC the panel opens on.</param>
-    protected override string? LandOfferAt(string npc)
+    // Looking up a price is free. Only the stake, a mark or an existing purchase belongs in the journal.
+    private bool LandStarted => Land.Owned is not null || Land.Pending is not null || Simulation.Inventory.Count(ItemId.Stake) > 0;
+
+    /// <inheritdoc />
+    protected override string? LandOfferAt(string npc) =>
+        !Needs.IsDead && LandObjective is not null && Land.Pending is not null && Land.Owned is null
+        && string.Equals(Data.HostEvents.NpcWith(NpcEffectKind.SellPlot), npc, StringComparison.Ordinal)
+            ? NpcHostEvents.Of(npc, NpcHostEvents.OfferPlot)
+            : null;
+
+    /// <inheritdoc />
+    protected override string PlotOfferNote(string npc)
     {
-        if (!string.Equals(Data.HostEvents.NpcWith(NpcEffectKind.SellPlot), npc, StringComparison.Ordinal) || LandObjective is not { } objective || !Shown(objective.Spec) || Needs.IsDead || Land.Owned is not null)
-        {
-            return null;
-        }
-
-        if (Land.Pending is not null)
-        {
-            return NpcHostEvents.Of(npc, NpcHostEvents.OfferPlot);
-        }
-
-        return Simulation.Inventory.Count(ItemId.Stake) == 0 ? NpcHostEvents.Of(npc, NpcHostEvents.OfferStake) : null;
+        var balance = Simulation.Inventory.Count(ItemId.Coin);
+        var price = Land.Rules.PlotPrice;
+        return Locale.Ui(balance < price ? "landShort" : "landPlotAsk",
+            ("price", price.ToString(CultureInfo.InvariantCulture)),
+            ("balance", balance.ToString(CultureInfo.InvariantCulture)),
+            ("missing", (price - balance).ToString(CultureInfo.InvariantCulture)));
     }
+
+    internal string LandNextAction() => Locale.Ui(Land.Owned is null
+        ? Land.Pending is null ? "landMark" : "landReturn"
+        : Camp is not null ? "landFire" : "landSetUp");
 
     /// <summary>
     /// The exchange of the sale (Y11, <see cref="NpcEffectKind.SellPlot"/>): the price in coins and the stake out, the plot owned and the camp kit in, as one operation that cannot half happen. The order: first the

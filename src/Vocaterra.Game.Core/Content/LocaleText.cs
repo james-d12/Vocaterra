@@ -49,8 +49,9 @@ public sealed class LocaleText
     /// <summary>The interface words the locale must have (<c>ui.&lt;key&gt;</c>).</summary>
     public static IReadOnlyList<string> UiKeys { get; } =
     [
-        "english", "lesson", "stepOf", "continue", "skip", "help", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
-        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
+        "english", "lesson", "stepOf", "continue", "skip", "help", "startLesson", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
+        "qaTitle", "qaError", "qaKeys", "qaChoose", "qaCount", "qaStart", "qaStep", "qaStepKeys", "qaControls",
+        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "lessonCheck", "lessonCorrect", "lessonRetry", "bookLessonJourney", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
         "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
         "objectiveComplete", "sessionCompleteLine",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",
@@ -72,7 +73,7 @@ public sealed class LocaleText
         "bookNounCounts", "bookUsed", "bookUses.one", "bookUses.other", "bookFormCounts", "bookLast", "bookMeaning", "bookForms", "bookLessonCompletedIn",
         "bookLessonCompleted", "bookLessonInProgress", "bookLessonNotStarted", "bookUnit", "bookUnitSteps", "bookLessonCounts", "bookSaidSession", "bookSaidWhere",
         "bookSaidVoice", "bookSaidTyped", "bookSaidButton", "bookSaidLessonStep", "bookSaidLesson", "bookSaidCheck", "bookSaidDiary", "bookSaidTalk", "bookSaidTalkTo",
-        "bookPractise", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
+        "bookPractise", "bookLessonKeys", "bookPracticeKeys", "bookLessonBusy", "bookResume", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
         "reportTitle", "reportHintsFirst", "reportHintsSecond", "reportPlaceholder", "reportCancel", "reportSave", "reportBug", "reportFeature", "reportBlank",
         "reportSaved", "reportNotSaved", "checkTitle", "checkPre", "checkPost", "checkRecall", "checkComprehensionHint", "checkProductionPreface", "checkProductionHint",
         "checkDone", "checkItem", "checkThanks", "checkCounts", "checkThinking", "checkInLog", "checkCloseGame", "checkEnd", "checkListening", "checkAnswerHere",
@@ -82,7 +83,7 @@ public sealed class LocaleText
         "autosaved",
         "sleepHud", "reviewNothingDue", "sleepPrompt", "sleepBedLocked", "endedAtInn", "endedAtFire", "endedAtCamp", "endedWhereFell", "endedAnywhere", "sleptToast", "bookLessonOpen", "bookLessonAfter",
         "bookLessonsAllDone", "foodKept", "drinkKept", "plantedBush", "plantFar", "plantOccupied", "plantFull", "landVillage", "landCamp", "landRoad", "landTakeBack", "buildFar", "buildOccupied", "buildNoNeighbour", "buildNoRoom", "buildWrongGround", "buildOverlaps", "toggleFar", "toggleTrap", "plotVillage", "plotCamp", "plotRoad", "plotOutside", "plotWater", "plotTree", "plotNotGround", "plotSteep", "plotMarked", "plotOwnedHere", "plotOwnedAlready", "plotHud", "plotHudOwned", "diedHunger", "diedThirst", "chestRest", "beaconBelongings",
-        "plotBought", "plotSaleFailed", "plotBeacon", "campBeacon", "landStakeAsk", "landPlotAsk",
+        "plotBought", "plotSaleFailed", "plotBeacon", "campBeacon", "landStakeAsk", "landPlotAsk", "landShort", "landMark", "landReturn", "landSetUp", "landFire", "nextLesson", "resumeLesson", "lessonBreadPrice", "lessonWoodPractice", "lessonWoodSale",
         "campOutside", "campNotLevel", "campBlocked", "campPlayer", "campNoWake", "campHave", "campPlaced", "campPacked", "campPackFull", "campKitBack",
         "faintedHunger", "faintedThirst", "diedDrowned", "faintedDrowned", "effectsOn", "effectsOff",
         "settingsTitle", "settingsRate", "settingsEffects", "settingsRelaxed", "settingsBlur", "blurLow", "blurMedium", "blurHigh", "settingsOn", "settingsOff", "settingsHint",

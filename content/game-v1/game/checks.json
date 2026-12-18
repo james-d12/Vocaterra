@@ -567,12 +567,12 @@
       "intent": "request_item"
     },
     {
-      "id": "hear.ayer-queria-pan",
+      "id": "hear.ayer-compre-pan",
       "kind": "comprehension",
-      "phrase": "ayer-queria-pan",
+      "phrase": "ayer-compre-pan",
       "lesson": "ayer",
-      "line": "ayer.ayer_model.1",
-      "spanish": "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
+      "line": "mayor.lesson_past_bread.1",
+      "spanish": "Ayer compré pan.",
       "options": [{}, {}, {}],
       "correct": 0
     },
@@ -605,8 +605,8 @@
       "kind": "comprehension",
       "phrase": "el-dia-de-ayer",
       "lesson": "ayer-en-el-pueblo",
-      "line": "ayer-en-el-pueblo.day.1",
-      "spanish": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
+      "line": "mayor.lesson_luz_news.1",
+      "spanish": "Ayer Luz hizo pan. Domingo compró madera.",
       "options": [{}, {}, {}],
       "correct": 0
     },

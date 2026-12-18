@@ -32,10 +32,7 @@ public sealed class LessonPhrasesInFreeTalkTests
         SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
-        for (var i = 0; session.Lessons.Engaged && i < 50; i++)
-        {
-            _ = session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(session);
 
         Assert.False(session.Lessons.Engaged);
         return session;

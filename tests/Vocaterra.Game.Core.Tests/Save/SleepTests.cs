@@ -137,6 +137,7 @@ public sealed class SleepTests
         var session = EndedFirstSession();
         session.Day = 2;
         session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas");
         session.OpenTalk("mayor");
         Assert.True(session.Lessons.Start("personas")); // the player says Sí to the mayor's offer
         Assert.True(session.Lessons.Engaged);

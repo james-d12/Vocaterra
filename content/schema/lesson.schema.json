@@ -157,6 +157,12 @@
           "minLength": 1,
           "description": "model, listen, answer: a speech line id (phrase.hola, guide.lesson.hello.1)."
         },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "description": "Recap questions in order. Each number is the zero-based correct option for check.<n> in the locale."
+        },
         "correct": {
           "type": "integer",
           "minimum": 0,
@@ -198,7 +204,7 @@
         "slot": {
           "type": "string",
           "pattern": "^[^=]+=[^=]+$",
-          "description": "repeat, answer (Z16): a slot value the answer must have beyond its intent, name=value (qty=15), where the core reads the slot; the step's phrase must have it (its retry line is the locale's lesson.<id>.<step>.valueRetry)."
+          "description": "A repeat or answer step requires this slot value in its phrase (for example qty=15). A do step waiting for item_given at an NPC can require a positive purchase quantity (for example qty=2)."
         },
         "word": {
           "type": "string",

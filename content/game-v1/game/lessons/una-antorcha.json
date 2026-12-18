@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "una-antorcha",
+  "npc": "smith",
+  "level": "a1",
+  "after": "numeros-y-pan",
+  "session": 4,
+  "steps": [
+    {
+      "id": "wood",
+      "type": "listen",
+      "line": "smith.lesson_torch.1",
+      "correct": 1,
+      "holdEnglish": true
+    },
+    {
+      "id": "make",
+      "type": "do",
+      "trigger": {
+        "event": "item_crafted",
+        "detail": "antorcha"
+      },
+      "pointPlace": "workbench"
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "checks": [2, 1]
+    }
+  ]
+}

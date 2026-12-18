@@ -63,6 +63,7 @@
     },
     {
       "id": "k1-loaves",
+      "word": "pan",
       "type": "answer",
       "phrase": "tienes-quince-panes",
       "prompt": "el-mercado.loaves",
@@ -79,6 +80,7 @@
     },
     {
       "id": "k1-more",
+      "word": "pan",
       "type": "answer",
       "phrase": "tienes-veinte-panes",
       "prompt": "el-mercado.loaves",
@@ -89,6 +91,7 @@
     },
     {
       "id": "k2-help",
+      "word": "madera",
       "type": "answer",
       "phrase": "si-puedo-buscar-madera",
       "prompt": "numeros-y-pan.wood_plan",
@@ -150,6 +153,7 @@
     },
     {
       "id": "k4-buy",
+      "slot": "item=manzana",
       "type": "answer",
       "npc": "farmer",
       "phrase": "quiero-una-manzana-roja-por-favor",
@@ -199,6 +203,7 @@
     {
       "id": "k6-recap",
       "type": "recap",
+      "checks": [1, 0],
       "npc": "shopkeeper"
     }
   ]

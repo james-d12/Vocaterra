@@ -26,7 +26,7 @@ public sealed class SessionSkipTests
 
     public static TheoryData<int, string, string> Sessions => new()
     {
-        { 2, "en-la-tienda", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
+        { 2, "una-botella", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
         { 3, "el-pueblo", "fisher" },
         { 4, "numeros-y-pan", "baker" },
         { 5, "gente-del-pueblo", "mayor" },
@@ -81,7 +81,7 @@ public sealed class SessionSkipTests
 
     // The coins and the items in hand at the start of the session, on the plan's path (village-plan 3.4; the axe order's file says it: two coins from fruit-for-mar, four from
     // oven-wood, four spent on two loaves, and V13: two on the axe, so none at session 7): what the scripted play of the sessions before reaches in what only an NPC gives.
-    // The gathered goods were used in the play; the bottle the shopkeeper gave in session 1 stays full of the river's water (nothing empties a bottle).
+    // The gathered goods were used in the play; Pablo gives the bottle during the river lesson in session 2.
     public static TheoryData<int, int, int, int> Economy => new()
     {
         { 2, 0, 0, 0 },
@@ -106,7 +106,7 @@ public sealed class SessionSkipTests
         Assert.Equal(bread, bag.Count(TestItems.Bread));
         Assert.Equal(axes, bag.Count(TestItems.Axe));
         Assert.Equal(0, bag.Count(ItemId.Wood) + bag.Count(ItemId.Berry) + bag.Count(ItemId.Torch) + bag.Count(ItemId.Bottle));
-        Assert.Equal(target <= 7 ? 1 : 0, bag.Count(ItemId.WaterBottle)); // session 1's camp filled the shopkeeper's bottle at the river; the farmer's order of session 7 takes it (V13)
+        Assert.Equal(target is > 2 and <= 7 ? 1 : 0, bag.Count(ItemId.WaterBottle)); // The farmer takes it in session 7.
         Assert.Equal(target <= 7 ? 0 : 3, bag.Count(TestItems.Apple)); // and gives three apples (V14: what a learner holds at session 8)
 
         // What the session's order needs that only an NPC gives (coins, and the bottle of water) is in hand; what the world gives (wood, fruit) the lesson points at.
@@ -200,16 +200,14 @@ public sealed class SessionSkipTests
     }
 
     [Fact]
-    public void TheShopkeeperGaveSessionOnesBottleSoHeHandsOverNoOther()
+    public void TheShopkeeperGaveTheRiverLessonsBottleSoHeHandsOverNoOther()
     {
-        // V09, the learner's route through phase B: a learner who reached session 1's ending was given the bottle at the stall, on the first visit.
-        // The skip carried the bottle but not his part, so in session 7 the key words stood alone again and the next visit handed over a second bottle as a fail-forward,
-        // logging a use of pedir-agua the learner never made.
+        // Skipping the river lesson should also record that the shopkeeper already supplied the bottle.
         var session = SkippedTo(7);
         Stage.TeleportToNpc(session, "shopkeeper");
 
         var first = session.OpenTalk("shopkeeper");
-        Assert.NotEmpty(first.Lines); // his opening at once, not the key words standing alone
+        Assert.NotEmpty(first.Lines);
         session.EndTalk();
         var second = session.OpenTalk("shopkeeper");
 

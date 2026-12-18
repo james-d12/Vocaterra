@@ -71,6 +71,54 @@ public sealed class VillageSpokenTests(ITestOutputHelper output)
         }
     }
 
+    [ModelFact(needsKokoro: true)]
+    [Trait(TestSpeed.Trait, TestSpeed.Slow)]
+    public void ShortLessonRequestsAreHeardAtTheirLivePrompts()
+    {
+        foreach (var id in new[] { "una-botella", "tres-frutas", "un-pan", "vendo-madera", "diez-monedas" })
+        {
+            using var session = TestGame.NewSessionWithShippedLessons();
+            Stage.CountBookBefore(session, id);
+            var lesson = session.Lessons.Book.Find(id)!;
+            Stage.TeleportToNpc(session, lesson.Npc);
+            _ = session.OpenTalk(lesson.Npc);
+            _ = session.Say("Sí.");
+            Assert.Equal(id, session.Lessons.Active?.Id);
+            Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)));
+            while (session.Lessons.Current is { } step)
+            {
+                if (!step.WaitsOnTurn)
+                {
+                    _ = LessonDriver.DoStep(session);
+                    continue;
+                }
+
+                var phrase = session.Phrases.Find(step.Phrase!)!;
+                _ = session.SubmitSpeak(phrase.Spanish);
+                var turn = Drain(session).Turn!;
+                output.WriteLine($"{id}/{step.Id}: {phrase.Spanish} -> {turn.Line} ({turn.Intent})");
+                Assert.True(turn.Communicated, $"{id}/{step.Id} heard {turn.Line}");
+                Assert.NotEqual(step.Id, session.Lessons.Current?.Id);
+            }
+        }
+    }
+
+    [ModelFact(needsKokoro: true)]
+    [Trait(TestSpeed.Trait, TestSpeed.Slow)]
+    public void AskingAboutThePlotAloudOffersOnlyTheFreeStake()
+    {
+        using var session = TestGame.NewSessionWithShippedLessons();
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
+        Assert.False(session.LandOffered);
+        Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)));
+        _ = session.SubmitSpeak("¿Cuánto cuesta el terreno?");
+        var turn = Drain(session).Turn!;
+        Assert.True(session.LandOffered, $"Heard {turn.Line} as {turn.Intent}");
+        Assert.Contains("free", Assert.Single(turn.EnglishNotes), StringComparison.Ordinal);
+        Assert.Null(session.OwnedPlot);
+    }
+
     private static AppliedTurn Drain(VoxelSession session)
     {
         var deadline = HangGuard.DeadlineAfter(120000);

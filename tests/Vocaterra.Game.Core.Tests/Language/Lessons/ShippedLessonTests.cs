@@ -29,6 +29,9 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         var session = AtGuide();
         _ = LessonDriver.CompleteAll(session);
         session.EndTalk();
+        session.SkipToEnding();
+        session.Day = 2;
+        Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalkForClass("guide");
         Assert.Equal("first-class", session.Lessons.Active?.Id);
         return session;
@@ -83,7 +86,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         Assert.Equal("h15-recap", steps[^1].Id);
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("first-words"));
         Assert.Null(session.Lessons.Active);
-        Assert.Equal("first-class", session.Lessons.OfferFor("guide")?.LessonId); // Luna's first class is offered, never started by itself
+        Assert.Null(session.Lessons.OfferFor("guide")); // Help Luna first.
         Assert.False(session.Lessons.Engaged);
         Assert.Null(session.Lessons.HudLine);
     }
@@ -218,6 +221,9 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
                     _ = session.Lessons.Pick((step.Correct + 1) % step.Options.Count);
                     _ = session.Lessons.Continue();
                     break;
+                case LessonStepType.Recap:
+                    _ = LessonDriver.DoStep(session);
+                    break;
                 case LessonStepType.Do:
                     Assert.True(session.Lessons.Skip()); // skipping is always possible
                     break;
@@ -234,18 +240,22 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void EveryStepCanBeSkippedFromTheFirstToTheLast()
+    public void SkippingPracticeCannotBypassTheFinalCheck()
     {
         var session = AtGuide();
         _ = session.Lessons.Start("first-words");
 
-        for (var guard = 0; session.Lessons.StatusOf("first-words") == LessonStatus.InProgress && guard < 100; guard++)
+        for (var guard = 0; session.Lessons.CurrentCheck is null && guard < 100; guard++)
         {
             Assert.True(session.Lessons.Skip());
         }
 
-        Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("first-words"));
+        Assert.False(session.Lessons.Skip());
+        Assert.False(session.Lessons.Continue());
+        Assert.False(session.Lessons.IsDone("first-words"));
         Assert.All(session.Lessons.OutcomesOf("first-words"), static o => Assert.Equal(StepOutcome.Skipped, o.Outcome));
+        _ = LessonDriver.DoStep(session);
+        Assert.True(session.Lessons.IsDone("first-words"));
     }
 
     [Fact]
@@ -277,6 +287,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             _ = LessonDriver.DoStep(session);
         }
 
+        LessonDriver.AnswerChecks(session.Lessons);
         var view = session.Lessons.View!;
 
         Assert.Equal(LessonStepType.Recap, view.Type);
