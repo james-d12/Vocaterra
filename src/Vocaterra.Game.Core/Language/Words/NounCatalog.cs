@@ -61,10 +61,11 @@ public sealed class NounCatalog
 
     private readonly Dictionary<ItemId, string> _labels;
 
-    private NounCatalog(IReadOnlyList<NounEntry> nouns, IReadOnlySet<string> articles, Dictionary<ItemId, string> labels, ITextNormalizer normalizer, IItemCatalogue items)
+    private NounCatalog(IReadOnlyList<NounEntry> nouns, IReadOnlySet<string> articles, Dictionary<ItemId, string> labels, ITextNormalizer normalizer, IItemCatalogue items, IReadOnlyDictionary<string, string> journalIcons)
     {
         Items = items;
         _labels = labels;
+        JournalIcons = journalIcons;
         Normalizer = normalizer;
         Articles = articles;
         _byLemma = new Dictionary<string, NounEntry>(StringComparer.Ordinal);
@@ -104,6 +105,9 @@ public sealed class NounCatalog
 
     /// <summary>The catalogue's nouns, ordinal by lemma.</summary>
     public IReadOnlyList<NounEntry> Nouns { get; }
+
+    /// <summary>Journal art for words without an item, block or fixture. A learner can use a word outside the catalogue without adding it to the progress total.</summary>
+    public IReadOnlyDictionary<string, string> JournalIcons { get; }
 
     /// <summary>The target language's articles, the forms the lexicon reads as <c>art</c> (<c>el</c>, <c>la</c>, <c>un</c>, ...): a word's article is part of it when an error is checked.</summary>
     public IReadOnlySet<string> Articles { get; }
@@ -195,7 +199,19 @@ public sealed class NounCatalog
 
         // The articles are the lexicon's (its art readings: el, la, los, las, un, una, unos, unas), not a list in the code (content-plan C05).
         var articles = bundle.Lexicon.Entries.Where(static e => string.Equals(e.Pos, "art", StringComparison.Ordinal)).Select(static e => e.Form).ToHashSet(StringComparer.Ordinal);
-        return new NounCatalog(nouns, articles, labels, bundle.Language.Normalizer, catalogue);
+        var icons = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (root.TryGetProperty("journalIcons", out var journalIcons))
+        {
+            foreach (var entry in journalIcons.EnumerateObject())
+            {
+                if (entry.Value.GetString() is not { Length: > 0 } key || !icons.TryAdd(entry.Name, key))
+                {
+                    throw new InvalidDataException($"{GameFiles.Nouns}: expected one journal icon for '{entry.Name}'.");
+                }
+            }
+        }
+
+        return new NounCatalog(nouns, articles, labels, bundle.Language.Normalizer, catalogue, icons);
     }
 
     /// <summary>The catalogue entry for a lemma, or <see langword="null"/> when the lemma is not a catalogue noun.</summary>

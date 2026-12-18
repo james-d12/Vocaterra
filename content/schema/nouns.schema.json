@@ -9,6 +9,12 @@
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
     "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "journalIcons": {
+      "description": "Atlas keys by lemma for words with no item, block or station fixture. This can include words from conversations outside the catalogue.",
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
     "nouns": { "type": "array", "items": { "$ref": "#/definitions/noun" } }
   },
   "definitions": {

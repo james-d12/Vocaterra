@@ -125,6 +125,11 @@ public static class BlockArt
             return (byte[])BlockArtVillage.Pixels(cell).Clone();
         }
 
+        if (BlockArtJournal.Draws(cell))
+        {
+            return BlockArtJournal.Pixels(cell);
+        }
+
         if (BlockArtGear.Draws(cell))
         {
             return BlockArtGear.Pixels(cell);

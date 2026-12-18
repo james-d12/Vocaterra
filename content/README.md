@@ -215,7 +215,9 @@ These steps are by hand; there is no authoring CLI (D-game-41, [the content-laye
   `locale/en/phrases.json`. Render its recordings (`scripts/prerender-speech.sh`). A phrase the guide reviews may name a `reviewLine`, the dialogue
   line she asks it with while the bundle has no review pool for it (`guide.review.phrase.<id>`).
 - **A noun.** Add it to `game-v1/game/nouns.json` and its word to `locale/en/nouns.json` (`noun.<lemma>`). The lexicon must have a noun
-  reading of it with a gender.
+  reading of it with a gender. The journal shows the first item's picture, then the first block's side, then the first matching station fixture's icon.
+  If none applies, map the lemma to an atlas key in the top-level `journalIcons` object in `game/nouns.json` (for example, `"apariencia": "mirror"`).
+  This also works for words from conversations without adding them to the catalogue or its progress count. Other conversation words show a speech bubble.
 - **An item and its word (the stake, Y10).** An item is a row of `game/items.json` ("Adding an item" below: the steps for the row, the picture, the noun, the word and the shop). Two worked examples: the stake (`estaca`: in neither of the core's lists, so it joins the end of `cefr/a1.txt` with its reason and
   `lexicon/game.json` with its forms, `estaca`, `estacas`, feminine; it reads in the request forms, `Quiero una estaca`, `¿Me das una estaca?`: `request_item`, slot `estaca`; a bare «una estaca» is `unknown`, as «una manzana» is) and the camp kit (`camp-kit`, stack of one): its noun is `equipo` (A2, in the
   lexicon; `{"lemma": "equipo", "items": ["camp-kit"], "labels": {"camp-kit": "equipo de campamento"}}`), so the inventory and the word card read «equipo de campamento» and the line says «Toma el equipo»; `tienda` stays the stall's word.
