@@ -2,14 +2,11 @@ using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
-using Vocaterra.Game.Core.Sound;
 
 namespace Vocaterra.Game.Core.Dialogue;
 
 /// <summary>
-/// The front-end's part of the phrase support (S8), as plain code the game calls once per frame and the tests call the same way: it plays the sounds
-/// the session queued (the model audio when a card appears or when a prompt appears at audio-only, and the stall's key words) through the line player,
-/// hands the shopkeeper's opening that followed the key-word cards to the panel, and words the console lines of the phrase progress.
+/// Plays phrase support cues, delivers pending replies and formats phrase progress.
 /// </summary>
 /// <param name="session">The running game.</param>
 /// <param name="dialogue">The panel.</param>
@@ -18,11 +15,9 @@ namespace Vocaterra.Game.Core.Dialogue;
 public sealed class SupportFrontend(GuideSession session, DialogueModel dialogue, SpeechActionRunner actions, Action<string> log)
 {
     /// <summary>
-    /// One frame: plays the sounds waiting (the hook: <see cref="ILinePlayer.Play"/> with the NPC, the text of the line and not slow), and, when the
-    /// key-word cards have stood alone long enough, puts the shopkeeper's opening on the panel. Returns the opening that was added, or
-    /// <see langword="null"/>.
+    /// Plays queued audio and adds a completed handover reply to the conversation.
     /// </summary>
-    /// <param name="onOpening">Called with that opening before the sounds are queued (the game queues its lines after the key words that play, #36), or <see langword="null"/>.</param>
+    /// <param name="onOpening">Queues the reply before any associated support cues.</param>
     public NpcOpening? Pump(Action<NpcOpening>? onOpening = null)
     {
         var opening = session.TakeOpening();
@@ -43,7 +38,7 @@ public sealed class SupportFrontend(GuideSession session, DialogueModel dialogue
                 }
                 else
                 {
-                    actions.Player.Append(cue.Npc, cue.Text, false); // key words (card.<lemma>.<npc>) resolve by exact speaker + text
+                    actions.Player.Append(cue.Npc, cue.Text, false);
                 }
             }
 
@@ -66,7 +61,7 @@ public sealed class SupportFrontend(GuideSession session, DialogueModel dialogue
 
     /// <summary>
     /// The console lines that follow a game event: after a phrase use, one <c>phrase: pedir-agua, supported 1, unaided 0, ...</c> line for the phrase and
-    /// for each phrase it was a "no sé" for; after the key words, a line that says so. Empty for the other events.
+    /// for each phrase it was a "no sé" for. Empty for the other events.
     /// </summary>
     /// <param name="gameEvent">An event of <see cref="GuideSession.Events"/>.</param>
     public IReadOnlyList<string> LinesFor(GameEvent gameEvent)
@@ -86,7 +81,7 @@ public sealed class SupportFrontend(GuideSession session, DialogueModel dialogue
         return lines;
     }
 
-    /// <summary>The summary at exit: the heading and one line per phrase seen (see <see cref="PhraseProgress.SummaryLines"/>), then the key words and the session.</summary>
+    /// <summary>The summary at exit: the heading and one line per phrase seen (see <see cref="PhraseProgress.SummaryLines"/>).</summary>
     public IReadOnlyList<string> Summary()
     {
         var lines = new List<string> { $"phrases: summary at exit (session {session.PhraseProgress.Session}, stored time {session.StoredTime.UnixSeconds})" };

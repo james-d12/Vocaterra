@@ -173,11 +173,6 @@ public sealed class ScenarioScript
                         return;
                     }
 
-                    if (_session.KeyWordsPending && _steps[_index].Kind is ScriptStepKind.Say or ScriptStepKind.Speak or ScriptStepKind.Wav)
-                    {
-                        return; // the stall's key-word cards stand alone first (S8): the line waits for the shopkeeper's question
-                    }
-
                     if (_holdsCheckAnswers && IsCheckAnswer(_steps[_index]))
                     {
                         return; // a playtest: the post-check's answers are taken by the battery once it starts (S12), not by the world

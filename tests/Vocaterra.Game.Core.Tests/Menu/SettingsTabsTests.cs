@@ -63,8 +63,8 @@ public sealed class SettingsTabsTests
     public void Given_TheSettings_When_TheTabsAreBuilt_Then_EachSettingIsOnExactlyOneTabInTheAgreedOrder()
     {
         var tabs = MenuRows.Tabs(new PlayerSettings(), Hooks());
-        Assert.Equal([SettingsTab.Sound, SettingsTab.Graphics, SettingsTab.Distance, SettingsTab.Interface, SettingsTab.Gameplay, SettingsTab.Testing], tabs.Select(static tab => tab.Tab));
-        Assert.Equal(["sound", "graphics", "distance", "interface", "gameplay", "testing"], tabs.Select(static tab => tab.Id));
+        Assert.Equal([SettingsTab.Sound, SettingsTab.Graphics, SettingsTab.Distance, SettingsTab.Interface, SettingsTab.Language, SettingsTab.Gameplay, SettingsTab.Testing], tabs.Select(static tab => tab.Tab));
+        Assert.Equal(["sound", "graphics", "distance", "interface", "language", "gameplay", "testing"], tabs.Select(static tab => tab.Id));
 
         var shown = tabs.SelectMany(static tab => tab.Rows).Where(static row => Enum.TryParse<SettingId>(row.Id, out _)).Select(static row => Enum.Parse<SettingId>(row.Id)).ToList();
         Assert.Equal(Enum.GetValues<SettingId>().Order(), shown.Order()); // every setting once, and no setting added or dropped: a new SettingId that no tab shows fails here
@@ -79,6 +79,7 @@ public sealed class SettingsTabsTests
             [nameof(SettingId.ViewDistance), nameof(SettingId.FarDistance), nameof(SettingId.FarDetail), nameof(SettingId.FarTrees), nameof(SettingId.FarTextures), nameof(SettingId.FarExact), nameof(SettingId.FarLight), nameof(SettingId.Workers)],
             Settings(SettingsTab.Distance));
         Assert.Equal([nameof(SettingId.TextSize), nameof(SettingId.Font), nameof(SettingId.MouseSensitivity), nameof(SettingId.InvertY)], Settings(SettingsTab.Interface)); // the Font row under Font size (D-game-39)
+        Assert.Equal([nameof(SettingId.EnglishTranslations)], Settings(SettingsTab.Language));
         Assert.Equal([nameof(SettingId.NeedsRate), nameof(SettingId.RelaxedNeeds), nameof(SettingId.DiaryAtBedtime), nameof(SettingId.PassCheat), nameof(SettingId.Fly), nameof(SettingId.FlySpeed), nameof(SettingId.BreakAll), nameof(SettingId.CraftAnything)], Settings(SettingsTab.Gameplay)); // DiaryAtBedtime under Needs (DY05); Craft anything right after Break all (J01)
     }
 
@@ -100,7 +101,7 @@ public sealed class SettingsTabsTests
     {
         Assert.Contains(MenuRows.Tabs(new PlayerSettings(), Hooks()), static tab => tab.Tab == SettingsTab.Testing);
         Assert.DoesNotContain(MenuRows.Tabs(new PlayerSettings(), null), static tab => tab.Tab == SettingsTab.Testing);
-        Assert.Equal(5, MenuRows.Tabs(new PlayerSettings(), null).Count);
+        Assert.Equal(6, MenuRows.Tabs(new PlayerSettings(), null).Count);
     }
 
     [Theory]
@@ -108,6 +109,7 @@ public sealed class SettingsTabsTests
     [InlineData("graphics", SettingsTab.Graphics)]
     [InlineData("distance", SettingsTab.Distance)]
     [InlineData("interface", SettingsTab.Interface)]
+    [InlineData("language", SettingsTab.Language)]
     [InlineData("gameplay", SettingsTab.Gameplay)]
     [InlineData("testing", SettingsTab.Testing)]
     public void Given_ATabId_When_Parsed_Then_ItIsTheTab(string id, SettingsTab expected)
@@ -264,7 +266,7 @@ public sealed class SettingsTabsTests
         Assert.Equal(SettingsTab.Gameplay, other.Tabs[other.Tab].Tab);
         other.HandleInput(Press(GameKey.Tab));
         var third = Open(memory: memory);
-        Assert.Equal(SettingsTab.Sound, third.Tabs[third.Tab].Tab); // Tab from the last of the five wrapped to Sound
+        Assert.Equal(SettingsTab.Sound, third.Tabs[third.Tab].Tab); // Tab from the last tab wrapped to Sound
     }
 
     [Fact]

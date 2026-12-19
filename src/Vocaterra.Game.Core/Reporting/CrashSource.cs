@@ -96,7 +96,7 @@ public sealed class CrashSource : ICrashSource
         {
             if (!_session.CanSave)
             {
-                return "the game was not at rest (a turn was on the worker, or the key words were on show)";
+                return "the game was not at rest (a turn or handover was pending)";
             }
 
             if (_dialogue.IsOpen)

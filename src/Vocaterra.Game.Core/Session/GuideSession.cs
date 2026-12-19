@@ -100,14 +100,11 @@ public abstract partial class GuideSession : IDisposable
     private readonly List<(string Npc, string Skill)> _deferredSkills = [];
     private TurnWorker? _worker;
     private long _nextTurnId = 1;
-    private IReadOnlyList<WordCard> _keyWordCards = [];
-    private bool _keyWordsPending;
+    // Round-trip the retired introduction flag from older saves. No current action sets it.
     private readonly SortedSet<string> _keyWordsTaught = new(StringComparer.Ordinal);
     private readonly SortedSet<string> _met = new(StringComparer.Ordinal);
-    private long _keyWordsStart;
     private NpcOpening? _delayedOpening;
-    private bool _meetPending; // Z06c: the talk just opened is the player's first with this NPC
-    private bool _firstTalk; // Z11: the same, kept until the talk ends (a lesson step reads it; _meetPending is spent when the NPC has spoken)
+    private bool _firstTalk;
     private bool _talkOpen;
     private PhraseReview? _retry;
 
@@ -309,27 +306,8 @@ public abstract partial class GuideSession : IDisposable
     {
     }
 
-    /// <summary>The ticks the stall's key-word cards stand alone before the shopkeeper's first question (two and a half seconds).</summary>
-    public const long KeyWordTicks = 150;
-
     // The prompt the support follows while a lesson step of the mayor or the shopkeeper asks for no phrase (S26): the guide's open prompt, which no phrase row uses.
     private const string QuietPrompt = "guide.open";
-
-    /// <summary>
-    /// The key words an NPC teaches before its first exchange (brief step 4), from its NPC file (village-plan V01; <c>game/words.json</c> before): the shopkeeper's are the
-    /// nouns of the first request and the bread. Empty for an NPC that has none, or no such NPC.
-    /// </summary>
-    /// <param name="npc">The NPC's agent id.</param>
-    public IReadOnlyList<string> KeyWordsOf(string npc) => Data.Npcs.Find(npc)?.KeyWords ?? [];
-
-    /// <summary>The key-word cards on show: from the first time the panel of an NPC with key words opens (S8) until that talk ends; empty otherwise.</summary>
-    public IReadOnlyList<WordCard> KeyWordCards => _keyWordCards;
-
-    /// <summary>Whether the key-word cards are on show alone, before the NPC's first question (the opening follows by itself after <see cref="KeyWordTicks"/>).</summary>
-    public bool KeyWordsPending => _keyWordsPending;
-
-    /// <summary>The nouns whose word card has been shown (a pickup, a craft or the key words): a card is shown once per noun.</summary>
-    protected ISet<string> CardedNouns { get; } = new HashSet<string>(StringComparer.Ordinal);
 
     /// <summary>What the last turn changed in the word counts: the nouns it credited and the nouns it made known (null before the first turn).</summary>
     public WordTurnResult? LastWordTurn { get; private set; }

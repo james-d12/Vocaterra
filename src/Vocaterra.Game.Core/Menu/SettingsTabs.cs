@@ -16,6 +16,7 @@ public static class SettingsTabs
         SettingsTab.Graphics => "graphics",
         SettingsTab.Distance => "distance",
         SettingsTab.Interface => "interface",
+        SettingsTab.Language => "language",
         SettingsTab.Gameplay => "gameplay",
         SettingsTab.Speech => "speech",
         _ => "testing",

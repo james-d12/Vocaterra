@@ -68,7 +68,6 @@ public static class SessionSkip
         }
 
         var words = session.Words.Records.Values.ToList();
-        var carded = session.CardedLemmas();
         for (var played = 1; played < target; played++)
         {
             session.Day = played;
@@ -106,7 +105,7 @@ public static class SessionSkip
             session.MarkMet(lesson.Npc); // the target session's own teachers count as met too, so its class is open at once (a test aid)
         }
 
-        session.ForgetSkippedWords(words, carded);
+        session.Words.Restore(words); // Skipping sessions must not grant discoveries.
         session.Day = target;
         session.Sitting = target; // a skipped-to game is a different play session, as the sessions before it were
         session.SkippedTo = target;
@@ -188,7 +187,6 @@ public static class SessionSkip
             session.RestoreMet(session.MetNpcs.Where(id => id != npc));
         }
 
-        session.MarkKeyWordsTaught(npc);
         var feet = session.Scene.Npc(npc).Feet;
         var stand = NpcStandOff.Choose(session.Scene.Grid, feet, session.Simulation.Player.FeetBlock);
         session.Simulation.TeleportTo(stand ?? feet);

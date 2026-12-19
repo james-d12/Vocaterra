@@ -163,8 +163,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         Assert.Equal("Ayuda: madera 5/5 · frutas 3/3 · Luna 1/1", session.Objective.Summary);
         Assert.True(session.Objective.Complete);
         Assert.Empty(session.Completed);
-        var cards = session.TakeWordCards();
-        Assert.Contains(cards, static c => c.Lemma == "agua" && c.Phrase == "el agua");
+        Assert.True(session.Words.RecordOf("agua").Discovered);
     }
 
     [Fact]

@@ -91,7 +91,7 @@ public sealed class NpcServiceTests
         Assert.Equal("offering", turn.AgentState);
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Bottle));
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.WaterBottle));
-        Assert.Equal("botella", Assert.Single(session.TakeWordCards()).Lemma);
+        Assert.True(session.Words.RecordOf("botella").Discovered);
         var use = Assert.Single(Phrases(session));
         Assert.Equal((PhraseIds.RequestWater, PhraseUseKind.Supported, "shopkeeper", "agua"), (use.PhraseId, use.Kind, use.Npc, use.Detail));
     }
@@ -106,7 +106,7 @@ public sealed class NpcServiceTests
         Assert.Contains("stall.give_bread", accepted.HostEvents);
         Assert.Equal(1, yes.Simulation.Inventory.Count(TestItems.Bread));
         Assert.Equal("done", accepted.AgentState);
-        Assert.Equal("pan", yes.TakeWordCards().Last().Lemma);
+        Assert.True(yes.Words.RecordOf("pan").Discovered);
         Assert.Equal((PhraseIds.YesPlease, PhraseUseKind.Supported), (Phrases(yes).Last().PhraseId, Phrases(yes).Last().Kind));
 
         var no = AtStall(out _);

@@ -16,7 +16,7 @@ public sealed class LessonCheckTests
         {
             using var start = TestGame.NewSessionWithShippedLessons();
             SessionSkip.ToLesson(start, lesson.Id, 0);
-            _ = start.OpenTalk(lesson.Npc, teachKeyWords: true);
+            _ = start.OpenTalk(lesson.Npc);
             Assert.Equal(lesson.Steps[0].Id, start.Lessons.Current?.Id);
             Assert.True(start.Lessons.Engaged, lesson.Id);
             Assert.Throws<InvalidOperationException>(() => SessionSkip.ToLesson(start, lesson.Id, 0));
@@ -26,7 +26,7 @@ public sealed class LessonCheckTests
             var recap = lesson.Steps[^1];
             Assert.Equal(2, recap.Checks.Count);
             SessionSkip.ToLesson(session, lesson.Id, lesson.Steps.Count - 1);
-            _ = session.OpenTalk(lesson.NpcOf(recap), teachKeyWords: true);
+            _ = session.OpenTalk(lesson.NpcOf(recap));
             Assert.True(runner.Engaged, lesson.Id);
             Assert.Equal(recap.Id, runner.Current?.Id);
             var before = runner.OutcomesOf(lesson.Id).Count;
@@ -73,7 +73,7 @@ public sealed class LessonCheckTests
                 using var session = new VoxelSession(TestGame.BreadData, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
                 var step = lesson.Steps[index];
                 SessionSkip.ToLesson(session, lesson.Id, index);
-                _ = session.OpenTalk(lesson.NpcOf(step), teachKeyWords: true);
+                _ = session.OpenTalk(lesson.NpcOf(step));
                 if (step.Event == WorldEvents.OrderDelivered)
                 {
                     Assert.Equal(step.Id, session.Lessons.Current?.Id);

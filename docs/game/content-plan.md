@@ -135,7 +135,7 @@ Each milestone finds a file again by its symbol when a path here has gone stale.
 | Dialogue panel | Game `UI/Dialogue/DialoguePanel.cs`; Core `Dialogue/DialogueScreen.cs`, `Dialogue/DialogueModel.cs`, `Dialogue/SpeechButtons.cs` |
 | Inventory, crafting, workbench | Game `UI/Inventory/InventoryLayer.cs`, `UI/Crafting/CraftingLayer.cs`, `UI/Crafting/RecipePanelLayer.cs`; Core `Items/Crafting/CraftingRow.cs` |
 | Book and journal | Game `UI/Book/BookLayer.cs`; Core `Language/Book/BookPages.cs`, `BookTabs.cs`, `BookVerbLabels.cs`, `ConjugationTable.cs`, `BookScreen.cs`, `Language/Words/JournalRows.cs`, `Language/Phrases/PhraseJournalRows.cs` |
-| Lessons, tips, controls | Game `UI/Lesson/LessonStripLayout.cs`, `UI/Overlays/ControlsLayer.cs`; Core `Language/Lessons/LessonActions.cs` (key labels), `Language/Lessons/LessonRunner.cs`, `Session/SessionSummary.cs` |
+| Lessons, tips, controls | Game `UI/Dialogue/DialoguePanel.cs`, `UI/Overlays/ControlsLayer.cs`; Core `Language/Lessons/LessonActions.cs` (key labels), `Language/Lessons/LessonRunner.cs`, `Session/SessionSummary.cs` |
 | Checks, mic check, playtest | Game `UI/Checks/CheckLayer.cs`, `UI/Checks/MicCheckLayer.cs`; Core `Language/Checks/CheckBattery.cs`, `Language/Speech/MicCheckModel.cs`, `Language/Speech/MicCheckScreen.cs`, `Session/PlaytestFlow.cs`, `Session/PlaytestEnd.cs` |
 | Report dialog | Game `UI/Report/ReportLayer.cs`, `UI/Report/ReportScreen.cs`; Core `Reporting/ReportPanel.cs`, `Reporting/ReportKind.cs` |
 | Core messages the player sees | Core `Session/TurnWorker.cs`, `Language/Speech/SpeechEngine.cs`, `Save/SaveMigration.cs`, `Save/SaveGame.cs` (the strict-save refusal), `Input/PushToTalkSpeechCapture.cs` |

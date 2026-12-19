@@ -149,7 +149,6 @@ public sealed partial class VoxelSession
     internal override void ClearUnsaved()
     {
         base.ClearUnsaved();
-        _newCards.Clear();
         _hints.Clear();
         _pendingSteps.Clear();
         _completed = [];

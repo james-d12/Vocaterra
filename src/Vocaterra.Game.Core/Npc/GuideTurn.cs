@@ -233,6 +233,9 @@ public sealed record GuideTurn(
     /// </summary>
     public bool LessonHandled { get; init; }
 
+    /// <summary>The task's verdict when it checked an answer. An NPC can understand the words even when the answer missed the task.</summary>
+    public bool? AnswerAccepted { get; init; }
+
     /// <summary>
     /// The core's notes on verbs typed without the accent of their tense (M70, V21b): <c>«compré», con tilde: es pasado</c>, one per word, worded by the Spanish pack
     /// (<c>SpanishAccentNotes.Describe</c>). The line was accepted with no deduction; the notes only tell the learner the accent. Empty when there is none.

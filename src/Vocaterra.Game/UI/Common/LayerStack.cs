@@ -1,4 +1,3 @@
-using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.UI.Book;
 using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Crafting;
@@ -7,7 +6,6 @@ using Vocaterra.Game.UI.Dialogue;
 using Vocaterra.Game.UI.Diary;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
-using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Menu;
 using Vocaterra.Game.UI.Overlays;
 using Vocaterra.Game.UI.Report;
@@ -20,9 +18,8 @@ public static class LayerStack
 {
     /// <summary>The layers of a run.</summary>
     /// <param name="debug">The debug overlay (F3).</param>
-    /// <param name="lesson">The lesson strip's state.</param>
     /// <param name="playtest">Whether the run is a playtest (it has the playtest's hint).</param>
-    public static IReadOnlyList<IFrameLayer> Build(VoxelDebugOverlay debug, LessonFrontend lesson, bool playtest)
+    public static IReadOnlyList<IFrameLayer> Build(VoxelDebugOverlay debug, bool playtest)
     {
         var layers = new List<IFrameLayer>
         {
@@ -41,10 +38,6 @@ public static class LayerStack
             new RecipePanelLayer(),
             new ObjectiveLayer(),
             new TipLayer(),
-            new SupportLayer(),
-            new LessonLayer(lesson),
-            new WordCardLayer(),
-            new DialogueBubbleLayer(),
             new DialoguePanel(),
             new ToastLayer(),
             new BookLayer(),

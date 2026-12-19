@@ -5,7 +5,7 @@ namespace Vocaterra.Game.Core.Session;
 
 /// <summary>
 /// The camp checklist's steps done in a tick (S4): a toast with each, and one for the whole checklist when it is complete. Pickups show in the
-/// hotbar and, the first time, as a word card; they do not toast (a toast per pickup would queue behind the checklist's completions for minutes).
+/// hotbar; they do not toast (a toast per pickup would queue behind the checklist's completions for minutes).
 /// </summary>
 public sealed class ObjectiveAnnouncer(VoxelSession session, ToastQueue toasts, Action<string> console) : ITickObserver
 {

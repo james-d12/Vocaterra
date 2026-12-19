@@ -3,11 +3,6 @@ using Vocaterra.Game.Core.Temperature;
 
 namespace Vocaterra.Game.Core.Needs;
 
-/// <summary>A drive's icon on the HUD (N05): a loaf, a drop or a moon with one to four notches, one for each stage.</summary>
-/// <param name="Drive">Which drive.</param>
-/// <param name="Notches">The stage, 1 to 4: how many notches the icon shows.</param>
-public sealed record DriveIcon(Drive Drive, int Notches);
-
 /// <summary>A stage change on show (N05): the player's own line in Spanish with the English beneath, above the hotbar. The cold's line (I06) and the line of a tool that wore out (I07) go the same way.</summary>
 /// <param name="Meter">The need that changed, or <see langword="null"/> for the line of the cold (I06), which is no need.</param>
 /// <param name="Stage">Its new stage (1 to 4 for a drive, 1 or 2 for health; 0 for the cold's line).</param>
@@ -47,12 +42,10 @@ public readonly record struct ViewEffectLevels(double DimEdges, double Blink, do
 }
 
 /// <summary>
-/// What the HUD shows of the player's needs (N05, adaptation design 9.9): plain values read from the needs and the session, no drawing and no clock (the tick comes from
-/// the game). The health bar is always shown, stamina's only while it is below its maximum (with a dashed end for what the drives cut), a drive's icon from stage 1 with a
-/// notch for each stage, and a stage that gets worse shows its line once and asks for its sound once. With the needs off (<c>--needs off</c>) nothing is shown.
+/// Live meter readings, temperature and warnings. The needs option controls the entire strip.
 /// </summary>
 /// <remarks>
-/// A worse stage announces itself; a recovery only takes the icon (and the effect) away. The first look at the needs announces a stage found already below healthy once, so a
+/// A worse stage announces itself, a recovery clears the warning silently. The first update also announces an existing low stage so a
 /// <c>--set-need</c> or a load is seen too. Several changes in a frame are shown one after the other, <see cref="DisplayTicks"/> each.
 /// </remarks>
 public sealed class NeedsHud
@@ -94,36 +87,17 @@ public sealed class NeedsHud
     /// <summary>Health's warning stage: 0 healthy, 1 below 50 (the bar pulses), 2 below 25 (the edges redden).</summary>
     public int HealthStage => _session.Needs.HealthStage;
 
-    /// <summary>Stamina is shown only while it is below its current maximum.</summary>
-    public bool StaminaVisible => _session.Needs.Value(NeedMeter.Stamina) < _session.Needs.Effects().StaminaMaximum - 1e-6;
+    /// <summary>Current points, including stamina above 100 when equipment raises the ceiling.</summary>
+    public double Points(NeedMeter meter) => _session.Needs.Value(meter);
 
     /// <summary>Stamina, 0 to 1 of the full bar (100).</summary>
     public double Stamina => _session.Needs.Value(NeedMeter.Stamina) / StaminaScale;
 
-    /// <summary>Stamina's current maximum, 0 to 1 of the full bar: the bar from here to its end is dashed, for what the drives cut.</summary>
+    /// <summary>Stamina's current maximum, 0 to 1 of the full bar: the bar from here to its end is muted, for what the drives cut.</summary>
     public double StaminaMaximum => _session.Needs.Effects().StaminaMaximum / StaminaScale;
 
     // The bar's full length in meter units: 100, or the ceiling when gear raises it above 100 (I05a), so the bar always shows the whole ceiling.
     private double StaminaScale => Math.Max(PlayerNeeds.Full, _session.Needs.Effects().StaminaMaximum);
-
-    /// <summary>The icons of the drives that are at stage 1 or worse, in the order hunger, thirst, sleep; none when all are healthy.</summary>
-    public IReadOnlyList<DriveIcon> Icons
-    {
-        get
-        {
-            var icons = new List<DriveIcon>();
-            foreach (var drive in new[] { Drive.Hunger, Drive.Thirst, Drive.Sleep })
-            {
-                var stage = _session.Needs.StageOf(drive);
-                if (stage >= 1)
-                {
-                    icons.Add(new DriveIcon(drive, stage));
-                }
-            }
-
-            return icons;
-        }
-    }
 
     /// <summary>
     /// The cold's icon (I06) while the feeling is in a band with a chill (cold or very cold, by the data), or <see langword="null"/>: a snowflake after the drive icons, with a notch
@@ -133,7 +107,7 @@ public sealed class NeedsHud
         ? new ColdIcon(reading.Band.Chill, _session.Temperature.Data.MaxChill)
         : null;
 
-    /// <summary>How the temperature stands at the last tick (I06), for the debug overlay; <see langword="null"/> before the first tick. Shown whether or not the needs run.</summary>
+    /// <summary>How the temperature stands at the last tick (I06), including the warmth of equipment; <see langword="null"/> before the first tick. Shown whether or not the needs run.</summary>
     public TemperatureReading? Temperature => _session.Temperature.Current;
 
     /// <summary>The stage line on show now, or <see langword="null"/>.</summary>
@@ -175,14 +149,20 @@ public sealed class NeedsHud
             }
         }
 
-        if (_current is { } shown && tick - shown.StartTick >= DisplayTicks)
+        if (_current is { } shown && (tick - shown.StartTick >= DisplayTicks
+            || (shown.Meter is { } active && StageOf(active) != shown.Stage)))
         {
             _current = null;
         }
 
-        if (_current is null && _waiting.Count > 0)
+        while (_current is null && _waiting.TryDequeue(out var pending))
         {
-            var (meter, stage, key) = _waiting.Dequeue();
+            var (meter, stage, key) = pending;
+            if (meter is { } need && StageOf(need) != stage)
+            {
+                continue; // The need changed again before its announcement reached the front.
+            }
+
             _current = new StageAnnouncement(meter, stage, _session.Data.Words.HudLine(key) ?? key, _session.Locale.Text(key), tick);
             _sounds++;
         }
@@ -256,7 +236,8 @@ public sealed class NeedsHud
         return rows;
     }
 
-    private int StageOf(NeedMeter meter) => meter switch
+    /// <summary>The current warning stage, zero when healthy or for stamina.</summary>
+    public int StageOf(NeedMeter meter) => meter switch
     {
         NeedMeter.Hunger => _session.Needs.StageOf(Drive.Hunger),
         NeedMeter.Thirst => _session.Needs.StageOf(Drive.Thirst),

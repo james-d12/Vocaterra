@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Simulation;
 /// <summary>
 /// One tick of the world: the tick's commands (the script's, or the player's while no panel holds the keys), the crafts asked for, the look
 /// first; the session's step; then every <see cref="ITickObserver"/>, in the order given (the observer pattern): the arm, the sounds, the figures,
-/// the camera, the objective, the voice, the word cards and the hints.
+/// the camera, the objective, the voice and the hints.
 /// </summary>
 public sealed class WorldStepper
 {

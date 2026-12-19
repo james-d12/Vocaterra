@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -21,7 +20,7 @@ public sealed class CampObjectiveTests
     /// Plays the opening's gathering once and returns the session and what it did (the name is the old camp run's, which other test classes use as "a game that has been played a while").
     /// Luna is not met and holds nothing yet: the wood and the fruit are in the bag, counted early.
     /// </summary>
-    internal static (VoxelSession Session, List<WordCard> Cards, string Digest) PlayCamp(ulong seed = TestGame.Seed)
+    internal static (VoxelSession Session, IReadOnlyList<string> Discoveries, string Digest) PlayCamp(ulong seed = TestGame.Seed)
     {
         var (session, cards) = OpeningRun.GatherForLuna(seed);
         return (session, cards, session.Simulation.ComputeStateDigest());
@@ -70,28 +69,15 @@ public sealed class CampObjectiveTests
     }
 
     [Fact]
-    public void TheFirstPickupsShowTheWordCardsOnceEach()
+    public void GatheringUnlocksJournalEntriesWithoutInventingSpeechOrReading()
     {
-        var (session, cards, _) = PlayCamp();
-
-        // madera (the first trunk), fruta (the first berry); no card for the second or later pickups.
-        Assert.Equal(new[] { "madera", "fruta" }, cards.Select(static c => c.Lemma).ToArray());
-        Assert.Equal(new[] { "la madera", "la fruta" }, cards.Select(static c => c.Phrase).ToArray());
-        Assert.Empty(session.TakeWordCards());
-    }
-
-    [Fact]
-    public void ACardCountsAsHeardAndReadNeverAsAUse()
-    {
-        var (session, _, _) = PlayCamp();
-
-        foreach (var lemma in new[] { "madera", "fruta" })
+        var (session, discoveries, _) = PlayCamp();
+        Assert.Equal(["fruta", "madera"], discoveries);
+        foreach (var lemma in discoveries)
         {
             var record = session.Words.RecordOf(lemma);
-            Assert.True(record.Heard >= 1, lemma);
-            Assert.True(record.Read >= 1, lemma);
-            Assert.Equal(0, record.Spoken);
-            Assert.Equal(0, record.CreditUnits);
+            Assert.True(record.Seen);
+            Assert.Equal((0, 0, 0, 0), (record.Heard, record.Read, record.Spoken, record.CreditUnits));
         }
     }
 

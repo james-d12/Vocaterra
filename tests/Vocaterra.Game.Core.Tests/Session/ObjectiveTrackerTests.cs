@@ -30,7 +30,7 @@ public sealed class ObjectiveTrackerTests
     public void FourObjectivesGiveThreeLinesAndAPlusOneInTheOrderOfTheirLastAdvance()
     {
         var session = FourObjectives();
-        var tracker = session.ObjectiveTracker(lessonStripShown: false);
+        var tracker = session.ObjectiveTracker();
 
         Assert.Equal(3, tracker.Lines.Count);
         Assert.Equal(1, tracker.More); // No land project until the player chooses it.
@@ -38,7 +38,7 @@ public sealed class ObjectiveTrackerTests
         Assert.Equal(session.Locale.ObjectiveHudLine("meet-guide"), tracker.Lines[0].Pieces.Single().Text); // none has advanced: the session's own order
 
         session.Objectives.Single(static o => o.Id == "axe-handle").AdvancedAt = 50; // the order that moved last goes first
-        var after = session.ObjectiveTracker(lessonStripShown: false);
+        var after = session.ObjectiveTracker();
         Assert.Equal(session.Locale.ObjectiveHudLine("axe-handle"), after.Lines[0].Pieces.Single().Text);
         Assert.Equal(3, after.Lines.Count);
     }
@@ -52,7 +52,7 @@ public sealed class ObjectiveTrackerTests
         Assert.True(session.Objectives.Single(static o => o.Id == "meet-guide").Complete);
         _ = session.Simulation.GrantItems(ItemId.Wood, 1);
         _ = session.HostEvent(WorldEvents.ItemPickedUp, "madera"); // Luna's wood moves: the help line, a checklist, is first
-        var tracker = session.ObjectiveTracker(lessonStripShown: false);
+        var tracker = session.ObjectiveTracker();
         Assert.StartsWith("Ayuda", tracker.Lines[0].Pieces[0].Text, StringComparison.Ordinal);
         Assert.Equal(3, tracker.Lines.Count);
         Assert.Equal(1, tracker.More); // No land project until the player chooses it.
@@ -63,7 +63,7 @@ public sealed class ObjectiveTrackerTests
     {
         var data = TestGame.Data;
         var session = new VoxelSession(data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route());
-        var tracker = session.ObjectiveTracker(lessonStripShown: false);
+        var tracker = session.ObjectiveTracker();
         _ = Assert.Single(tracker.Lines);
         Assert.Equal((0, string.Empty), (tracker.More, tracker.MoreText));
         Assert.Equal(session.ObjectiveHud().Select(static p => p.Text), tracker.Lines[0].Pieces.Select(static p => p.Text)); // the same line the checklist always had

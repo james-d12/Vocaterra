@@ -519,7 +519,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.Equal(("bakery", "panadería"), (session.Pointer!.Point, session.Pointer.Place)); // set when he was asked where the bakery is, and nothing moved it since
         Assert.Null(session.Lessons.HudLine);
         Assert.Contains("three fruits", session.Locale.ObjectiveHudLine("fruit-for-mar"), StringComparison.Ordinal);
-        Assert.Contains(session.ObjectiveTracker(false).Lines.SelectMany(static l => l.Pieces), static p => p.Text.Contains("three fruits", StringComparison.Ordinal));
+        Assert.Contains(session.ObjectiveTracker().Lines.SelectMany(static l => l.Pieces), static p => p.Text.Contains("three fruits", StringComparison.Ordinal));
     }
 
     // ---- The fisher outside the lesson

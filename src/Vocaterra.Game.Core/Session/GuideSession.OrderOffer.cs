@@ -81,7 +81,7 @@ public abstract partial class GuideSession
     private void NoteOrderOffer(string npc, string order)
     {
         _orderOffer = (npc, order);
-        RetryNote = Locale.Ui("orderOfferAsk", ("npc", NameOf(npc)));
+        RetryNote = Locale.Ui("orderOfferAsk");
         Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.OrderOffered, npc, order));
     }
 
@@ -130,7 +130,7 @@ public abstract partial class GuideSession
         else if (order is not null && standing is not null && string.Equals(turn.AgentState, NpcHostEvents.OrderOfferState, StringComparison.Ordinal))
         {
             _orderOffer = (turn.Npc, order); // «¿qué?», «no sé»: the NPC asks again and the offer stands
-            RetryNote = Locale.Ui("orderOfferAsk", ("npc", NameOf(turn.Npc)));
+            RetryNote = Locale.Ui("orderOfferAsk");
             return;
         }
 

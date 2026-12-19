@@ -16,7 +16,7 @@ public sealed class BreathHudLayer : IFrameLayer
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
         var frame = _meter.Update(view.Breath, view.Tick);
-        if (frame.Alpha <= 0f)
+        if (view.Dialogue.IsOpen || frame.Alpha <= 0f)
         {
             return;
         }

@@ -12,8 +12,8 @@ namespace Vocaterra.Game.Core.Tests.TestSupport;
 /// </summary>
 internal static class OpeningRun
 {
-    /// <summary>What the run did: the session, the word cards the pickups showed and the state digest at the end.</summary>
-    internal readonly record struct Result(VoxelSession Session, List<WordCard> Cards, string Digest);
+    /// <summary>What the run did: the session, the nouns discovered and the state digest at the end.</summary>
+    internal readonly record struct Result(VoxelSession Session, IReadOnlyList<string> Discoveries, string Digest);
 
     /// <summary>Plays the whole opening from the spawn.</summary>
     public static Result Play(ulong seed = TestGame.Seed)
@@ -24,11 +24,10 @@ internal static class OpeningRun
     }
 
     /// <summary>Plays the opening as far as the supplies: the player has walked to the clearing and holds five wood and three fruit, and has not yet met Luna.</summary>
-    public static (VoxelSession Session, List<WordCard> Cards) GatherForLuna(ulong seed = TestGame.Seed)
+    public static (VoxelSession Session, IReadOnlyList<string> Discoveries) GatherForLuna(ulong seed = TestGame.Seed)
     {
         var scene = TestGame.Route(seed);
         var session = new VoxelSession(TestGame.Data, seed, GuideSession.DefaultStartedAt, scene, CreditRules.FullTyped);
-        var cards = new List<WordCard>();
         var grid = scene.Grid;
 
         var clearing = scene.Point(LunaJourney.ClearingPoint);
@@ -40,7 +39,6 @@ internal static class OpeningRun
             Assert.True(trunk is not null, "a tree is near the clearing");
             Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand!.Value));
             Assert.True(VoxelWalker.Gather(session, trunk!.Value));
-            cards.AddRange(session.TakeWordCards());
         }
 
         for (var berries = 0; berries < LunaJourney.RequiredFruit; berries++)
@@ -49,10 +47,9 @@ internal static class OpeningRun
             Assert.True(bush is not null, "a wild berry bush is left");
             Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand!.Value));
             Assert.True(VoxelWalker.Gather(session, bush!.Value));
-            cards.AddRange(session.TakeWordCards());
         }
 
-        return (session, cards);
+        return (session, session.CardedLemmas());
     }
 
     /// <summary>Meets Luna, hands the supplies over and walks to her cottage with her until she has settled there.</summary>

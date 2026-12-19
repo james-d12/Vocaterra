@@ -28,7 +28,7 @@ public sealed record AutosaveDecision(bool Save, string? Reason)
 /// </summary>
 /// <remarks>
 /// A save is <em>due</em> when one of these happens, and it is taken at the first frame the game is at rest (<c>atRest</c>: no turn on the worker,
-/// no key words standing, no dialogue open, no voice being recorded; the caller decides that): a lesson step ends
+/// no pending handover, no dialogue open, no voice being recorded; the caller decides that): a lesson step ends
 /// (<see cref="LessonEventKind.StepDone"/>), a lesson completes, a camp objective step is done, the session completes, a dialogue closes
 /// (<see cref="WorldEvents.TalkClosed"/>), or <see cref="IntervalSeconds"/> of play have passed since the last save. A due save names the newest of
 /// those events until it is taken (the throttle names only a save nothing else made due). The policy reads each event once: it counts the events it has seen.

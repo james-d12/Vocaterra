@@ -150,20 +150,18 @@ public sealed class CraftAnythingGiveTests
     }
 
     [Fact]
-    public void Given_AFirstGiveOfAnUnseenItem_When_TheSessionStepsIt_Then_NoWordIsMarkedAndNoCardIsQueuedButTheLogAndTheSoundSeeAPickup()
+    public void Given_AFirstGiveOfAnUnseenItem_When_TheSessionStepsIt_Then_NoWordIsMarkedButTheLogAndTheSoundSeeAPickup()
     {
         var session = TestGame.NewSession();
         session.Simulation.CraftAnything = true;
         var lemma = TestGame.Nouns.ForItem(Wood)!.Lemma;
         var before = session.Words.RecordOf(lemma);
         var carded = session.CardedLemmas();
-        _ = session.TakeWordCards();
 
         session.Step([VoxelCommand.Give(Wood, 3)]);
 
         Assert.Equal(3, session.Simulation.Inventory.Count(Wood));
         Assert.Equal(before, session.Words.RecordOf(lemma)); // not heard, not read
-        Assert.Empty(session.TakeWordCards());
         Assert.Equal(carded, session.CardedLemmas());
         Assert.Contains(new SoundEventMapper().ForSimulation(Assert.Single(session.Simulation.Events), static (_, _, _) => BlockId.Air), static cue => cue == SoundCue.PickUp);
     }
@@ -181,9 +179,8 @@ public sealed class CraftAnythingGiveTests
         Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand!.Value));
         Assert.True(VoxelWalker.Gather(session, trunk!.Value));
 
-        var cards = session.TakeWordCards();
 
-        Assert.Contains(cards, c => c.Lemma == lemma);
+        Assert.True(session.Words.RecordOf(lemma).Discovered);
         Assert.NotEqual(before, session.Words.RecordOf(lemma));
     }
 

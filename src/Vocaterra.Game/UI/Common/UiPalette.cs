@@ -70,7 +70,7 @@ public static class UiPalette
     /// <summary>The check card, the mic check, the crafting panel and the inventory.</summary>
     public static PaintedSurface ScreenBack { get; } = new(new Rgb(18, 18, 34), 250);
 
-    /// <summary>The checklist, the tips and the word card.</summary>
+    /// <summary>The checklist and tips.</summary>
     public static PaintedSurface HudBack { get; } = new(new Rgb(10, 10, 20), 190);
 
     /// <summary>The hotbar's slots.</summary>

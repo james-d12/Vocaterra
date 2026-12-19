@@ -78,6 +78,31 @@ public sealed class ConversationSurfaceTests : IDisposable
     }
 
     [Fact]
+    public void SubmittingANewReplyReturnsFromHistoryToLiveDialogue()
+    {
+        var (dialogue, _) = Panel();
+        Say(dialogue, Turn("quiero agua", spoken: true));
+        dialogue.ToggleExpanded();
+        dialogue.ScrollOlder();
+        Say(dialogue, Turn("gracias", spoken: true));
+        Assert.False(dialogue.Expanded);
+        Assert.Equal(0, dialogue.ScrollBack);
+    }
+
+    [Fact]
+    public void RepeatedRecordingFailuresKeepOneHint()
+    {
+        var (dialogue, _) = Panel();
+        var request = Applied(Turn("hola"));
+        var failed = request with { Outcome = request.Outcome with { Turn = null, Problem = "No audio" } };
+        dialogue.BeginSpoken();
+        _ = dialogue.Complete(failed);
+        dialogue.BeginSpoken();
+        _ = dialogue.Complete(failed);
+        Assert.Single(dialogue.PanelRows(), row => row.Line.Text == "No audio");
+    }
+
+    [Fact]
     public void ChoosingWhetherToTakeAStakeShowsTheFreeChoiceInTheCollapsedPanel()
     {
         var (dialogue, session) = Panel();
@@ -232,7 +257,7 @@ public sealed class ConversationSurfaceTests : IDisposable
     // ---- The older lines.
 
     [Fact]
-    public void OnlyTheCurrentExchangeShowsByDefaultAndTheExpandKeyShowsTheRestAndTheHistoryIsUnchanged()
+    public void ExpandingShowsTheConversationWithoutRoutinePraiseAndKeepsTheSavedHistory()
     {
         var (dialogue, _) = Panel();
         for (var i = 0; i < 3; i++)
@@ -251,7 +276,8 @@ public sealed class ConversationSurfaceTests : IDisposable
 
         dialogue.ToggleExpanded();
         var expanded = dialogue.PanelRows();
-        Assert.Equal(all.Count, expanded.Count);
+        Assert.Equal(all.Where(line => line.Speaker != DialogueSpeaker.English), expanded.Select(row => row.Line));
+        Assert.Equal(3, all.Count(line => line.Speaker == DialogueSpeaker.English));
         Assert.Equal(0, dialogue.HiddenLineCount);
         Assert.Equal(all, dialogue.Lines); // the book's history is the lines and the log, not the panel's rows
 
@@ -271,6 +297,23 @@ public sealed class ConversationSurfaceTests : IDisposable
         dialogue.Close();
         dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         Assert.False(dialogue.Expanded);
+    }
+
+    [Fact]
+    public void ReturningToTheSameNpcShowsTheSpokenGreetingWithoutThePreviousTranscript()
+    {
+        var (dialogue, _) = Panel();
+        Say(dialogue, Turn("quiero agua", spoken: true, feedback: "Muy bien."));
+        Assert.NotNull(dialogue.Heard);
+        dialogue.Close();
+        var opening = new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], false, [], false);
+        dialogue.Open(opening, "Tendero");
+
+        Assert.Equal(opening.Lines, dialogue.PanelRows().Select(r => r.Line.Text));
+        Assert.Null(dialogue.Heard);
+        Assert.Null(dialogue.CoachingLine);
+        dialogue.ToggleExpanded();
+        Assert.Contains(dialogue.PanelRows(), r => r.Line.Text == "quiero agua");
     }
 
     // ---- The heard / expected line.
@@ -442,7 +485,6 @@ public sealed class ConversationSurfaceTests : IDisposable
     // ---- The expand key, in each state.
 
     [Theory]
-    [InlineData(GameKey.PageUp)]
     [InlineData(GameKey.O)]
     public void TheExpandKeyTogglesTheOlderLinesInTheIdleAndThinkingStates(GameKey key)
     {
@@ -455,15 +497,17 @@ public sealed class ConversationSurfaceTests : IDisposable
     }
 
     [Fact]
-    public void PageUpExpandsInTheTextBoxTooButTheLetterOIsJustTyped()
+    public void PageUpDoesNotExpandHistoryEvenWhileTyping()
     {
         var (screen, dialogue, _) = Screen();
+        screen.HandleInput(Pressed(GameKey.PageUp));
+        Assert.False(dialogue.Expanded);
         screen.HandleInput(Pressed(GameKey.W));
         Assert.True(dialogue.IsTyping);
         screen.HandleInput(Pressed(GameKey.O));
         Assert.False(dialogue.Expanded);
         screen.HandleInput(Pressed(GameKey.PageUp));
-        Assert.True(dialogue.Expanded);
+        Assert.False(dialogue.Expanded);
         Assert.True(dialogue.IsTyping); // the key leaves what was being typed alone
     }
 
@@ -480,7 +524,7 @@ public sealed class ConversationSurfaceTests : IDisposable
             Say(dialogue, Turn("gracias"));
         }
 
-        screen.HandleInput(Wheel(120)); // a notch up on the collapsed panel: as PageUp
+        screen.HandleInput(Wheel(120)); // a notch up on the collapsed panel
         Assert.True(dialogue.Expanded);
         Assert.Equal(0, dialogue.ScrollBack);
         screen.HandleInput(Wheel(120));

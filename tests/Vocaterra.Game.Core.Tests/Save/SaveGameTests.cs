@@ -176,33 +176,16 @@ public sealed class SaveGameTests
     }
 
     [Fact]
-    public void ASessionThatIsNotAtRestIsNotSaved()
+    public void OpeningTheShopCanBeSavedWithoutTeachingUnspokenNouns()
     {
         var session = TestGame.NewSession();
-        session.OpenTalk(NpcService.ShopkeeperAgent, teachKeyWords: true);
-
-        Assert.Throws<InvalidOperationException>(() => SaveGame.Capture(session));
-        session.FinishKeyWords();
-        Assert.Throws<InvalidOperationException>(() => SaveGame.Capture(session)); // the opening waits
-        _ = session.TakeOpening();
-        _ = SaveGame.Capture(session);
-    }
-
-    [Fact]
-    public void TheKeyWordsTaughtFlagAndTheCardedNounsAreSaved()
-    {
-        var session = TestGame.NewSession();
-        session.OpenTalk(NpcService.ShopkeeperAgent, teachKeyWords: true);
-        session.FinishKeyWords();
-        _ = session.TakeOpening();
+        Assert.NotEmpty(session.OpenTalk(NpcService.ShopkeeperAgent).Lines);
+        Assert.True(session.CanSave);
         session.EndTalk();
-
         var loaded = LoadOf(SaveOf(session));
-
-        Assert.Equal([NpcService.ShopkeeperAgent], loaded.KeyWordsTaughtBy);
-        Assert.False(loaded.KeyWordsTaughtFor("baker"));
-        Assert.Contains("agua", loaded.CardedLemmas());
-        Assert.Contains("pan", loaded.CardedLemmas());
+        Assert.Empty(loaded.KeyWordsTaughtBy);
+        Assert.DoesNotContain("agua", loaded.CardedLemmas());
+        Assert.DoesNotContain("pan", loaded.CardedLemmas());
     }
 
     [Fact]
@@ -214,10 +197,7 @@ public sealed class SaveGameTests
 
         Assert.False(SaveGame.Parse(SaveOf(baker)).KeyWordsTaught);
         var shop = TestGame.NewSession();
-        shop.OpenTalk(NpcService.ShopkeeperAgent, teachKeyWords: true);
-        shop.FinishKeyWords();
-        _ = shop.TakeOpening();
-        shop.EndTalk();
+        shop.RestoreKeyWordsTaught([NpcService.ShopkeeperAgent]);
         Assert.True(SaveGame.Parse(SaveOf(shop)).KeyWordsTaught);
     }
 
@@ -225,10 +205,7 @@ public sealed class SaveGameTests
     public void AnOlderSavesKeyWordsFlagMeansTheShopkeepersAndANewGameHasNone()
     {
         var session = TestGame.NewSession();
-        session.OpenTalk(NpcService.ShopkeeperAgent, teachKeyWords: true);
-        session.FinishKeyWords();
-        _ = session.TakeOpening();
-        session.EndTalk();
+        session.RestoreKeyWordsTaught([NpcService.ShopkeeperAgent]);
         var older = SaveGame.Serialize(SaveGame.Parse(SaveOf(session)) with { KeyWordsTaughtBy = null }); // a save from before V23a has the flag alone
 
         Assert.Equal([NpcService.ShopkeeperAgent], LoadOf(older).KeyWordsTaughtBy);

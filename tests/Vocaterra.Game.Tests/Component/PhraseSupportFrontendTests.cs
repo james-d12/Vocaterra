@@ -13,13 +13,12 @@ using Vocaterra.Game.Core.Sound;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Startup;
 using Vocaterra.Game.Tests.TestSupport;
-using Vocaterra.Game.UI.Dialogue;
 
 namespace Vocaterra.Game.Tests.Component;
 
 /// <summary>
 /// The front-end side of S8 without a window: the journal's phrases page (rows, counts, pages), the support layout above the panel, the line player
-/// hook for the cards' sounds, the key-word cards before the stall's first question in the scripted run, the new script steps, and the font's
+/// hook for the cards' sounds,  the stall's first question in the scripted run, the new script steps, and the font's
 /// coverage of the new Spanish strings.
 /// </summary>
 public sealed class PhraseSupportFrontendTests
@@ -122,26 +121,6 @@ public sealed class PhraseSupportFrontendTests
     }
 
     [Fact]
-    public void TheSupportCardsAndTheWordToastStandClearOfThePanelAndEachOther()
-    {
-        // The places are the conversation layout's (S22); the sizes are SupportLayout's.
-        foreach (var (width, height) in new[] { (1280, 720), (800, 600) })
-        {
-            var panel = DialogueLayout.PanelBox(width, height);
-            var head = ConversationCards.HeadRect(width / 2.0, height * 0.25, (height * 0.25) + 110);
-            var requests = new[] { ConversationCards.NewWord, ConversationCards.Support, ConversationCards.Support, ConversationCards.KeyWord(false), ConversationCards.KeyWord(false), ConversationCards.Chip };
-
-            var layout = ConversationLayout.Compute(width, height, head, null, panel, requests);
-
-            var shown = layout.Cards.Where(static c => c.State != CardPresence.Hidden).ToList();
-            Assert.NotEmpty(shown);
-            Assert.All(shown, c => Assert.False(ConversationLayout.Overlaps(c.Box, panel)));
-            Assert.All(shown, c => Assert.True(c.Box.X >= 0 && c.Box.Right <= width && c.Box.Y >= 0));
-            Assert.InRange(ConversationCards.Support.Width, SupportLayout.CardMinWidth, SupportLayout.CardMaxWidth);
-        }
-    }
-
-    [Fact]
     public void TheCardsSoundsGoThroughTheLinePlayerHookOnlyWhenTheListIsAsked()
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns, CreditRules.FullTyped);
@@ -156,14 +135,14 @@ public sealed class PhraseSupportFrontendTests
         dialogue.Open(opening, "Tendero");
         Assert.Null(frontend.Pump());
 
-        // ON03: the card is on offer in the folded "Puedes decir" list, but nothing plays on arrival: the NPC finishes speaking first.
+        // Available phrases must not interrupt the opening line.
         Assert.NotEmpty(session.Support.Cards);
         Assert.Empty(player.Played);
         Assert.Empty(player.PlayedLines);
 
         // The player asks for it: the suggestion's own recording, in the shopkeeper's voice, at normal and at slow speed (ON01).
-        Assert.True(actions.PlaySuggestion("pedir-agua", slow: false));
-        Assert.True(actions.PlaySuggestion("pedir-agua", slow: true));
+        Assert.True(player.PlayLine(session.Support.SuggestionCue("pedir-agua")!.LineId!, slow: false));
+        Assert.True(player.PlayLine(session.Support.SuggestionCue("pedir-agua")!.LineId!, slow: true));
         Assert.Equal([("phrase.pedir-agua.shopkeeper", false), ("phrase.pedir-agua.shopkeeper", true)], player.PlayedLines);
         Assert.Empty(player.Played); // no other line was substituted
         Assert.Null(frontend.Pump());
@@ -203,7 +182,7 @@ public sealed class PhraseSupportFrontendTests
         Assert.NotEmpty(session.Support.AudioOnly); // the audio-only chip is up: no card, an audio-only phrase
         Assert.True(actions.Perform(SpeechAction.Repeat));
         Assert.Equal([("mayor", "Hola.", false)], player.Played); // ON01: Repetir replays the NPC's last line and nothing else
-        Assert.True(actions.PlaySuggestion("donde-esta-el-rio", slow: false)); // the audio-only phrase is still heard on request, in the mayor's voice
+        Assert.True(player.PlayLine(session.Support.SuggestionCue("donde-esta-el-rio")!.LineId!, slow: false)); // the audio-only phrase is still heard on request, in the mayor's voice
         Assert.Equal([("phrase.donde-esta-el-rio.mayor", false)], player.PlayedLines);
     }
 
@@ -231,7 +210,7 @@ public sealed class PhraseSupportFrontendTests
     }
 
     [Fact]
-    public void TheKeyWordAndSupportCardCuesPlayThePreRenderedFilesOfS9()
+    public void TheFirstShopRecordingIsTheQuestion()
     {
         var bundle = TestGame.Bundle;
         var lines = SpeechLines.Enumerate(bundle, TestGame.Nouns, RouteScene.DataOf(bundle).Phrases, RouteScene.DataOf(bundle).Npcs);
@@ -243,18 +222,10 @@ public sealed class PhraseSupportFrontendTests
         var actions = new SpeechActionRunner(session, dialogue, voice, () => null);
         var frontend = new SupportFrontend(session, dialogue, actions, _ => { });
         session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("shopkeeper").Feet, session.Simulation.Player.FeetBlock)!.Value);
-        dialogue.Open(session.OpenTalk("shopkeeper", teachKeyWords: true), "Tendero");
-        voice.Say("shopkeeper", []);
-
-        _ = frontend.Pump(o => voice.Say(o.Npc, o.Lines));
-        for (var i = 0; i < 4; i++)
-        {
-            output.Finish();
-            voice.Update();
-        }
-
-        session.FinishKeyWords();
-        _ = frontend.Pump(o => o.Lines.ToList().ForEach(line => voice.Append(o.Npc, line, slow: false))); // queued after the key words, as VoxelGame does (#36)
+        var opening = session.OpenTalk("shopkeeper");
+        dialogue.Open(opening, "Tendero");
+        voice.Say(opening.Npc, opening.Lines);
+        Assert.Null(frontend.Pump());
         for (var i = 0; i < 4; i++)
         {
             output.Finish();
@@ -262,10 +233,9 @@ public sealed class PhraseSupportFrontendTests
         }
 
         var played = logs.Where(static l => l.StartsWith("voice: ", StringComparison.Ordinal)).Select(static l => l["voice: ".Length..]).ToList();
-        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shopkeeper.need.1"], played); // the two key words in his voice (#36) and the question; ON03: the card's model answer waits for the player to ask for it
+        Assert.Equal(["shopkeeper.need.1"], played);
 
-        // Asked for from the folded list, the card's phrase plays from its own pre-rendered file, in the shopkeeper's voice.
-        Assert.True(actions.PlaySuggestion("pedir-agua", slow: false));
+        Assert.True(voice.PlayLine(session.Support.SuggestionCue("pedir-agua")!.LineId!, slow: false));
         output.Finish();
         voice.Update();
         Assert.Contains(logs, static l => l.StartsWith("voice: phrase.pedir-agua.shopkeeper", StringComparison.Ordinal));
@@ -292,7 +262,7 @@ public sealed class PhraseSupportFrontendTests
         Assert.Contains(summary, static l => l.StartsWith("  pedir-agua: supported 1,", StringComparison.Ordinal));
     }
 
-    // The scripted run's loop with the support front-end: the panel opens with the key words as the game does.
+    // The scripted run's loop with the support front-end: the panel opens with the question as the game does.
     private sealed class Harness : IDisposable
     {
         private readonly List<VoxelCommand> _commands = [];
@@ -354,7 +324,7 @@ public sealed class PhraseSupportFrontendTests
 
         private void OpenTalk(string npc)
         {
-            var opening = Session.OpenTalk(npc, teachKeyWords: true);
+            var opening = Session.OpenTalk(npc);
             Dialogue.Open(opening, Session.Data.Npcs.TitleOf(npc), Session.ReviewLine);
         }
 
@@ -366,7 +336,7 @@ public sealed class PhraseSupportFrontendTests
     }
 
     [Fact]
-    public void TheStallsFirstTalkShowsTheKeyWordsAloneThenTheQuestionAndThenTakesTheLine()
+    public void TheStallOpensWithTheQuestionAndTakesTheLine()
     {
         using var run = new Harness([new(ScriptStepKind.Talk, Value: "shopkeeper"), new(ScriptStepKind.Shot, Value: "intro.png"), new(ScriptStepKind.Wait, Value: "3"), new(ScriptStepKind.Shot, Value: "exchange.png"), new(ScriptStepKind.Say, Value: "quiero agua, por favor")]);
 
@@ -378,13 +348,11 @@ public sealed class PhraseSupportFrontendTests
         var exchangeTick = long.Parse(exchange[(exchange.IndexOf('@', StringComparison.Ordinal) + 1)..], System.Globalization.CultureInfo.InvariantCulture);
         Assert.True(exchangeTick - introTick >= (3 * 60) - 2, $"the --wait step waited three seconds ({introTick} to {exchangeTick})");
         Assert.Equal("¿Qué necesitas?", run.Dialogue.Lines.First(static l => l.Speaker == DialogueSpeaker.Guide).Text); // the question came first
-        Assert.Equal(["el agua", "el pan"], run.Session.KeyWordCards.Select(static c => c.Phrase));
+        Assert.DoesNotContain(run.Player.Played, static p => p.Line is "el agua" or "el pan");
         Assert.Contains(run.Dialogue.Lines, static l => l.Speaker == DialogueSpeaker.Player && l.Text == "quiero agua, por favor");
         Assert.DoesNotContain(run.Player.Played, static p => p.Line.StartsWith("Puedes decir", StringComparison.Ordinal)); // ON03: the card's model answer is in the folded list and plays only when asked
         Assert.Empty(run.Player.PlayedLines);
-        Assert.Equal(["el agua", "el pan"], run.Player.Played.Where(static p => p.Line.StartsWith("el ", StringComparison.Ordinal)).Select(static p => p.Line));
         Assert.Equal(PhraseUseKind.Supported, run.Session.Events.OfType<PhraseUse>().Single().Kind);
-        Assert.Contains(run.Log, static l => l.StartsWith("talk: shopkeeper (host turn, shopkeeper.need): ¿Qué necesitas?", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -431,7 +399,7 @@ public sealed class PhraseSupportFrontendTests
         var cmaps = TestFonts.Files.Select(TrueTypeCmap.Load).ToList(); // every typeface the Font setting offers
         var strings = new List<string>
         {
-            RouteScene.Shipped.Words.Support.CardTag, SupportLayer.ChipText(RouteScene.Shipped.Words), RouteScene.Shipped.Words.Support.KeyWordsHeading, BookTabs.Title(RouteScene.Shipped.Locale), BookTabs.KeyHints(RouteScene.Shipped.Locale), BookTabs.LabelOf(RouteScene.Shipped.Locale, BookPage.Phrases),
+            RouteScene.Shipped.Words.Support.CardTag, RouteScene.Shipped.Words.Support.ListenChip, BookTabs.Title(RouteScene.Shipped.Locale), BookTabs.KeyHints(RouteScene.Shipped.Locale), BookTabs.LabelOf(RouteScene.Shipped.Locale, BookPage.Phrases),
             RouteScene.Shipped.Locale.Ui("phraseHeard"), RouteScene.Shipped.Locale.Ui("phraseHelpCardAndAudio"), RouteScene.Shipped.Locale.Ui("phraseHelpAudioOnly"), RouteScene.Shipped.Locale.Ui("phraseHelpNone"),
             "with help 1   without help 0.5   choices 0   don't know 0   other situation 0", "heard 1   answered 1", "Without help: 1 of 4", "and 3 more", "audio",
         };

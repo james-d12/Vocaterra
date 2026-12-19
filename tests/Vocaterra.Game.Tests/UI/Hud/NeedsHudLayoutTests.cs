@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Dialogue;
-using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Tests.UI.Common;
 using Vocaterra.Game.UI.Common;
@@ -57,120 +56,28 @@ public sealed class NeedsHudLayoutTests(ITestOutputHelper output)
         var tip = TipArea(width);
         var (spanish, english) = LongestLine();
 
-        foreach (var icons in new[] { 0, 1, 2, 3 })
+        foreach (var withLine in new[] { false, true })
         {
-            foreach (var stamina in new[] { false, true })
+            var needs = NeedsHudLayout.Place(width, height, withLine ? spanish : null, withLine ? english : null, Small);
+            Assert.Equal(hotbar.Width, needs.Block.Width);
+            Assert.Equal(hotbar.X, needs.Block.X);
+            Assert.Equal(withLine, needs.Line.HasValue);
+            Assert.True(Inside(needs.Centre, needs.Block));
+            Assert.Equal(needs.Centre.X - needs.Block.X, needs.Block.Right - needs.Centre.Right);
+            Assert.True(needs.Centre.Width >= 108);
+            var raise = BreathHudLayout.RaiseAbove(width, height, needs);
+            var bubbles = BreathHudLayout.Bubbles(width, height, raise);
+            foreach (var box in new[] { needs.Block, needs.Line }.OfType<PixelBox>())
             {
-                foreach (var withLine in new[] { false, true })
-                {
-                    var boxes = NeedsHudLayout.Place(width, height, icons, stamina, withLine ? spanish : null, withLine ? english : null, Small);
-                    var parts = new List<(string Name, PixelBox Box)> { ("block", boxes.Block), ("health", boxes.Health) };
-                    if (boxes.Stamina is { } staminaBox)
-                    {
-                        parts.Add(("stamina", staminaBox));
-                    }
-
-                    parts.AddRange(boxes.Icons.Select(static (box, i) => ("icon " + i, box)));
-                    if (boxes.Line is { } line)
-                    {
-                        parts.Add(("line", line));
-                    }
-
-                    var label = $"{width}x{height} icons {icons} stamina {stamina} line {withLine}";
-                    Assert.Equal(icons, boxes.Icons.Count);
-                    Assert.Equal(stamina, boxes.Stamina is not null);
-                    Assert.Equal(withLine, boxes.Line is not null);
-                    foreach (var (name, box) in parts)
-                    {
-                        Assert.True(Inside(box, canvas), $"{label}: {name} {box} is outside the canvas");
-                        Assert.True(Apart(box, hotbar), $"{label}: {name} {box} overlaps the hotbar {hotbar}");
-                        Assert.True(Apart(box, tracker), $"{label}: {name} {box} overlaps the objective tracker {tracker}");
-                        Assert.True(Apart(box, tip), $"{label}: {name} {box} overlaps the tip {tip}");
-                    }
-
-                    Assert.True(Inside(boxes.Health, boxes.Block), $"{label}: the health bar is outside its block");
-                    Assert.All(boxes.Icons, icon => Assert.True(Inside(icon, boxes.Block) && Apart(icon, boxes.Health), $"{label}: an icon {icon} overlaps the bars"));
-                    if (boxes.Stamina is { } stamina2)
-                    {
-                        Assert.True(Inside(stamina2, boxes.Block) && Apart(stamina2, boxes.Health), $"{label}: the bars overlap");
-                    }
-
-                    if (boxes.Line is { } lineBox)
-                    {
-                        Assert.True(Apart(lineBox, boxes.Block), $"{label}: the line overlaps the block");
-                    }
-                }
+                Assert.True(Inside(box, canvas));
+                Assert.True(Apart(box, hotbar) && Apart(box, tracker) && Apart(box, tip));
+                Assert.All(bubbles, bubble => Assert.True(Apart(bubble, box) && Inside(bubble, canvas) && Apart(bubble, tracker)));
             }
+
+            Assert.True(needs.Line is null || Apart(needs.Block, needs.Line.Value));
         }
 
-        var worst = NeedsHudLayout.Place(width, height, 3, true, spanish, english, Small);
-        output.WriteLine($"{width}x{height}: block {worst.Block} ({(worst.Beside ? "beside the hotbar" : "above its left end")}), line {worst.Line}");
-    }
-
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void TheBubblesStandClearOfTheNeedsHudAtEveryScaleAndMoveOnlyWhereTheyWouldOverlap(int windowWidth, int windowHeight, int scale)
-    {
-        var (width, height) = UiScale.Canvas(scale, windowWidth, windowHeight);
-        var hotbar = HotbarLayer.BoxFor(width, height);
-        var tracker = TrackerArea(width);
-        var (spanish, english) = LongestLine();
-        var moved = 0;
-
-        foreach (var icons in new[] { 0, 1, 2, 3 })
-        {
-            foreach (var stamina in new[] { false, true })
-            {
-                foreach (var withLine in new[] { false, true })
-                {
-                    var needs = NeedsHudLayout.Place(width, height, icons, stamina, withLine ? spanish : null, withLine ? english : null, Small);
-                    var raise = BreathHudLayout.RaiseAbove(width, height, needs);
-                    var bubbles = BreathHudLayout.Bubbles(width, height, raise);
-                    var row = new PixelBox(bubbles[0].X, bubbles[0].Y, bubbles[^1].Right - bubbles[0].X, BreathHudLayout.BubbleSize);
-                    var label = $"{width}x{height} icons {icons} stamina {stamina} line {withLine} raise {raise}";
-                    Assert.True(Apart(row, needs.Block), $"{label}: the bubbles overlap the needs block {needs.Block}");
-                    if (needs.Line is { } line)
-                    {
-                        Assert.True(Apart(row, line), $"{label}: the bubbles overlap the stage line {line}");
-                    }
-
-                    Assert.True(Apart(row, hotbar), $"{label}: the bubbles overlap the hotbar");
-                    Assert.True(Apart(row, tracker), $"{label}: the bubbles overlap the objective tracker");
-                    Assert.True(Inside(row, new PixelBox(0, 0, width, height)), $"{label}: the bubbles leave the canvas");
-                    if (raise > 0)
-                    {
-                        moved++;
-                        Assert.True(raise >= BreathHudLayout.Lift, label);
-                    }
-                    else
-                    {
-                        Assert.Equal(BreathHudLayout.Bubbles(width, height)[0].Y, bubbles[0].Y);
-                    }
-                }
-            }
-        }
-
-        output.WriteLine($"{width}x{height}: the bubbles are lifted in {moved} of 16 cases");
         Assert.Equal(0, BreathHudLayout.RaiseAbove(width, height, null));
-    }
-
-    [Fact]
-    public void TheBlockStandsBesideTheHotbarWhereThereIsRoomAndAboveItsLeftEndWhereThereIsNot()
-    {
-        Assert.True(NeedsHudLayout.Place(1280, 720, 1, true, null, null, Small).Beside);
-        Assert.True(NeedsHudLayout.Place(800, 600, 1, true, null, null, Small).Beside);
-        Assert.False(NeedsHudLayout.Place(640, 480, 1, true, null, null, Small).Beside);
-        Assert.False(NeedsHudLayout.Place(533, 400, 1, true, null, null, Small).Beside);
-    }
-
-    [Fact]
-    public void OnlyTheHealthBarRemainsWhenTheDrivesAreHealthyAndStaminaIsFull()
-    {
-        var boxes = NeedsHudLayout.Place(1280, 720, 0, false, null, null, Small);
-        Assert.Equal(boxes.Health, boxes.Block);
-        Assert.Null(boxes.Stamina);
-        Assert.Empty(boxes.Icons);
-        Assert.Null(boxes.Line);
     }
 
     [Theory]
@@ -205,31 +112,42 @@ public sealed class NeedsHudLayoutTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheDriveIconsAreShapesOnTheirGridOfEighteen()
+    public void WaypointKeepsItsColumnAndLiftsOnlyWhenItWouldCoverTheAnnouncementOrMeters()
     {
-        foreach (var drive in new[] { Drive.Hunger, Drive.Thirst, Drive.Sleep })
-        {
-            var runs = NeedIcons.Shape(drive);
-            Assert.True(runs.Count >= 8, $"{drive} has a shape");
-            Assert.All(runs, run => Assert.True(run.Y is >= 0 and < NeedIcons.Size && run.X0 >= 0 && run.X1 < NeedIcons.Size && run.X0 <= run.X1));
-            Assert.True(runs.Sum(static r => r.X1 - r.X0 + 1) >= 60, $"{drive}'s icon is not a speck");
-        }
-
-        Assert.Equal(3, NeedIcons.Marks(Drive.Hunger).Count);
-        Assert.Empty(NeedIcons.Marks(Drive.Thirst));
+        var needs = NeedsHudLayout.Place(1280, 720, "Tengo hambre.", "I'm hungry.", Small);
+        var line = needs.Line!.Value;
+        var label = new PixelBox(line.X, line.Y, 120, Called.Height);
+        var moved = Called.AboveNeeds(label, needs);
+        Assert.Equal(label.X, moved.X);
+        Assert.Equal(line.Y - Called.Margin, moved.Bottom);
+        var side = label with { X = line.Right + 2 };
+        Assert.Equal(side, Called.AboveNeeds(side, needs));
+        var lower = side with { Y = needs.Block.Y };
+        Assert.Equal(needs.Block.Y - Called.Margin, Called.AboveNeeds(lower, needs).Bottom);
     }
 
     [Fact]
-    public void TheColdIconIsASnowflakeOnTheSameGridAndTheLayoutHasRoomForIt()
+    public void StaminaHasOneLimitAndNeverFillsPastIt()
     {
-        var runs = NeedIcons.ColdShape;
+        Assert.Equal((32, 65), NeedsHudLayout.GaugeWidths(100, 0.32, 0.65));
+        Assert.Equal((65, 65), NeedsHudLayout.GaugeWidths(100, 0.95, 0.65));
+        Assert.Equal((100, 100), NeedsHudLayout.GaugeWidths(100, 1, 1));
+    }
 
-        Assert.True(runs.Count >= 8);
-        Assert.All(runs, run => Assert.True(run.Y is >= 0 and < NeedIcons.Size && run.X0 >= 0 && run.X1 < NeedIcons.Size && run.X0 <= run.X1));
-        Assert.True(runs.Sum(static r => r.X1 - r.X0 + 1) >= 60, "the snowflake is not a speck");
-        Assert.Equal(4, NeedsHudLayout.MaxIcons); // three drives and the cold
-        var boxes = NeedsHudLayout.Place(1280, 720, NeedsHudLayout.MaxIcons, stamina: true, null, null, static t => t.Length * 7);
-        Assert.Equal(4, boxes.Icons.Count);
-        Assert.All(boxes.Icons, icon => Assert.True(icon.X >= boxes.Block.X && icon.Right <= boxes.Block.Right, "an icon sticks out of the block"));
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(0.001, 1)]
+    [InlineData(0.25, 4)]
+    [InlineData(0.5, 8)]
+    [InlineData(0.55, 9)]
+    [InlineData(1, 16)]
+    [InlineData(2, 16)]
+    public void TheRowsUseHalfIconsAndShowTheLastSliverOfAReserve(double reserve, int halves)
+    {
+        var row = Enumerable.Range(0, NeedsHudLayout.Slots).Select(slot => NeedsHudLayout.Halves(reserve, slot)).ToList();
+        Assert.Equal(halves, row.Sum());
+        Assert.All(row, n => Assert.InRange(n, 0, 2));
+        Assert.True(row.Count(n => n == 1) <= 1);
+        Assert.Equal(row.OrderDescending(), row);
     }
 }

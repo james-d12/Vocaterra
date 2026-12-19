@@ -6,12 +6,8 @@ public abstract partial class GuideSession
 {
     // ---- The save (S10): what a save keeps of this session and a load puts back. Only the save module uses these.
 
-    /// <summary>The NPCs whose key words were taught (the first panel opening on each; never again), in ordinal order.</summary>
+    /// <summary>Legacy save metadata, preserved across load and save without affecting conversation or progress.</summary>
     internal IReadOnlyList<string> KeyWordsTaughtBy => [.. _keyWordsTaught];
-
-    /// <summary>Whether the NPC's key words were taught.</summary>
-    /// <param name="npc">The NPC's id.</param>
-    internal bool KeyWordsTaughtFor(string npc) => _keyWordsTaught.Contains(npc);
 
     /// <summary>Puts back the NPCs whose key words were taught (a load); the earlier ones are forgotten.</summary>
     /// <param name="npcs">Their ids.</param>
@@ -40,15 +36,8 @@ public abstract partial class GuideSession
         _met.UnionWith(npcs);
     }
 
-    /// <summary>Marks the NPC's key words as taught without the cards (a session skip).</summary>
-    /// <param name="npc">The NPC's id.</param>
-    internal void MarkKeyWordsTaught(string npc) => _keyWordsTaught.Add(npc);
-
-    /// <summary>
-    /// Whether the session can be saved now: no turn is on the worker, the key-word cards are not standing alone and no opening waits. A save
-    /// taken in any other state would hold a half-applied turn.
-    /// </summary>
-    public bool CanSave => PendingTurns == 0 && !_keyWordsPending && _delayedOpening is null;
+    /// <summary>A save must not capture a partially applied turn or a pending handover.</summary>
+    public bool CanSave => PendingTurns == 0 && _delayedOpening is null;
 
     /// <summary>The number the next submitted turn gets (turn ids are in the replay and the logs).</summary>
     internal long NextTurnId
@@ -84,24 +73,8 @@ public abstract partial class GuideSession
         }
     }
 
-    /// <summary>The lemmas of the nouns whose word card has been shown, ordinal.</summary>
-    internal IReadOnlyList<string> CardedLemmas() => CardedNouns.OrderBy(static lemma => lemma, StringComparer.Ordinal).ToArray();
-
-    /// <summary>Puts back the nouns whose card was shown; each must be a catalogue noun.</summary>
-    /// <exception cref="ArgumentException">A lemma is not a catalogue noun.</exception>
-    internal void RestoreCarded(IEnumerable<string> lemmas)
-    {
-        CardedNouns.Clear();
-        foreach (var lemma in lemmas)
-        {
-            if (Nouns.ForLemma(lemma) is null)
-            {
-                throw new ArgumentException($"'{lemma}' is not a catalogue noun.", nameof(lemmas));
-            }
-
-            _ = CardedNouns.Add(lemma);
-        }
-    }
+    /// <summary>The existing Carded save field stores journal discoveries made in the world.</summary>
+    internal IReadOnlyList<string> CardedLemmas() => Words.Records.Values.Where(static w => w.Discovered).Select(static w => w.Lemma).ToArray();
 
     /// <summary>Puts back the stored seconds added by <see cref="SkipTime"/>.</summary>
     internal void RestoreSkippedSeconds(long seconds)

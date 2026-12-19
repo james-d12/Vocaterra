@@ -62,6 +62,9 @@ public sealed record LessonView(
     bool WaitsOnWorld,
     IReadOnlyList<string> RecapLines)
 {
+    /// <summary>A speaking exercise is currently giving help or a retry for this answer, rather than a note about a previous step.</summary>
+    public bool AnswerHint { get; init; }
+
     /// <summary>Practice can be skipped. A checked recap must be finished.</summary>
     public bool CanSkip { get; init; } = true;
 
@@ -69,13 +72,16 @@ public sealed record LessonView(
     public int CheckNumber { get; init; }
 }
 
-/// <summary>A lesson on offer at an NPC: the strip says so and L starts (or resumes) it.</summary>
+/// <summary>A lesson on offer at an NPC: a positive reply starts (or resumes) it.</summary>
 /// <param name="LessonId">The lesson's id.</param>
 /// <param name="Title">The lesson's English title.</param>
 /// <param name="English">One line about it.</param>
 /// <param name="Resume">Whether the learner has begun it already.</param>
 public sealed record LessonOffer(string LessonId, string Title, string English, bool Resume)
 {
+    /// <summary>Show a lesson action only when there is no invitation awaiting a spoken or typed reply.</summary>
+    public bool ShowButton { get; init; }
+
     /// <summary>Whether the button repeats a completed lesson.</summary>
     public bool Practice { get; init; }
 
@@ -145,7 +151,7 @@ public sealed record LessonRecordRow(
 /// phrase, the card and the English). Progress is saved with the game (<see cref="Capture"/> and <see cref="Restore"/>).
 /// </para>
 /// <para>
-/// <b>Engaged or not.</b> A lesson only takes over the NPC's conversation while it is <i>engaged</i> (<see cref="Engaged"/>): started with <see cref="Start"/> (the L key) or
+/// <b>Engaged or not.</b> A lesson only takes over the NPC's conversation while it is <i>engaged</i> (<see cref="Engaged"/>): started with <see cref="Start"/> (a positive reply) or
 /// by itself for a lesson with <c>autoStart</c>. Closing the panel pauses a lesson that is not <c>autoStart</c>; an <c>autoStart</c> lesson engages again the next time
 /// the player talks to its NPC. A paused lesson is offered again (<see cref="OfferFor"/>); the NPC's ordinary conversation is never hijacked by a lesson the
 /// learner left.
@@ -596,6 +602,7 @@ public sealed partial class LessonRunner
             {
                 CanSkip = step.Checks.Count == 0,
                 CheckNumber = check is null ? 0 : state.ChecksDone + 1,
+                AnswerHint = step.WaitsOnTurn && state.Hint is not null && (state.Helped || state.Attempts > 0),
             };
         }
     }
@@ -966,8 +973,11 @@ public sealed partial class LessonRunner
     // A turn the session applied. Only a turn at the lesson's NPC, while a repeat or answer step waits, is the lesson's. Returns whether the lesson took the
     // turn (the core understood it): the lesson then speaks for the guide, so her ordinary reply is not shown (S17). A turn the core did not understand, or that
     // the recognizer was unsure of, is not taken: her not-understood line and the help lines stay.
-    internal bool OnTurn(GuideTurn turn, string? replay)
+    internal bool OnTurn(GuideTurn turn, string? replay, out bool? accepted)
     {
+        // Capture the verdict here. A miss can advance the step, and Help can later
+        // change the displayed hint without changing the verdict on this answer.
+        accepted = null;
         if (!Engaged || Active is not { } lesson || !string.Equals(turn.Npc, CurrentNpcOf(lesson), StringComparison.Ordinal))
         {
             return false;
@@ -991,6 +1001,7 @@ public sealed partial class LessonRunner
         {
             Miss(lesson, state, step, turn.Unsure || (turn.Uncertain && turn.Input == InputKind.Spoken) ? "uncertain recognition" : "not understood");
             taken = false;
+            accepted = false;
         }
         else if (IsServiceIntent(turn.Intent) && !MatchesPhrase(turn, step.Phrase!))
         {
@@ -1015,10 +1026,12 @@ public sealed partial class LessonRunner
                 // The answer is the right phrase with another person's or another tense's verb and no error for the core to flag (no subject pronoun said, no time word): quieres for quiero,
                 // or quiero at "¿Qué quieren ustedes?" (S26); comí at "¿Qué vas a comer?" (S27). It is a miss, and the retry names the ending or the form. A wrong person next to a
                 // pronoun (yo quieres) or a tense next to a time word (mañana comí) is the core's conj.*: a slip, the step ends.
+                accepted = false;
                 Miss(lesson, state, step, miss.Reason, miss.Retry);
             }
             else
             {
+                accepted = true;
                 var other = OtherFuture(step, turn);
                 Finish(lesson, state, StepOutcome.Done, other ?? (turn.Errors.Count == 0 ? null : "with a slip"), replay);
                 if (other is not null && (step.Tense == TaughtVerbForm.SimpleFuture ? step.FutureNote : step.PresentNote) is { } note && _activeId is not null)
@@ -1032,6 +1045,7 @@ public sealed partial class LessonRunner
         }
         else
         {
+            accepted = false;
             Miss(lesson, state, step, $"said {turn.Intent}");
         }
 

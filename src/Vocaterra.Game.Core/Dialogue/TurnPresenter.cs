@@ -73,7 +73,7 @@ public sealed class TurnPresenter
                 continue;
             }
 
-            _sound.ObserveTurn(turn, applied.Words); // the answer's cue: understood, or the neutral one, and a new known word (S24)
+            _sound.ObserveTurn(turn); // the answer's cue: understood, or the neutral one (S24)
             Print(turn, applied.Outcome.Timings.TotalMilliseconds);
             Speak(turn);
         }

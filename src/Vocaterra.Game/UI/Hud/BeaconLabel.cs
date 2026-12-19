@@ -33,6 +33,19 @@ public static class Called
         return new PixelBox(Math.Clamp(box.X, Margin, viewportWidth - Margin - width), Math.Clamp(box.Y, Margin, viewportHeight - Margin - height), width, height);
     }
 
+    /// <summary>Lift a projected label above the survival strip and its current announcement when their columns intersect.</summary>
+    public static PixelBox AboveNeeds(PixelBox label, NeedsHudBoxes needs)
+    {
+        ArgumentNullException.ThrowIfNull(needs);
+        PixelBox Lift(PixelBox box, PixelBox obstacle) =>
+            box.Right > obstacle.X && box.X < obstacle.Right && box.Bottom + Margin > obstacle.Y
+                ? box with { Y = Math.Max(Margin, obstacle.Y - Margin - box.Height) }
+                : box;
+
+        var above = Lift(label, needs.Block);
+        return needs.Line is { } line ? Lift(above, line) : above;
+    }
+
     /// <summary>
     /// Places the label like <see cref="Place"/>, but never over <paramref name="hard"/> (the panel and the lesson strip), and returns <see langword="null"/> when there is no free place
     /// for it there (a short canvas under a tall lesson strip has none): the arrow stays and the label is left out. It keeps clear of <paramref name="soft"/> (the speaker's head and the

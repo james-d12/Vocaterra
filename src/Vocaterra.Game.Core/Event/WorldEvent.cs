@@ -102,7 +102,7 @@ public static class WorldEvents
     /// <summary>The guide made the transfer offer ("¿Quieres agua?") after the objective was complete.</summary>
     public const string TransferOffered = "transfer_offered";
 
-    /// <summary>The key words of the stall (<c>agua</c>, <c>pan</c>) were shown as word cards before the shopkeeper's first question (the detail lists them).</summary>
+    /// <summary>Legacy event name for reading older logs.</summary>
     public const string KeyWordsShown = "key_words_shown";
 
     /// <summary>The guide's review asked a due phrase in context (the detail is the phrase id).</summary>

@@ -181,7 +181,7 @@ public sealed class SpeechModelsPanelTests
     public void GivenARunThatOffersNoDownloads_WhenBuildingTheTabs_ThenThereIsNoSpeechTab()
     {
         Assert.DoesNotContain(MenuRows.Tabs(new PlayerSettings(), null), static t => t.Tab == SettingsTab.Speech);
-        Assert.Equal(6, MenuRows.Tabs(new PlayerSettings(), null, new SpeechModelsPanel(new FakeDownloads(Voice), TestGame.Locale)).Count);
+        Assert.Equal(7, MenuRows.Tabs(new PlayerSettings(), null, new SpeechModelsPanel(new FakeDownloads(Voice), TestGame.Locale)).Count);
     }
 
     [Fact]

@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Atmosphere;
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Voxel;
@@ -183,9 +182,8 @@ public sealed class SoundFrontend
 
     /// <summary>Queues the cues of a finished turn.</summary>
     /// <param name="turn">The turn, or <see langword="null"/> when it failed.</param>
-    /// <param name="words">The turn's word progress, or <see langword="null"/>.</param>
     /// <param name="isCheck">Whether it answered a check item.</param>
-    public void ObserveTurn(GuideTurn? turn, WordTurnResult? words, bool isCheck = false) => _frame.AddRange(Mapper.ForTurn(turn, words, isCheck));
+    public void ObserveTurn(GuideTurn? turn, bool isCheck = false) => _frame.AddRange(Mapper.ForTurn(turn, isCheck));
 
     /// <summary>Compares the panels with the last frame's and queues the open, close and page-turn cues.</summary>
     /// <param name="now">The panels now.</param>

@@ -53,7 +53,7 @@ public sealed class LessonQaSpokenTests(ITestOutputHelper output)
             session.PhraseProgress.Restore([new PhraseRecord(due, SupportLevel.CardAndAudio, CreditedUses: 1, LastCreditedAt: 1, LastCreditedSession: 0)]);
         }
 
-        _ = session.OpenTalk(lesson.NpcOf(lesson.Steps[index]), teachKeyWords: true);
+        _ = session.OpenTalk(lesson.NpcOf(lesson.Steps[index]));
         Assert.Equal(stepId, session.Lessons.Current?.Id);
         var current = session.Lessons.Current!;
         if (due is not null)

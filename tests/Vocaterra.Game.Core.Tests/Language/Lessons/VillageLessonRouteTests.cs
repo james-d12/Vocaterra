@@ -220,15 +220,14 @@ public sealed class VillageLessonRouteTests
         using var session = TestGame.NewSessionWithShippedLessons();
         SessionSkip.Apply(session, 2);
         Stage.TeleportToNpc(session, "shopkeeper");
-        _ = session.OpenTalk("shopkeeper", teachKeyWords: true);
-        session.FinishKeyWords();
+        _ = session.OpenTalk("shopkeeper");
         _ = session.Say("Sí.");
         _ = session.Say("Hola.");
         Assert.True(session.Lessons.Skip());
         Assert.Equal("fill", session.Lessons.Current?.Id);
         session.EndTalk();
 
-        _ = session.OpenTalk("shopkeeper", teachKeyWords: true);
+        _ = session.OpenTalk("shopkeeper");
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Bottle));
         session.EndTalk();
         Assert.True(Stage.Fill(session, Stage.WalkToWater(session, Stage.NearestRiver(session))) > 0);
@@ -244,16 +243,16 @@ public sealed class VillageLessonRouteTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void EveryVillageClassOpensAtItsTeacherAndCanBeFinishedInOrder(bool teachKeyWords)
+    public void EveryVillageClassOpensAtItsTeacherAndCanBeFinishedInOrder(bool playOpening)
     {
         using var session = new VoxelSession(TestGame.BreadData, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
-        if (teachKeyWords)
+        if (playOpening)
         {
             Gather(session, LunaJourney.RequiredWood);
             Gather(session, LunaJourney.RequiredFruit, fruit: true);
             OpeningRun.HandOverAndWalk(session, takeLesson: true);
             Stage.TeleportToNpc(session, "innkeeper");
-            _ = session.OpenTalk("innkeeper", teachKeyWords: true);
+            _ = session.OpenTalk("innkeeper");
             _ = session.Say("Me llamo Sam.");
             _ = session.Say("Sí, por favor.");
             session.EndTalk();
@@ -277,8 +276,7 @@ public sealed class VillageLessonRouteTests
             }
 
             Stage.TeleportToNpc(session, npc);
-            _ = session.OpenTalk(npc, teachKeyWords);
-            session.FinishKeyWords();
+            _ = session.OpenTalk(npc);
             _ = session.TakeOpening();
         }
 

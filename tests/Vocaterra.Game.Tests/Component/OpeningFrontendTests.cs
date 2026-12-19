@@ -249,7 +249,7 @@ public sealed class OpeningFrontendTests
 
         Assert.True(wide.Buttons.Select(static b => b.Box.Y).Distinct().Count() >= 2);
         Assert.All(wide.Buttons, b => Assert.True(b.Box.Right <= wide.Panel.Right));
-        Assert.True(wide.HeardY < wide.Buttons.Min(static b => b.Box.Y)); // the heard line and the conversation stay above the buttons
+        Assert.True(wide.Panel.Y < wide.Buttons.Min(static b => b.Box.Y)); // the heard line and the conversation stay above the buttons
     }
 
     // ---- The panel shows nothing of the guide's ordinary reply for a turn the lesson took.

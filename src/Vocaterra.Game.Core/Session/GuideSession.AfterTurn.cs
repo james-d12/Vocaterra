@@ -153,23 +153,25 @@ public abstract partial class GuideSession
             Lessons.NoteRepeat(npc);
         }
 
-        var handled = classHelp || (!handOverTurn && (Lessons.OnTurn(turn, last) || Lessons.OnClassTurn(turn, repeat)));
-        var shown = turn;
+        bool? accepted = null;
+        var handled = classHelp || (!handOverTurn && (Lessons.OnTurn(turn, last, out accepted) || Lessons.OnClassTurn(turn, repeat)));
+        var shown = handled || accepted.HasValue
+            ? turn with { LessonHandled = handled, AnswerAccepted = accepted }
+            : turn;
         if (repeat)
         {
-            shown = turn with
+            shown = shown with
             {
-                LessonHandled = handled,
                 SlowFollowUp = slow || (handled && Lessons.ReplayingListenLine),
                 FollowUp = last is null ? turn.FollowUp : [.. turn.FollowUp ?? [], last],
             };
         }
         else
         {
-            if (handled)
+            if (handled && formMiss)
             {
                 // A miss for the person or the tense (S26, S27) shows no correction line of the core: its recast would echo the learner's own words with "¡Eso es!", against the lesson's retry.
-                shown = turn with { LessonHandled = true, Feedback = formMiss ? null : turn.Feedback };
+                shown = shown with { Feedback = null };
             }
 
             if (!handled && shown.GuideLines.Count > 0)
@@ -328,7 +330,6 @@ public abstract partial class GuideSession
     private TurnRequest Submit(TurnSource source, string? text, PcmClip? clip, string? wavPath, GuideCell? cursor, CheckItem? check = null, string? diaryPrompt = null, PracticeRequest? practice = null)
     {
         var worker = _worker ?? throw new InvalidOperationException("The turn worker is not started (StartWorker).");
-        FinishKeyWords();
         var review = check is null && diaryPrompt is null && practice is null ? Review : null;
         var request = new TurnRequest(
             _nextTurnId++,

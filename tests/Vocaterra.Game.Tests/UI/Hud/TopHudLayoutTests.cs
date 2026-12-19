@@ -60,8 +60,8 @@ public sealed class TopHudLayoutTests
         var canvas = new PixelBox(0, 0, width, height);
         var tipText = TestGame.Data.Locale.Text("tip.needs"); // the longest of the tips
         var hintWidth = (int)Small(TestGame.Data.Locale.Ui("controlsHint"));
-        var hotbar = NeedsHudLayout.HotbarBox(width, height);
-        var needs = NeedsHudLayout.Place(width, height, NeedsHudLayout.MaxIcons, stamina: true, "Tengo mucha sed.", "I am very thirsty.", Small);
+        var hotbar = HotbarLayer.BoxFor(width, height);
+        var needs = NeedsHudLayout.Place(width, height, "Tengo mucha sed.", "I am very thirsty.", Small);
 
         foreach (var overlayOn in new[] { false, true })
         {
@@ -92,8 +92,6 @@ public sealed class TopHudLayoutTests
                 Assert.True(Apart(box, hotbar), $"{label}: the tracker overlaps the hotbar");
                 Assert.True(Apart(box, needs.Block), $"{label}: the tracker overlaps the needs {needs.Block}");
                 Assert.True(Apart(tip.Block, needs.Block) && Apart(tip.Block, hotbar), $"{label}: the tip block overlaps the needs or the hotbar");
-                Assert.All(needs.Icons, icon => Assert.True(Apart(box, icon) && Apart(tip.Block, icon)));
-                Assert.True(Apart(box, needs.Health) && Apart(tip.Block, needs.Health));
             }
         }
     }

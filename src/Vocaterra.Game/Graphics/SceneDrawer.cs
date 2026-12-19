@@ -5,7 +5,6 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
-using Vocaterra.Game.Core.Tip;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.Water;
 using Vocaterra.Game.Diagnostics;
@@ -35,7 +34,6 @@ public sealed class SceneDrawer : IDisposable
 {
     private readonly LaunchOptions _options;
     private readonly VoxelSession _session;
-    private readonly ToastQueue _toasts;
     private readonly IReadOnlyList<NpcFigure> _figures;
     private readonly Action<string> _console;
     private SpriteBatch? _spriteBatch;
@@ -69,15 +67,13 @@ public sealed class SceneDrawer : IDisposable
     /// <summary>Creates the drawer of a run (nothing is made until <see cref="Load"/>).</summary>
     /// <param name="options">The run's options: the quality, the greyscale and the nouns assumed known.</param>
     /// <param name="session">The session whose world is drawn.</param>
-    /// <param name="toasts">Where a noun that became known is toasted in greyscale.</param>
     /// <param name="figures">The NPCs' figures.</param>
     /// <param name="console">Where the drawer's start-up lines go.</param>
-    public SceneDrawer(LaunchOptions options, VoxelSession session, ToastQueue toasts, IReadOnlyList<NpcFigure> figures, Action<string> console)
+    public SceneDrawer(LaunchOptions options, VoxelSession session, IReadOnlyList<NpcFigure> figures, Action<string> console)
     {
         _options = options;
         BlurLevel = () => options.UnderwaterBlur ?? UnderwaterBlurSettings.Default;
         _session = session;
-        _toasts = toasts;
         _figures = figures;
         _console = console;
     }
@@ -289,7 +285,7 @@ public sealed class SceneDrawer : IDisposable
         _renderer.SetNaturalHeights(_streaming?.NaturalHeights);
         _meshPool = _streaming is null ? new JobPool(WorkersAtStart()) : null; // the bounded valley has no streaming host: its meshes get a pool of their own
         _renderer.SetMeshPool(_streaming?.Pool ?? _meshPool);
-        _colours = new GreyscaleWorld(_options.Greyscale, _session.Nouns, _session.Words, _toasts, _renderer.SetGreyKinds, _session.Locale, _options.AssumeKnown);
+        _colours = new GreyscaleWorld(_options.Greyscale, _session.Nouns, _session.Words, _renderer.SetGreyKinds, _options.AssumeKnown);
         var fogEnd = _renderer.FarRange > 0 ? VoxelRenderer.FarFogEnd(Preset.ViewDistance, _renderer.FarRange) : VoxelRenderer.FogEndFor(Preset.ViewDistance);
         var fogStart = fogEnd * (_renderer.FarRange > 0 ? VoxelRenderer.FarFogStartFraction : VoxelRenderer.FogStartFraction);
         _console($"voxel: quality {Preset.Name}, view distance {Preset.ViewDistance} blocks, fog from {fogStart:0} to {fogEnd:0}, mesh budget {Preset.MeshBudgetMilliseconds:0} ms a frame (renderer ready in {MonotonicClock.Milliseconds() - started:0} ms)");
