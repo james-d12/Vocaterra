@@ -5,6 +5,12 @@ Repository helper scripts, for the language core and the game. All are bash and 
 Heavy commands (dotnet restore, build, test, format, run; `content.sh`; the speech prerender) are run through `limited.sh`, which
 serialises them machine-wide and caps their memory and CPU; see its header.
 
+## push.sh
+
+`scripts/push.sh <feature-branch>` verifies and pushes the current feature branch to the same name on
+`origin`. It checks for uncommitted formatting inputs, restores the solution and runs the full CI format
+check. A failed check stops the push. It never edits source files or changes Git hook settings.
+
 ## limited.sh
 
 `scripts/limited.sh <command> [args...]` runs one heavy command at a time on the machine (a lock shared by every worktree), waits while

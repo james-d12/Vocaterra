@@ -67,7 +67,8 @@ The game reads the speech models from `~/.local/share/vocaterra/models` (or the 
 
 ## Working on it
 
-`CLAUDE.md` is the entry point for a Claude Code session.
+[AGENTS.md](AGENTS.md) holds the shared development and verification rules for Codex, Claude Code and Gemini CLI.
+[CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) import these rules.
 
 Each component keeps its own implementation plan:
 

@@ -59,7 +59,7 @@ Aim for **3–6 cohesive milestones per feature** rather than 15–25 micro-mile
 6. **Record (single commit per batch, no duplication):** update the milestone's status in **one** place (its active series plan; do not
    duplicate status summaries across `implementation-plan.md`, `findings.md`, `lessons.md`, `open-items.md` and handovers on every milestone),
    append only real findings or open gaps to `findings.md`, apply any shared notes (`README.md`, `running.md`, `architecture.md`) supplied by
-   the report, commit once with attribution trailers and `git push origin <feature branch>`.
+   the report, commit once with attribution trailers and run `scripts/push.sh <feature-branch>`.
 7. **Clean up:** release the pool slot (`scripts/worktree-pool.sh release <slot>`) and `git branch -D <branch>`.
 8. **Update the handover at session boundaries:** update the workstream handover at session end, before a pause, or when a PR finishes —
    NOT after every individual launch or gate.
