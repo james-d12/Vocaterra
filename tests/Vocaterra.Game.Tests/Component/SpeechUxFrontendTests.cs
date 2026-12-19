@@ -1,6 +1,7 @@
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
@@ -85,6 +86,26 @@ public sealed class SpeechUxFrontendTests
         var dialogue = new DialogueModel(focus, "¡Hola! Soy la guía.", RouteScene.Shipped, Sheet.Value);
         dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         return dialogue;
+    }
+
+    [Fact]
+    public void AnUnclearLessonAnswerHasOneRetryWhileFreeTalkKeepsItsCoaching()
+    {
+        var locale = RouteScene.Shipped.Locale;
+        var dialogue = new DialogueModel(new InputFocus(), "Hola.", RouteScene.Shipped, Sheet.Value, locale, showVerdictNotes: false);
+        dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
+        dialogue.BeginSpoken();
+        _ = dialogue.Complete(Applied(Spoken("", intent: "unknown", communicated: false, uncertain: true, repair: RepairKind.AskAgain)));
+        var step = new LessonView("test", "Title", 1, 1, LessonStepType.Answer, "Say it", "Ask for water.",
+            null, null, locale.Ui("micFailed"), [], -1, false, true, false, [])
+        { AnswerHint = true };
+
+        Assert.Contains(DialoguePanel.VisibleExchange(dialogue, null, null), row => row.Line.Speaker == DialogueSpeaker.Coaching);
+        var rows = DialoguePanel.VisibleExchange(dialogue, step, null);
+        Assert.DoesNotContain(rows, row => row.Line.Speaker == DialogueSpeaker.Coaching);
+        Assert.Single(rows, row => row.Line.Speaker == DialogueSpeaker.Guide);
+        dialogue.ToggleExpanded();
+        Assert.Equal(dialogue.PanelRows(), DialoguePanel.VisibleExchange(dialogue, step, null));
     }
 
     [Fact]
@@ -287,6 +308,26 @@ public sealed class SpeechUxFrontendTests
         }
 
         public void Dispose() => Session.StopWorker();
+    }
+
+    [Theory]
+    [InlineData(RepairKind.SlowRepeat, "Perdón, te lo repito más despacio.")]
+    [InlineData(RepairKind.OfferChoices, "¿Quieres decir agua o pan?")]
+    [InlineData(RepairKind.GiveUp, "Bueno, no importa.")]
+    public void RepeatAndSlowerTargetTheRecordedReplyDuringRepair(RepairKind kind, string repair)
+    {
+        using var stall = new AtTheStall();
+        var lost = Spoken("", intent: "unknown", communicated: false, uncertain: true, repair: kind)
+            with
+        { Repair = repair };
+        _ = stall.Dialogue.Complete(Applied(lost));
+        var reply = Assert.Single(lost.Replies);
+        Assert.Equal(reply, Assert.Single(lost.GuideLines));
+        Assert.NotNull(new SpeechIndex(stall.Session.Data.Speech).Find(lost.Npc, reply));
+        Assert.True(stall.Actions.Perform(SpeechAction.Repeat));
+        Assert.True(stall.Actions.Perform(SpeechAction.Slower));
+        Assert.Equal([(lost.Npc, reply, false), (lost.Npc, reply, true)], stall.Player.Played);
+        Assert.Equal(reply, stall.Dialogue.Lines[stall.Dialogue.HighlightedLine].Text);
     }
 
     [Fact]

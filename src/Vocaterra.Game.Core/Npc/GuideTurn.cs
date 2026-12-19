@@ -233,6 +233,12 @@ public sealed record GuideTurn(
     /// </summary>
     public bool LessonHandled { get; init; }
 
+    /// <summary>The model for a recap answer, independent of the NPC's usual prompt.</summary>
+    public string? CheckAnswer { get; init; }
+
+    /// <summary>The generated repair is a fallback. When the NPC has a reply, use that same line for speech, captions and replay.</summary>
+    internal string? SpokenRepair => RepairKind is not null && Replies.Count > 0 ? null : Repair;
+
     /// <summary>The task's verdict when it checked an answer. An NPC can understand the words even when the answer missed the task.</summary>
     public bool? AnswerAccepted { get; init; }
 
@@ -308,9 +314,9 @@ public sealed record GuideTurn(
                 lines.AddRange(Replies);
             }
 
-            if (Repair is not null)
+            if (SpokenRepair is { } repair)
             {
-                lines.Add(Repair);
+                lines.Add(repair);
             }
 
             if (WorldLine is not null && !LessonHandled)

@@ -162,7 +162,7 @@
     {
       "id": "y5-recap",
       "type": "recap",
-      "checks": [0, 1]
+      "checks": [{"say": 0, "also": ["Ayer compré pan"]}, {"say": 1, "also": ["Ayer fui a la panadería"]}]
     }
   ]
 }

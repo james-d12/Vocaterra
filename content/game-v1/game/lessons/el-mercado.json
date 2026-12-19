@@ -203,7 +203,7 @@
     {
       "id": "k6-recap",
       "type": "recap",
-      "checks": [1, 0],
+      "checks": [{"say": 1, "also": ["Tengo veinte panes"]}, {"say": 0, "also": ["Barato"]}],
       "npc": "shopkeeper"
     }
   ]

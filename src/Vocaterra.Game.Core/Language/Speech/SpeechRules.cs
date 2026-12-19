@@ -94,6 +94,11 @@ public sealed record HeardLine(string Heard, string? Expected, string? ExpectedI
             return null;
         }
 
+        if (turn.CheckAnswer is { } answer)
+        {
+            return new HeardLine(turn.Line, answer, null, turn.Line.Length == 0 && turn.Confidence is 0.0);
+        }
+
         var row = sheet.Expected(turn.Prompt, turn.Intent, turn.Communicated, turn.Line);
 
         // A mean word confidence of exactly 0 means every word was [unk] (UncertaintyRule.MeanWordConfidence): something was said, not understood.

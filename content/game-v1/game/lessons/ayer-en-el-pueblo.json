@@ -213,7 +213,7 @@
     {
       "id": "a5-recap",
       "type": "recap",
-      "checks": [2, 0],
+      "checks": [{"say": 2, "also": ["Luz hizo pan"]}, {"say": 0, "also": ["Ayer fuimos al río"]}],
       "npc": "fisher"
     }
   ]

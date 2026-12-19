@@ -25,6 +25,31 @@ public sealed class LessonQaSpokenTests(ITestOutputHelper output)
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 
+    [ModelFact(needsKokoro: true)]
+    [Trait(TestSpeed.Trait, TestSpeed.Slow)]
+    public void TheSpokenRecapHearsBothAnswersWithoutAskingLunaToRepeatOrChangingHerConversation()
+    {
+        using var session = TestGame.NewSessionWithShippedLessons();
+        var lesson = session.Lessons.Book.Find("first-words")!;
+        SessionSkip.ToLesson(session, lesson.Id, lesson.Steps.Count - 1);
+        _ = session.OpenTalk("guide");
+        var before = session.Conversation.RecordCount;
+        Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)));
+        foreach (var line in new[] { "Bien, gracias.", "Otra vez, por favor." })
+        {
+            _ = session.SubmitSpeak(line);
+            var turn = Drain(session).Turn!;
+            Assert.True(turn.AnswerAccepted, $"Expected '{line}', heard '{turn.Line}' at {turn.Confidence}");
+            Assert.Equal(InputKind.Spoken, turn.Input);
+            Assert.Empty(turn.HostEvents);
+            Assert.Empty(turn.GuideLines);
+            Assert.True(session.Lessons.Continue());
+        }
+
+        Assert.Equal(before, session.Conversation.RecordCount);
+        Assert.Null(session.Lessons.CurrentCheck);
+    }
+
     // Run explicitly with scripts/test.sh project Vocaterra.Game.Core.Tests --filter 'Category=Benchmark&FullyQualifiedName~LessonQaSpokenTests'.
     [ModelFact(needsKokoro: true)]
     [Trait(TestSpeed.Category, TestSpeed.Benchmark)]

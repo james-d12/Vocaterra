@@ -66,9 +66,9 @@ public sealed partial class DialoguePanel : IFrameLayer
     private static readonly Color ChoiceBack = new(30, 52, 44, 240);
     private static readonly Color ChoiceBorder = new(120, 220, 130);
 
-    // An answer-specific hint already explains how to retry. Keep distinct feedback
-    // (microphone trouble, corrections) and leave the transcript intact for history.
-    private static IReadOnlyList<PanelRow> VisibleExchange(DialogueModel dialogue, LessonView? step, LessonOffer? offer)
+    // The lesson hint already covers retries, including unclear recordings.
+    // Keep distinct corrections and leave the transcript intact for history.
+    internal static IReadOnlyList<PanelRow> VisibleExchange(DialogueModel dialogue, LessonView? step, LessonOffer? offer)
     {
         var rows = dialogue.PanelRows();
         if (dialogue.Expanded || (step is null && offer is not { ShowButton: false }))
@@ -77,7 +77,7 @@ public sealed partial class DialoguePanel : IFrameLayer
         }
 
         var latest = rows.LastOrDefault(r => r.Line.Speaker == DialogueSpeaker.Guide);
-        var retry = step?.AnswerHint == true && dialogue.LastTurn is { Taken: false, Uncertain: false };
+        var retry = step?.AnswerHint == true && dialogue.LastTurn is { Taken: false } or { Uncertain: true };
         return rows.Where(r => r.Line.Speaker switch
         {
             DialogueSpeaker.Guide => r == latest,
@@ -159,9 +159,8 @@ public sealed partial class DialoguePanel : IFrameLayer
 
         if (step is not null)
         {
-            var instruction = step.Type == LessonStepType.Recap && step.RecapLines.Count > 0
-                ? step.English + " · " + ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines)
-                : step.English;
+            // The journal opens on the phrases page after the recap.
+            var instruction = step.English;
             // A dedicated retry or help prompt replaces the original speaking cue.
             // A generic "try again" still needs the question beside it.
             if ((step.Type == LessonStepType.Listen && step.CanContinue) ||
@@ -246,7 +245,7 @@ public sealed partial class DialoguePanel : IFrameLayer
 
         if (layout.InputBox is { } inputBox)
         {
-            DrawInput(spriteBatch, view, font, dialogue, ToRectangle(inputBox));
+            DrawInput(spriteBatch, view, controlFont, dialogue, ToRectangle(inputBox));
         }
 
         if (layout.SpeakBox is { } speak)
@@ -355,20 +354,19 @@ public sealed partial class DialoguePanel : IFrameLayer
     private static void DrawInput(SpriteBatch spriteBatch, FrameView view, FontStashSharp.SpriteFontBase font, DialogueModel dialogue, Rectangle inputBox)
     {
         var pixel = view.Pixel;
-        spriteBatch.Draw(pixel, inputBox, new Color(0, 0, 0, 170));
-        DrawHelpers.Border(spriteBatch, pixel, inputBox, view.Dialogue.Flashing(SpeechAction.Type, view.Tick) ? 3 : 1, Frame);
-        var prompt = "> ";
+        var prompt = view.Session.Locale.Ui("dialogueYou");
         var entry = dialogue.Entry;
         var promptWidth = DrawHelpers.Width(font, prompt);
-        var origin = new Vector2(inputBox.Left + 8, inputBox.Top + 5);
-        var innerWidth = inputBox.Width - 16 - promptWidth;
+        var origin = new Vector2(inputBox.Left + 4, inputBox.Top + ((inputBox.Height - font.FontSize) / 2) - 2);
+        var innerWidth = inputBox.Width - 8 - promptWidth;
+        spriteBatch.Draw(pixel, new Rectangle(inputBox.X, inputBox.Bottom - 1, inputBox.Width, 1), PlayerColor * 0.7f);
         var (visible, caretOffset) = TextWrap.Window(entry.Text, entry.Caret, innerWidth, t => DrawHelpers.Width(font, t));
         var caretX = DrawHelpers.Width(font, visible[..caretOffset]);
         DrawHelpers.Text(spriteBatch, font, prompt, origin, PlayerColor);
         DrawHelpers.Text(spriteBatch, font, visible, origin + new Vector2(promptWidth, 0), Color.White);
         if ((view.Tick / 30) % 2 == 0)
         {
-            spriteBatch.Draw(pixel, new Rectangle((int)(origin.X + promptWidth + caretX), inputBox.Top + 4, 2, 20), Color.White);
+            spriteBatch.Draw(pixel, new Rectangle((int)(origin.X + promptWidth + caretX), (int)origin.Y + 2, 2, (int)font.FontSize), Gold);
         }
     }
 
@@ -380,7 +378,8 @@ public sealed partial class DialoguePanel : IFrameLayer
             : dialogue.IsThinking
                 ? (ThinkingText(view.Session.Locale), HintColor)
                 : dialogue.SpeechNotice is { } notice ? (notice, NoticeColor) : (string.Empty, Color.White);
-        if (text.Length == 0)
+        if (text.Length == 0 || (text == PushToTalkSpeechCapture.Silence && dialogue.LastTurn is { Uncertain: true }
+            && (dialogue.CoachingLine is not null || view.LessonStep?.Hint == view.Session.Locale.Ui("micFailed"))))
         {
             return;
         }

@@ -104,7 +104,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        FinishIntroduction(session.Lessons);
+        FinishIntroduction(session);
 
         session.EndTalk();
         var armed = true;
@@ -120,7 +120,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        FinishIntroduction(session.Lessons);
+        FinishIntroduction(session);
 
         session.EndTalk();
         CompleteTheChecklist(session);
@@ -213,7 +213,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        FinishIntroduction(session.Lessons);
+        FinishIntroduction(session);
 
         _ = session.Say("¿dónde está el árbol?");
         _ = session.Say("¿dónde está la piedra?");
@@ -297,13 +297,14 @@ public sealed class OpeningFrontendTests
         Assert.Contains("--lesson-run", LaunchOptions.Usage, StringComparison.Ordinal);
     }
 
-    private static void FinishIntroduction(LessonRunner runner)
+    private static void FinishIntroduction(VoxelSession session)
     {
+        var runner = session.Lessons;
         while (runner.Active is not null)
         {
             if (runner.CurrentCheck is { } check)
             {
-                Assert.True(runner.Pick(check.Correct));
+                Assert.True(session.Say(check.Answers[0]).AnswerAccepted);
             }
 
             Assert.True(runner.Skip() || runner.Continue());
@@ -330,7 +331,8 @@ public sealed class OpeningFrontendTests
         {
             Assert.False(lesson.Handles(LessonKey.K));
             Assert.False(lesson.Handles(LessonKey.Enter));
-            Assert.True(lesson.PressKey(LessonKey.D1 + check.Correct));
+            Assert.False(lesson.PressKey(LessonKey.D1 + check.Correct));
+            Assert.True(session.Say(check.Answers[0]).AnswerAccepted);
             Assert.True(lesson.PressKey(LessonKey.Enter));
         }
 

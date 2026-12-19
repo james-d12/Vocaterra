@@ -156,10 +156,16 @@ public sealed partial class DialoguePanel
     }
 
     /// <summary>Show a clean match once. Keep both phrases when the words differ or recognition is uncertain.</summary>
-    public static string VoiceFeedback(HeardLine heard, ReplyMark mark, LocaleText locale)
+    public static string VoiceFeedback(HeardLine heard, ReplyMark mark, LocaleText locale, PhraseRow? retryTarget = null)
     {
         ArgumentNullException.ThrowIfNull(heard);
         ArgumentNullException.ThrowIfNull(locale);
+        // With no reliable words, the closest phrase at a shared prompt can belong to a different exercise.
+        if (retryTarget is not null)
+        {
+            heard = heard with { Expected = retryTarget.CardPhrase, ExpectedId = retryTarget.Id };
+        }
+
         return mark == ReplyMark.Correct && heard.Expected is { } expected && PhraseSheet.Plain(heard.Heard) == PhraseSheet.Plain(expected)
             ? locale.Ui("dialogueYou") + expected
             : heard.Text(locale);
@@ -201,6 +207,7 @@ public sealed partial class DialoguePanel
         var locale = view.Session.Locale;
         var history = dialogue.Expanded;
         var latest = exchange.Take(end).LastOrDefault(r => r.Line.Speaker == DialogueSpeaker.Guide);
+        var target = LessonReply(view);
         var compact = CompactExercise(view);
         var small = compact ? 21 : Math.Max(DialogueLayout.BodySize, (size * 3) / 4);
         var prompt = compact ? DialogueLayout.BodySize : Math.Max(DialogueLayout.BodySize, (size * 4) / 5);
@@ -225,7 +232,8 @@ public sealed partial class DialoguePanel
             if (dialogue.Heard is { } heard && (heard.Unrecognized || heard.Expected is not null || dialogue.LastTurn is { Uncertain: true }))
             {
                 var mark = !heard.Unrecognized && dialogue.LastTurn is { } spoken ? MarkFor(spoken) : ReplyMark.None;
-                Add(VoiceFeedback(heard, mark, locale), pixels, HeardColor, 0, leadingMark: mark);
+                var retryTarget = view.LessonStep?.AnswerHint == true && dialogue.LastTurn is { Uncertain: true } ? target : null;
+                Add(VoiceFeedback(heard, mark, locale, retryTarget), pixels, HeardColor, 0, leadingMark: mark);
             }
             else if (exchange.FirstOrDefault()?.Line is { Speaker: DialogueSpeaker.Player or DialogueSpeaker.PlayerSpoken } player
                 && dialogue.LastTurn is { } turn && turn.Npc == dialogue.Npc && turn.Line == player.Text && recent)
@@ -306,7 +314,6 @@ public sealed partial class DialoguePanel
             AddResponse();
         }
 
-        var target = LessonReply(view);
         if (layout.LessonInstructionRows.Count > 0)
         {
             Add(string.Join(" ", layout.LessonInstructionRows), prompt, Color.White, gap, target: target);

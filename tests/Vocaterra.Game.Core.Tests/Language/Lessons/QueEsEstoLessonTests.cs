@@ -299,7 +299,7 @@ public sealed class QueEsEstoLessonTests
     public void TheRecapListsTheThirteenSaidStepsPhrasesOnce()
     {
         var session = AtStep("q7-recap");
-        LessonDriver.AnswerChecks(session.Lessons);
+        LessonDriver.AnswerChecks(session);
 
         var view = session.Lessons.View!;
 

@@ -580,7 +580,7 @@ public sealed partial class LessonRunner
             var check = CurrentCheck;
             var instruction = check is null
                 ? _session.LessonTradeText(lesson.NpcOf(step), step.Phrase, step.English, step.HoldShop || IsDone(lesson.Id))
-                : _locale.Ui("lessonCheck", ("n", (state.ChecksDone + 1).ToString(CultureInfo.InvariantCulture)),
+                : _locale.Ui(check.Spoken ? "lessonSayCheck" : "lessonCheck", ("n", (state.ChecksDone + 1).ToString(CultureInfo.InvariantCulture)),
                     ("total", step.Checks.Count.ToString(CultureInfo.InvariantCulture)), ("question", check.Question));
             return new LessonView(
                 lesson.Id,
@@ -593,10 +593,10 @@ public sealed partial class LessonRunner
                 spanish,
                 step.Translation,
                 state.Hint,
-                check?.Options ?? step.Options,
+                check is { Spoken: true } ? [] : check?.Options ?? step.Options,
                 state.Picked,
                 state.Pending is not null,
-                step.WaitsOnTurn,
+                step.WaitsOnTurn || (check is { Spoken: true } && state.Pending is null),
                 step.Type == LessonStepType.Do,
                 step.Type == LessonStepType.Recap && check is null ? RecapLines(lesson, step) : [])
             {
@@ -672,6 +672,35 @@ public sealed partial class LessonRunner
 
     // ---- What the learner does.
 
+    // The worker receives the current question, never the live runner. Ignore late answers after Continue.
+    internal LessonCheck? SpokenCheck => HandlesHelp && CurrentCheck is { Spoken: true } check ? check : null;
+
+    internal bool AnswerCheck(LessonCheck check, GuideTurn turn)
+    {
+        if (Active is not { } lesson || !ReferenceEquals(check, SpokenCheck) || turn.Npc != CurrentNpc
+            || _states[lesson.Id].Pending is not null || turn.Input == InputKind.Button)
+        {
+            return false;
+        }
+
+        var state = _states[lesson.Id];
+        state.Turns++;
+        if (turn.AnswerAccepted == true)
+        {
+            state.Pending = StepOutcome.Done;
+            state.Hint = _locale.Ui("lessonSaid");
+        }
+        else
+        {
+            state.Attempts++;
+            state.Hint = turn.Uncertain ? _locale.Ui("micFailed") : _locale.Ui("lessonTrySaying", ("answer", check.Answers[0]));
+            Emit(LessonEventKind.Retry, lesson, state, StepOf(lesson, state), null, $"check {state.ChecksDone + 1}, {turn.Input}");
+        }
+
+        _version++;
+        return true;
+    }
+
     /// <summary>Ends the step in progress when it is waiting for Continue (explain, model, recap, and a listen step that was picked). Returns whether it did.</summary>
     public bool Continue()
     {
@@ -743,7 +772,9 @@ public sealed partial class LessonRunner
         var step = StepOf(lesson, state);
         state.Helped = true;
         state.HelpUses++;
-        state.Hint = CurrentCheck?.Help ?? step.Help ?? _locale.Ui("helpDefault");
+        state.Hint = CurrentCheck is { Spoken: true } check
+            ? _locale.Ui("lessonTrySaying", ("answer", check.Answers[0]))
+            : CurrentCheck?.Help ?? step.Help ?? _locale.Ui("helpDefault");
         Emit(LessonEventKind.Help, lesson, state, step, null, null);
         if (step.Line is { } line)
         {
@@ -797,7 +828,7 @@ public sealed partial class LessonRunner
         var step = StepOf(lesson, state);
         if (CurrentCheck is { } check)
         {
-            if (state.Pending is not null || option < 0 || option >= check.Options.Count)
+            if (check.Spoken || state.Pending is not null || option < 0 || option >= check.Options.Count)
             {
                 return false;
             }
@@ -872,7 +903,7 @@ public sealed partial class LessonRunner
 
     // The lesson unit ("lesson/step") a line said to this NPC now lands on: the engaged lesson's step that waits on a turn, at that NPC; otherwise null.
     internal string? UnitFor(string npc) =>
-        Engaged && Active is { } lesson && Current is { WaitsOnTurn: true } step && string.Equals(lesson.NpcOf(step), npc, StringComparison.Ordinal)
+        Engaged && Active is { } lesson && Current is { } step && (step.WaitsOnTurn || CurrentCheck is { Spoken: true }) && string.Equals(lesson.NpcOf(step), npc, StringComparison.Ordinal)
             ? $"{lesson.Id}/{step.Id}"
             : null;
 
@@ -999,7 +1030,9 @@ public sealed partial class LessonRunner
         var taken = true;
         if (turn.Unsure || turn.Uncertain || !turn.Communicated)
         {
-            Miss(lesson, state, step, turn.Unsure || (turn.Uncertain && turn.Input == InputKind.Spoken) ? "uncertain recognition" : "not understood");
+            // An unclear recording needs another take, not the step's language correction.
+            var unclear = turn.Unsure || (turn.Uncertain && turn.Input == InputKind.Spoken);
+            Miss(lesson, state, step, unclear ? "uncertain recognition" : "not understood", unclear ? _locale.Ui("micFailed") : null);
             taken = false;
             accepted = false;
         }
