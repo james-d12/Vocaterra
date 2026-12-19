@@ -97,7 +97,8 @@ public sealed class SpeechUxFrontendTests
         dialogue.BeginSpoken();
         _ = dialogue.Complete(Applied(Spoken("", intent: "unknown", communicated: false, uncertain: true, repair: RepairKind.AskAgain)));
         var step = new LessonView("test", "Title", 1, 1, LessonStepType.Answer, "Say it", "Ask for water.",
-            null, null, locale.Ui("micFailed"), [], -1, false, true, false, []) { AnswerHint = true };
+            null, null, locale.Ui("micFailed"), [], -1, false, true, false, [])
+        { AnswerHint = true };
 
         Assert.Contains(DialoguePanel.VisibleExchange(dialogue, null, null), row => row.Line.Speaker == DialogueSpeaker.Coaching);
         var rows = DialoguePanel.VisibleExchange(dialogue, step, null);
@@ -317,7 +318,8 @@ public sealed class SpeechUxFrontendTests
     {
         using var stall = new AtTheStall();
         var lost = Spoken("", intent: "unknown", communicated: false, uncertain: true, repair: kind)
-            with { Repair = repair };
+            with
+        { Repair = repair };
         _ = stall.Dialogue.Complete(Applied(lost));
         var reply = Assert.Single(lost.Replies);
         Assert.Equal(reply, Assert.Single(lost.GuideLines));
