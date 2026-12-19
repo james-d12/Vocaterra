@@ -204,7 +204,7 @@
     {
       "id": "m4-recap",
       "type": "recap",
-      "checks": [1, 2],
+      "checks": [{"say": 1, "also": ["Mañana buscaré madera"]}, {"say": 2, "also": ["Mañana haré pan"]}],
       "npc": "fisher"
     }
   ]

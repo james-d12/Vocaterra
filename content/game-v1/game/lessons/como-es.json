@@ -156,7 +156,7 @@
     {
       "id": "c6-recap",
       "type": "recap",
-      "checks": [1, 2]
+      "checks": [{"say": 1, "also": ["Me gusta la manzana"]}, {"say": 2, "also": ["Quiero una manzana roja"]}]
     }
   ]
 }

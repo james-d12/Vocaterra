@@ -160,8 +160,21 @@
         "checks": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "integer", "minimum": 0, "maximum": 3 },
-          "description": "Recap questions in order. Each number is the zero-based correct option for check.<n> in the locale."
+          "items": {
+            "oneOf": [
+              { "type": "integer", "minimum": 0, "maximum": 3 },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["say"],
+                "properties": {
+                  "say": { "type": "integer", "minimum": 0, "maximum": 3 },
+                  "also": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+                }
+              }
+            ]
+          },
+          "description": "Zero-based answer indices. A number shows comprehension choices. A say object asks for spoken or typed Spanish, with optional additional accepted answers. All options form the recognition vocabulary."
         },
         "correct": {
           "type": "integer",

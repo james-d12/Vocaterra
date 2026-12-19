@@ -34,7 +34,7 @@
     {
       "id": "recap",
       "type": "recap",
-      "checks": [0, 1]
+      "checks": [{"say": 0, "also": ["Quiero agua, por favor", "Quiero agua"]}, {"say": 1}]
     }
   ]
 }

@@ -140,7 +140,7 @@
     {
       "id": "q7-recap",
       "type": "recap",
-      "checks": [2, 0]
+      "checks": [{"say": 2, "also": ["Madera", "Esto es madera"]}, {"say": 0, "also": ["Quiero agua, por favor", "Quiero agua"]}]
     }
   ]
 }

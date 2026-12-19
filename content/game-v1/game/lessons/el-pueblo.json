@@ -119,7 +119,7 @@
     {
       "id": "r12-recap",
       "type": "recap",
-      "checks": [1, 0]
+      "checks": [{"say": 1, "also": ["Dónde está la panadería"]}, {"say": 0, "also": ["Voy a la panadería"]}]
     }
   ]
 }

@@ -161,7 +161,7 @@
     {
       "id": "t6-recap",
       "type": "recap",
-      "checks": [1, 2]
+      "checks": [{"say": 1, "also": ["Tengo madera"]}, {"say": 2, "also": ["Yo no tengo agua"]}]
     }
   ]
 }

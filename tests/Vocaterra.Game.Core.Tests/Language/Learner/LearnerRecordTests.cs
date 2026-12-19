@@ -361,7 +361,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(LessonStatus.Completed, whole.Status);
         Assert.Equal(1, whole.CompletedSession); // the day, which a load keeps (V25)
         Assert.Equal(15, whole.Units.Count); // the introduction, «Hola» (Z03)
-        Assert.Equal(unit.Count(static s => s.Sent is not null) + rest.Count(static s => s.Sent is not null), whole.Turns);
+        Assert.Equal(unit.Count(static s => s.Sent is not null) + rest.Count(static s => s.Sent is not null) + 2, whole.Turns); // two spoken or typed recap answers
         Assert.Equal(1, whole.HelpUses);
     }
 
@@ -377,7 +377,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(1, row.CompletedSession);
         Assert.Equal(steps.Count, row.Units.Count);
         Assert.Equal(15, steps.Count); // «Hola» (Z03)
-        Assert.Equal(steps.Count(static s => s.Sent is not null), row.Turns);
+        Assert.Equal(steps.Count(static s => s.Sent is not null) + 2, row.Turns); // two spoken or typed recap answers
         Assert.Equal(0, row.HelpUses); // the lesson never needed its help path
         Assert.Equal(0, row.DontKnowUses); // no step asks for "No sé" any more (Luna's class does, Z04)
         Assert.Equal(1, row.RepeatUses); // "Otra vez, por favor" (h11-again)

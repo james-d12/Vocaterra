@@ -109,7 +109,8 @@ public readonly record struct DialogueLayout
 
         if (typing)
         {
-            InputBox = new PixelBox(left, floor - InputHeight, InnerWidth, InputHeight);
+            var width = Math.Min(InnerWidth, 760);
+            InputBox = new PixelBox(left + (InnerWidth - width) / 2, floor - InputHeight, width, InputHeight);
             floor = InputBox.Value.Y - 6;
         }
         else

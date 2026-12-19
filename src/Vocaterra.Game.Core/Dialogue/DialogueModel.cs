@@ -227,9 +227,9 @@ public sealed class DialogueModel
                 continue;
             }
 
-            // The numbered buttons already list the repair phrases. The spoken
-            // version stays in the transcript for replay and history.
-            if (Choices.Count > 0 && line.Speaker == DialogueSpeaker.Guide && line.Text == LastTurn?.Repair)
+            // The microphone retry and highlighted Type control already offer another way to answer.
+            if (line.Speaker == DialogueSpeaker.Hint && LastTurn is { Uncertain: true }
+                && (line.Text == TypeOfferText || line.Text == PushToTalkSpeechCapture.Silence))
             {
                 continue;
             }
@@ -762,9 +762,9 @@ public sealed class DialogueModel
             Add(DialogueSpeaker.Guide, reply);
         }
 
-        if (turn.Repair is not null)
+        if (turn.SpokenRepair is { } repair)
         {
-            Add(DialogueSpeaker.Guide, turn.Repair);
+            Add(DialogueSpeaker.Guide, repair);
         }
 
         if (turn.WorldLine is not null && !turn.LessonHandled)
@@ -808,6 +808,11 @@ public sealed class DialogueModel
     // The one coaching line of a turn (U02, U02b): the first case that applies, from the feedback text (LocaleText.FeedbackFor) or the turn's recast.
     private string? CoachingFor(GuideTurn turn)
     {
+        if (turn.CheckAnswer is not null)
+        {
+            return null; // the recap supplies its own feedback
+        }
+
         var feedback = _locale?.FeedbackFor(turn);
         if (turn.Uncertain && turn.Input == InputKind.Spoken)
         {

@@ -509,7 +509,10 @@ public sealed partial class VoxelRenderer
         _device.RasterizerState = RasterizerState.CullClockwise;
         _device.BlendState = BlendState.Opaque;
         var m = frame.Motion;
-        _solid.World = Matrix.CreateRotationX(ArmPitch + m.Pitch) * Matrix.CreateRotationY(ArmYaw) * Matrix.CreateTranslation(ArmX + m.SwayX, ArmY + m.SwayY, ArmZ - m.Forward);
+        // Rest the empty hand upright at the edge of the frame. Equipped items need the forward grip.
+        _solid.World = frame.Held.Kind == HeldKind.None
+            ? Matrix.CreateRotationX(0.78f + m.Pitch) * Matrix.CreateRotationY(-0.18f) * Matrix.CreateTranslation(0.26f + m.SwayX, -0.85f + m.SwayY, 0.03f - m.Forward)
+            : Matrix.CreateRotationX(ArmPitch + m.Pitch) * Matrix.CreateRotationY(ArmYaw) * Matrix.CreateTranslation(ArmX + m.SwayX, ArmY + m.SwayY, ArmZ - m.Forward);
         _solid.View = Matrix.Identity;
         _solid.Projection = camera.Projection;
         _solid.FogEnabled = false;

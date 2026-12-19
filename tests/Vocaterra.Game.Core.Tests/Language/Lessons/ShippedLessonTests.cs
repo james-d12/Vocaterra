@@ -287,7 +287,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             _ = LessonDriver.DoStep(session);
         }
 
-        LessonDriver.AnswerChecks(session.Lessons);
+        LessonDriver.AnswerChecks(session);
         var view = session.Lessons.View!;
 
         Assert.Equal(LessonStepType.Recap, view.Type);

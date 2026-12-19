@@ -18,7 +18,23 @@ internal static class LessonDriver
         {
             if (session.Lessons.Current is { Checks.Count: > 0 })
             {
+                // A multi-speaker lesson can finish at another NPC. Answer there, then return to the caller's conversation.
+                var original = session.CurrentNpc;
+                if (session.Lessons.CurrentNpc is { } teacher && (!session.TalkOpen || original != teacher))
+                {
+                    session.EndTalk();
+                    Stage.TeleportToNpc(session, teacher);
+                    _ = session.OpenTalkForClass(teacher);
+                }
+
                 _ = DoStep(session);
+                if (original != session.CurrentNpc)
+                {
+                    session.EndTalk();
+                    Stage.TeleportToNpc(session, original);
+                    _ = session.OpenTalk(original);
+                }
+
                 return;
             }
 
@@ -26,11 +42,20 @@ internal static class LessonDriver
         }
     }
 
-    public static void AnswerChecks(LessonRunner runner)
+    public static void AnswerChecks(VoxelSession session)
     {
+        var runner = session.Lessons;
         while (runner.CurrentCheck is { } check)
         {
-            Assert.True(runner.Pick(check.Correct));
+            if (check.Spoken)
+            {
+                Assert.True(session.Say(check.Answers[0]).AnswerAccepted);
+            }
+            else
+            {
+                Assert.True(runner.Pick(check.Correct));
+            }
+
             Assert.True(runner.Continue());
         }
     }
@@ -65,7 +90,7 @@ internal static class LessonDriver
         string? sent = null;
         IReadOnlyList<string> shown = [];
         GuideTurn? turn = null;
-        AnswerChecks(runner);
+        AnswerChecks(session);
         switch (step.Type)
         {
             case LessonStepType.Listen:

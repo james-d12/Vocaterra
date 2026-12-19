@@ -181,7 +181,7 @@
     {
       "id": "g6-recap",
       "type": "recap",
-      "checks": [1, 0],
+      "checks": [{"say": 1, "also": ["Pablo quiere madera"]}, {"say": 0, "also": ["Cómo te llamas"]}],
       "npc": "smith"
     }
   ]

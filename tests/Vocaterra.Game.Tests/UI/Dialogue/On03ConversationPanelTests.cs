@@ -179,17 +179,14 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
-    public void RecapShowsTheSummaryAndAllExamplesInsideTheConversation()
+    public void RecapLeavesTheExamplesInTheJournal()
     {
         var step = new LessonView("one", "Greetings", 3, 3, LessonStepType.Recap, "Recap", "Finished", null, null, null, [], 0,
             true, false, false, ["Hola. = Hello.", "Adiós. = Goodbye.", "Gracias. = Thanks."]);
         var lesson = DialoguePanel.BuildInlineLesson(TestGame.NewSession().Locale, step, null, 800, Measure);
         Assert.NotNull(lesson);
         var caption = string.Join(" ", lesson.InstructionRows);
-        Assert.Contains("Hola.", caption);
-        Assert.Contains("Adiós.", caption);
-        Assert.Contains("Finished", caption);
-        Assert.Contains("Gracias.", caption);
+        Assert.Equal("Finished", caption);
         Assert.Contains(lesson.Buttons, static b => b.Action == LessonAction.Continue);
     }
 

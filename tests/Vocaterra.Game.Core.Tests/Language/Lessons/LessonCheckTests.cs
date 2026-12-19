@@ -10,6 +10,34 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonCheckTests
 {
     [Fact]
+    public void SilenceWeakSpeechAndButtonsCannotCompleteASpokenCheck()
+    {
+        using var session = TestGame.NewSessionWithShippedLessons();
+        var lesson = session.Lessons.Book.Find("first-words")!;
+        SessionSkip.ToLesson(session, lesson.Id, lesson.Steps.Count - 1);
+        _ = session.OpenTalk("guide");
+        var runner = session.Lessons;
+        var check = runner.CurrentCheck!;
+        var model = check.Answers[0];
+        foreach (var line in new[] { "", model })
+        {
+            var weak = check.Grade("guide", "digest", line, InputKind.Spoken, line.Length == 0 ? 1 : 0.2);
+            Assert.True(weak.Uncertain);
+            Assert.True(runner.AnswerCheck(check, weak));
+            Assert.Equal(session.Locale.Ui("micFailed"), runner.View!.Hint);
+            Assert.False(runner.Continue());
+        }
+
+        Assert.False(runner.AnswerCheck(check, check.Grade("guide", "digest", model, InputKind.Button)));
+        Assert.False(runner.Continue());
+        var answer = check.Grade("guide", "digest", "BIEN GRACIAS", InputKind.Spoken, 1);
+        Assert.True(runner.AnswerCheck(check, answer));
+        Assert.True(runner.Continue());
+        Assert.False(runner.AnswerCheck(check, answer));
+        Assert.False(runner.Continue());
+    }
+
+    [Fact]
     public void EveryLessonOpensInQaAtItsFirstStepAndAtItsFinalCheckWithTheRightSpeaker()
     {
         foreach (var lesson in TestGame.Data.Lessons.Lessons)
@@ -38,16 +66,33 @@ public sealed class LessonCheckTests
                 Assert.Contains(check.Question, runner.View.English, StringComparison.Ordinal);
                 Assert.False(runner.Pick(-1));
                 Assert.False(runner.Pick(check.Options.Count));
-                for (var miss = 0; miss < 3; miss++)
+                var wrong = (check.Correct + 1) % check.Options.Count;
+                if (check.Spoken)
                 {
-                    Assert.True(runner.Pick((check.Correct + 1) % check.Options.Count));
+                    Assert.Empty(runner.View.Options);
+                    Assert.True(runner.View.WaitsOnTurn);
+                    Assert.False(runner.Pick(check.Correct));
+                    for (var miss = 0; miss < 3; miss++)
+                    {
+                        Assert.False(session.Say(check.Options[wrong]).AnswerAccepted);
+                        Assert.Contains(check.Answers[0], runner.View.Hint, StringComparison.Ordinal);
+                        Assert.False(runner.Continue());
+                        Assert.False(runner.Skip());
+                    }
+
+                    Assert.True(session.Say(check.Answers[^1]).AnswerAccepted);
+                    Assert.False(runner.View.WaitsOnTurn);
+                    Assert.True(runner.View.CanContinue);
+                }
+                else
+                {
+                    Assert.True(runner.Pick(wrong));
                     Assert.Contains(check.Help, runner.View.Hint, StringComparison.Ordinal);
                     Assert.False(runner.Continue());
-                    Assert.False(runner.Skip());
+                    Assert.True(runner.Pick(check.Correct));
+                    Assert.Contains(check.Options[check.Correct], runner.View.Hint, StringComparison.Ordinal);
                 }
 
-                Assert.True(runner.Pick(check.Correct));
-                Assert.Contains(check.Options[check.Correct], runner.View.Hint, StringComparison.Ordinal);
                 Assert.False(runner.Pick(check.Correct));
                 Assert.True(runner.Continue());
                 Assert.Equal(before, runner.OutcomesOf(lesson.Id).Count);
@@ -106,7 +151,7 @@ public sealed class LessonCheckTests
         var lesson = session.Lessons.Book.Find("first-class")!;
         SessionSkip.ToLesson(session, lesson.Id, lesson.Steps.Count - 1);
         _ = session.OpenTalk("guide");
-        Assert.True(session.Lessons.Pick(session.Lessons.CurrentCheck!.Correct));
+        Assert.True(session.Say(session.Lessons.CurrentCheck!.Answers[0]).AnswerAccepted);
         Assert.True(session.Lessons.Continue());
         session.EndTalk();
 
@@ -114,7 +159,7 @@ public sealed class LessonCheckTests
         _ = second.OpenTalkForClass("guide");
         Assert.Equal(2, second.Lessons.View?.CheckNumber);
         Assert.False(second.Lessons.Continue());
-        LessonDriver.AnswerChecks(second.Lessons);
+        LessonDriver.AnswerChecks(second);
         second.EndTalk();
 
         using var summary = Reload(second);

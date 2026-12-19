@@ -133,7 +133,7 @@
     {
       "id": "s6-recap",
       "type": "recap",
-      "checks": [2, 1]
+      "checks": [{"say": 2, "also": ["Quiero pan, por favor", "Quiero pan"]}, {"say": 1, "also": ["¿Cuánto cuesta el pan?"]}]
     }
   ]
 }

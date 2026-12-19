@@ -209,7 +209,7 @@ public sealed class LocaleTextTests
         Assert.Equal(["That is fine. Not knowing is part of learning. Here is the phrase to say."], english.FeedbackFor(dont));
 
         var uncertain = turn with { Communicated = false, Uncertain = true, Input = InputKind.Spoken, Intent = "unknown" };
-        Assert.Equal(["I could not hear that clearly. That is the microphone, not your Spanish. Try again, or press W to type."], english.FeedbackFor(uncertain));
+        Assert.Equal(["I didn't catch that. Try again or press W to type."], english.FeedbackFor(uncertain));
         Assert.DoesNotContain("mistake", string.Concat(english.FeedbackFor(uncertain)), StringComparison.Ordinal); // never the language's failure (D-game-9)
 
         Assert.Equal(["You picked one of the offered phrases. Next time, try saying it yourself."], english.FeedbackFor(turn with { Choice = true, Pointer = null }));
