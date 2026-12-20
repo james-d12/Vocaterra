@@ -148,7 +148,7 @@
     {
       "id": "p5-recap",
       "type": "recap",
-      "checks": [2, 0],
+      "checks": [{"say": 2, "also": ["Necesitamos pan"]}, {"say": 0, "also": ["Hay pan"]}],
       "npc": "shopkeeper"
     }
   ]

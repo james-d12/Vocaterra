@@ -99,7 +99,7 @@
     {
       "id": "h15-recap",
       "type": "recap",
-      "checks": [1, 0]
+      "checks": [{"say": 1, "also": ["Estoy bien, gracias", "Bien", "Muy bien, gracias", "Estoy bien", "Muy bien", "Estoy bien, ¿y tú?"]}, {"say": 0, "also": ["Otra vez", "Repítelo, por favor"]}]
     }
   ]
 }

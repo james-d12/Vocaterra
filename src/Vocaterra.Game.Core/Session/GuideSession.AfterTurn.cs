@@ -347,7 +347,11 @@ public abstract partial class GuideSession
             check is null && diaryPrompt is null && practice is null ? Support.Snapshot() : null,
             check,
             diaryPrompt,
-            practice);
+            practice)
+        {
+            Recap = check is null && diaryPrompt is null && practice is null && source is not (TurnSource.Hear or TurnSource.HearSpeak)
+                ? Lessons.SpokenCheck : null,
+        };
         worker.Submit(request);
         return request;
     }

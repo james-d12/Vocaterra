@@ -51,7 +51,7 @@ public sealed class LocaleText
     [
         "english", "lesson", "stepOf", "continue", "skip", "help", "startLesson", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
         "qaTitle", "qaError", "qaKeys", "qaChoose", "qaCount", "qaStart", "qaStep", "qaStepKeys", "qaControls",
-        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "lessonCheck", "lessonCorrect", "lessonRetry", "bookLessonJourney", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
+        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "lessonCheck", "lessonSayCheck", "lessonSaid", "lessonTrySaying", "lessonCorrect", "lessonRetry", "bookLessonJourney", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
         "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
         "objectiveComplete", "sessionCompleteLine",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",

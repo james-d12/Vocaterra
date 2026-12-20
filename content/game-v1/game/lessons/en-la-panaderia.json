@@ -146,7 +146,7 @@
     {
       "id": "k7-recap",
       "type": "recap",
-      "checks": [2, 1],
+      "checks": [2, {"say": 1, "also": ["Hice pan"]}],
       "npc": "shopkeeper"
     }
   ]

@@ -83,7 +83,7 @@ public sealed class LessonReplayTests
             _ = LessonDriver.DoStep(onRoad);
         }
 
-        Assert.True(onRoad.Lessons.Pick(onRoad.Lessons.CurrentCheck.Correct));
+        Assert.True(onRoad.Say(onRoad.Lessons.CurrentCheck.Answers[0]).AnswerAccepted);
         Assert.True(onRoad.Lessons.Continue());
         onRoad.EndTalk();
         Assert.True(onRoad.Lessons.RequestReplay(Lesson));

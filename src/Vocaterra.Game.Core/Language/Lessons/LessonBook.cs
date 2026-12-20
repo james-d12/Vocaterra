@@ -126,9 +126,6 @@ public static class LessonLevels
     };
 }
 
-/// <summary>A question at the end of a lesson, with the explanation shown after a pick.</summary>
-public sealed record LessonCheck(string Question, IReadOnlyList<string> Options, int Correct, string Help);
-
 /// <summary>
 /// One step of a lesson, as <c>game/lessons.json</c> gives it. Which fields a step uses depends on its type (<see cref="LessonBook"/> lists them); the others
 /// are empty. Practice steps can be skipped. <see cref="Help"/> is its English hint (a default is used when there is none).
@@ -862,13 +859,33 @@ public sealed class LessonBook
         {
             var key = CheckId(step, checks.Count + 1);
             var options = Options(locale, lesson, key);
+            var spoken = answer.ValueKind == JsonValueKind.Object;
+            var index = spoken && answer.TryGetProperty("say", out var say) ? say : answer;
             if (options.Count is < 2 or > MaxOptions || options.Distinct(StringComparer.OrdinalIgnoreCase).Count() != options.Count
-                || answer.ValueKind != JsonValueKind.Number || !answer.TryGetInt32(out var correct) || correct < 0 || correct >= options.Count)
+                || index.ValueKind != JsonValueKind.Number || !index.TryGetInt32(out var correct) || correct < 0 || correct >= options.Count)
             {
                 throw Bad(lesson, $"'{key}' needs two to four distinct options and a valid correct index");
             }
 
-            checks.Add(new LessonCheck(Required(locale, lesson, StepId(lesson, key, "text")), options, correct, Required(locale, lesson, StepId(lesson, key, "help"))));
+            var replies = new List<string>();
+            if (spoken)
+            {
+                replies.Add(options[correct]);
+                if (answer.TryGetProperty("also", out var also))
+                {
+                    if (also.ValueKind != JsonValueKind.Array || also.EnumerateArray().Any(static a => a.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(a.GetString())))
+                    {
+                        throw Bad(lesson, $"'{key}' needs a list of additional answers");
+                    }
+
+                    replies.AddRange(also.EnumerateArray().Select(static a => a.GetString()!));
+                }
+            }
+
+            checks.Add(new LessonCheck(Required(locale, lesson, StepId(lesson, key, "text")), options, correct, Required(locale, lesson, StepId(lesson, key, "help")))
+            {
+                Answers = replies,
+            });
         }
 
         return checks;

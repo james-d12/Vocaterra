@@ -2,6 +2,7 @@ using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
+using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
@@ -22,6 +23,13 @@ public abstract partial class GuideSession
     public GuideTurn Say(string line, GuideCell? cursor = null)
     {
         ArgumentNullException.ThrowIfNull(line);
+        if (Lessons.SpokenCheck is { } check)
+        {
+            var answer = check.Grade(CurrentNpc, StateDigest(), line, InputKind.Typed);
+            _ = ApplyCheckAnswer(check, answer, StoredTime.UnixSeconds);
+            return answer;
+        }
+
         var review = Review;
         var phraseReview = PhraseReview;
         var support = Support.Snapshot();
@@ -256,6 +264,12 @@ public abstract partial class GuideSession
         WordTurnResult? words = null;
         if (!outcome.Cancelled && outcome.Turn is { } turn)
         {
+            if (outcome.Request.Recap is { } recap)
+            {
+                var applied = ApplyCheckAnswer(recap, turn, outcome.Request.Now.UnixSeconds);
+                return new AppliedTurn(applied ? outcome : outcome with { Turn = null, Cancelled = true }, null);
+            }
+
             if (outcome.Request.Review is { } review && turn.Communicated && ReferenceEquals(review, Review))
             {
                 EndReview();
@@ -325,6 +339,23 @@ public abstract partial class GuideSession
         }
 
         return new AppliedTurn(outcome, words);
+    }
+
+    // A recap is practice. Record the answer without moving an NPC, trading or granting extra phrase credit.
+    private bool ApplyCheckAnswer(LessonCheck check, GuideTurn turn, long time)
+    {
+        if (!Lessons.AnswerCheck(check, turn))
+        {
+            return false;
+        }
+
+        if (turn.Uncertain)
+        {
+            LogVoice(VoiceEventKind.Uncertain, turn.Line);
+        }
+
+        RecordTurnLine(turn, time);
+        return true;
     }
 
     // A turn the game took is a line in the learner's history (S19), numbered and stamped with its session and stored time. Read before the turn can end

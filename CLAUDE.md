@@ -1,5 +1,7 @@
 # Vocaterra: instructions for Claude Code
 
+@./AGENTS.md
+
 This repository, `james-d12/Vocaterra` (locally `/home/james/Dev/Vocaterra`), holds both halves of the project in one root layout (`src/`, `tests/`, `tools/`, `docs/nlp/`, `docs/game/`, `content/`, `assets/`, `models/`, `scripts/`,
 one `Vocaterra.sln`; R01, 2026-10-23). The halves are told apart by project name:
 
@@ -33,7 +35,7 @@ Facts every session needs:
   once machine-wide, caps each at 10 GB of RAM (6 GB until 2026-11-16), no swap and 10 of 16 cores, and all of them together at 16 GB (8 GB until 2026-11-16, raised by the owner) and 14 cores. Builds use `-m:4`, tests `-m:2`. Details in the orchestrator's
   "Machine resources" section.
 - **Build, test, format (from the root):** `dotnet build Vocaterra.sln -c Release -warnaserror` (inner-loop dev builds may pass `-p:VocaterraFastBuild=true`; the gate and CI keep code-style analyzers on), `scripts/test.sh fast` (under ~30 s), `scripts/test.sh full` (Release, excludes timing, fuzz and offline benchmarks), `scripts/test.sh timing` (CPU budgets), `scripts/test.sh fuzz-core` (~15–25 s fast NLP fuzz excluding O15), `scripts/test.sh benchmark` (offline Vosk/Kokoro ASR measurement corpus), `scripts/test.sh ci` (everything except offline benchmarks),
-  `dotnet format Vocaterra.sln --verify-no-changes`. `Vocaterra.Nlp.slnf` builds the core alone (its pack and licence scan use it).
+  the shared format and push checks in `AGENTS.md`. `Vocaterra.Nlp.slnf` builds the core alone (its pack and licence scan use it).
   No pack step, no local feed: `nuget.config` lists nuget.org only.
 - **Models:** model-gated tests and the game's speech read `VOCATERRA_MODELS_DIR` (the shared folder `~/.local/share/vocaterra/models`,
   filled by `scripts/fetch-models.sh`); the pinned manifest is `models/manifest.json`.

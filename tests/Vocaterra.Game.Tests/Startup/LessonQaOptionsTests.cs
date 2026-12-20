@@ -47,7 +47,7 @@ public sealed class LessonQaOptionsTests
             Directory.Delete(previous);
             _ = session.OpenTalk(session.Lessons.CurrentNpc!);
             Assert.Equal(1, session.Lessons.View?.CheckNumber);
-            Assert.True(session.Lessons.Pick(session.Lessons.CurrentCheck!.Correct));
+            Assert.True(session.Say(session.Lessons.CurrentCheck!.Answers[0]).AnswerAccepted);
             Assert.True(session.Lessons.Continue());
             Assert.Equal(2, session.Lessons.View?.CheckNumber);
         }

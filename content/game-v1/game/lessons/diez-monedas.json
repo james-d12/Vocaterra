@@ -31,7 +31,7 @@
     {
       "id": "recap",
       "type": "recap",
-      "checks": [0, 2]
+      "checks": [{"say": 0, "also": ["Seis, siete, ocho"]}, {"say": 2, "also": ["Cuesta diez monedas", "El abrigo cuesta diez monedas"]}]
     }
   ]
 }

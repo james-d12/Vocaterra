@@ -421,6 +421,28 @@ public sealed class LessonRunnerTests
     }
 
     [Fact]
+    public void SilenceAtTheNameQuestionPromptsAnotherRecordingAndHelpStillShowsTheAnswer()
+    {
+        var session = TestGame.NewSessionWithShippedLessons();
+        Stage.TeleportToNpc(session, "guide");
+        _ = session.OpenTalkForClass("guide");
+        while (session.Lessons.Current is { } step && step.Id != "h5-your-name")
+        {
+            _ = LessonDriver.DoStep(session);
+        }
+
+        session.Conversation.AttachSpeech(new SpokenUtteranceEvaluator(TestGame.Bundle, new Scripted("", 1)));
+        var silence = Spoken(session);
+
+        Assert.True(silence.Turn!.Uncertain);
+        Assert.Equal(("h5-your-name", 1), (session.Lessons.Current!.Id, session.Lessons.Attempts));
+        Assert.True(session.Lessons.View!.AnswerHint);
+        Assert.Equal("I didn't catch that. Try again?", session.Lessons.View.Hint);
+        Assert.True(session.Lessons.Help());
+        Assert.Equal(session.Lessons.Current.Help, session.Lessons.View.Hint);
+    }
+
+    [Fact]
     public void AnUncertainRecognitionIsAVoiceEventAndAnAttemptNeverALanguageFailure()
     {
         var session = AtGuide(LessonWith(Repeat + "," + Answer));
@@ -430,6 +452,7 @@ public sealed class LessonRunnerTests
         var unsure = Spoken(session);
 
         Assert.True(unsure.Turn!.Unsure);
+        Assert.Equal(session.Locale.Ui("micFailed"), session.Lessons.View!.Hint);
         Assert.Equal(("say", 1), (session.Lessons.Current!.Id, session.Lessons.Attempts));
         Assert.Single(session.Events.OfType<VoiceEvent>(), static e => e.Kind == VoiceEventKind.Uncertain);
         Assert.Empty(session.Events.OfType<PhraseUse>());

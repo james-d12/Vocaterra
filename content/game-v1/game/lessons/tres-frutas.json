@@ -30,7 +30,7 @@
     {
       "id": "recap",
       "type": "recap",
-      "checks": [0, 2]
+      "checks": [{"say": 0, "also": ["Aquí tienes tres frutas"]}, 2]
     }
   ]
 }

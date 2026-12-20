@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Vocaterra.Game.Core.Language.Checks;
+using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
@@ -107,6 +108,9 @@ public sealed record TurnRequest(
     string? DiaryPrompt = null,
     PracticeRequest? Practice = null)
 {
+    /// <summary>A Spanish recap answer is graded independently of the ordinary NPC conversation.</summary>
+    internal LessonCheck? Recap { get; init; }
+
     /// <summary>Whether the request is a mic check (<see cref="TurnSource.Hear"/> or <see cref="TurnSource.HearSpeak"/>): it hears a clip and makes no turn.</summary>
     public bool IsMicCheck => Source is TurnSource.Hear or TurnSource.HearSpeak;
 
@@ -521,6 +525,12 @@ public sealed class TurnWorker : IDisposable
             GuideTurn turn;
             if (request.Source is TurnSource.Typed or TurnSource.Choice or TurnSource.Button)
             {
+                if (request.Recap is { } recap)
+                {
+                    turn = recap.Grade(request.Npc, request.HostStateHash, request.Text!, request.Kind);
+                    return new TurnOutcome(request, turn, null, new TurnTimings(0, 0, Now() - begin, false));
+                }
+
                 checkpoint = _guide.Checkpoint(request.Npc);
                 var origin = request.Source switch
                 {
@@ -566,6 +576,12 @@ public sealed class TurnWorker : IDisposable
             {
                 var heard = MicCheck.Run(engine.Recognizer, clip, _guide.Words.Greeting);
                 return new TurnOutcome(request, null, null, new TurnTimings(synthMs, engine.LastRecognizeMilliseconds, Now() - begin, cached, engine.RecognizeCount), MicCheck: heard);
+            }
+
+            if (request.Recap is { } spokenCheck)
+            {
+                turn = spokenCheck.Hear(request.Npc, request.HostStateHash, engine.Recognizer, clip);
+                return new TurnOutcome(request, turn, null, new TurnTimings(synthMs, engine.LastRecognizeMilliseconds, Now() - begin, cached, engine.RecognizeCount));
             }
 
             if (clip is null)

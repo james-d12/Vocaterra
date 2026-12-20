@@ -33,7 +33,7 @@
     {
       "id": "recap",
       "type": "recap",
-      "checks": [1, 2]
+      "checks": [{"say": 1, "also": ["Vendo madera"]}, 2]
     }
   ]
 }

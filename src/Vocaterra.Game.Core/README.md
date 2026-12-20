@@ -256,12 +256,16 @@ English is on-screen text only; only Spanish is spoken. All of it is game conten
   `options`, `correct`), `repeat` (`phrase`, `prompt`), `answer` (`phrase`, `prompt`, `line`, `translation`), `do` (`event`, `detail`: a world event the game
   raises, such as `item_picked_up`) and `recap` (`phrases`). `line` is a pre-rendered speech id (`phrase.hola`, `guide.offer_yes.1`); the file is checked at
   load against the phrase sheet, the bundle's prompts (the prompt must allow the phrase's intent), the speech lines and the world-event names. A lesson
-  is offered at its NPC (`L` starts it) or, with `"autoStart": true`, starts at the first talk. **Rules:** every step can be skipped (`K`) and has a help path
+  is offered at its NPC (`L` starts it) or, with `"autoStart": true`, starts at the first talk. Practice steps can be skipped (`K`) and have a help path
   (`H` or Ayuda: the English hint, the model line again, the card and the English); a `repeat` step keeps the card and audio up and counts a *supported* use of the
   phrase, an `answer` step shows no card and counts as the guide's review does (*unaided*, *supported* after help); both are real turns at the step's prompt
   (`GuideScene.PromptOverride`). A turn the core did not understand, an uncertain recognition or another phrase is an attempt that did not work, and after the
   step's attempts the step moves on (`moved_on`, fail-forward, never a language failure, D-game-9); help and "no sé" are never attempts. Progress (`LessonsSave`,
   `TipsSave`) is in the save; each step and its outcome is a `LessonEvent` (the console's `event: lesson ...` lines and the session log's `lesson` lines).
+  A recap can end with `checks`. A number selects the correct button for a comprehension question. For Spanish production use
+  `{"say": 1, "also": ["Quiero agua"]}`. The zero-based index picks the model from the localized options, which supply recognition vocabulary.
+  The optional `also` list accepts alternative answers such as complete sentences. Players speak or type, with help and unlimited retries.
+  Responses go into the learner history without triggering NPC actions. Continue advances a correct answer and then the short summary.
   To add a lesson: edit the file, re-hash the bundle, run the tests (`LessonBookTests` loads the shipped file and checks that its WAVs exist).
 
   **S17 additions.** A `do` step may carry `point` (a catalogue noun: the beacon goes to the nearest block of it when the step begins) and `hud` (the short line the

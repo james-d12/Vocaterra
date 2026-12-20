@@ -30,7 +30,7 @@
     {
       "id": "recap",
       "type": "recap",
-      "checks": [2, 0]
+      "checks": [2, {"say": 0, "also": ["Quiero pan, por favor", "Quiero un pan", "Quiero un pan, por favor"]}]
     }
   ]
 }

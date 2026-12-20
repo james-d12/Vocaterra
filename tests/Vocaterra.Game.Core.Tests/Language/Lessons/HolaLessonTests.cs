@@ -244,11 +244,11 @@ public sealed class HolaLessonTests
     public void ThePlayersNameFillsTheRecapAndTheSummary()
     {
         var session = AtStep("h15-recap", "Siobhán");
-        LessonDriver.AnswerChecks(session.Lessons);
+        LessonDriver.AnswerChecks(session);
 
         var view = session.Lessons.View!;
 
-        Assert.StartsWith("Well done, Siobhán.", view.English, StringComparison.Ordinal);
+        Assert.StartsWith("Well done, Siobhán!", view.English, StringComparison.Ordinal);
         Assert.Contains("Me llamo Siobhán. = My name is Siobhán.", view.RecapLines);
         Assert.DoesNotContain(view.RecapLines, static l => l.StartsWith("Hola, me llamo", StringComparison.Ordinal)); // the second «Me llamo» is cut (Z04b)
         Assert.Contains("Hola. = Hello.", view.RecapLines);
