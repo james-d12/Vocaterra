@@ -6,6 +6,7 @@ namespace Vocaterra.Game.Graphics.Gl;
 public sealed class GlChunkBuffer : IDisposable
 {
     private readonly GL _gl;
+    internal uint VertexArray;
     private uint _handle;
     private uint _lightHandle;
 
@@ -28,6 +29,12 @@ public sealed class GlChunkBuffer : IDisposable
     /// <inheritdoc />
     public void Dispose()
     {
+        if (VertexArray != 0)
+        {
+            _gl.DeleteVertexArray(VertexArray);
+            VertexArray = 0;
+        }
+
         if (_handle != 0)
         {
             _gl.DeleteBuffer(_handle);

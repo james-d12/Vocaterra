@@ -13,7 +13,7 @@ public readonly record struct SunLightState((float X, float Y, float Z) Directio
 
 /// <summary>
 /// The light model of the voxel shader in plain C# (B17c): what <c>chunk.vert.glsl</c> computes for a corner from its light word (<see cref="LightData"/>) and the frame's sun, so a test can hold the shader's numbers to the mesher's baked ones
-/// (the effects' fallback bakes a colour with these very rules) without a graphics card. The multiplier of a corner is the face's shade by the sun (<see cref="ChunkMesher.SunTintAt"/>) times the corner occlusion's keep times the sky light times
+/// (the reference mesher bakes a colour with these rules) without a graphics card. The multiplier of a corner is the face's shade by the sun (<see cref="ChunkMesher.SunTintAt"/>) times the corner occlusion's keep times the sky light times
 /// the sun's colour; the colour added by the block light is amber times the glow's strength times the block light (<see cref="LanternGlow.Amber"/>); the vertex colour (the material: the rock's tint, the biome's green) multiplies the first and not the second.
 /// </summary>
 public static class LightModel

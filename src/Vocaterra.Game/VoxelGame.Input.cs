@@ -262,7 +262,6 @@ public sealed partial class VoxelGame
                 Console.WriteLine($"graphics quality: {_drawer.Preset.Name}, view distance {_drawer.Preset.ViewDistance} blocks");
                 if (id == SettingId.Quality)
                 {
-                    _settings.Set(SettingId.Shaders, _drawer.Preset.Shaders ? 1 : 0); // a quality level sets the graphics toggles (D-game-34 item 43); each can be changed on its own after it
                     GraphicsEffects.Of(_drawer.Preset).WriteTo(_settings);
                 }
 
@@ -273,10 +272,6 @@ public sealed partial class VoxelGame
                 break;
             case SettingId.Msaa:
                 Console.WriteLine($"antialiasing: {_settings.Msaa} samples a pixel (read when the window opens: it takes effect at the next start)");
-                break;
-            case SettingId.Shaders:
-                _drawer.ApplyShaders(_settings.Shaders);
-                Console.WriteLine($"shaders: {(_settings.Shaders ? "on" : "off")}; the chunks are drawn {(_drawer.ShadersInUse ? "through the game's own GLSL program" : "with the effects")}");
                 break;
             case SettingId.FarDistance or SettingId.FarDetail or SettingId.FarTrees or SettingId.FarTextures or SettingId.FarExact:
                 ApplyFarSettings();

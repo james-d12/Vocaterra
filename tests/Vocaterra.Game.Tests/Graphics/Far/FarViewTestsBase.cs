@@ -30,24 +30,29 @@ public abstract class FarViewTestsBase(ITestOutputHelper output)
         view.Update(x, z, Voxel, _ => { }, null);
     }
 
-    // No tile of the draw list lies over another's ground: levels never overlap, so no face of a coarser tile is behind or in front of a finer one's (the review's H1).
+    // A coarse tile can stand in for just part of its footprint. Compare the
+    // windows actually drawn, including pairs of windows on the same tile.
     internal static void AssertNoOverlap(FarView view)
     {
         var settings = view.Settings;
-        var tiles = view.Draw.Select(static t => t.Key).ToList();
-        foreach (var a in tiles)
+        var drawn = new List<(FarTileKey Key, FarWindow Window)>();
+        foreach (var tile in view.Draw)
         {
-            foreach (var b in tiles)
+            var key = tile.Key;
+            var x = key.MinX(settings);
+            var z = key.MinZ(settings);
+            var size = settings.SizeOf(key.Level);
+            var whole = new FarWindow(x, z, x + size, z + size);
+            foreach (var window in tile.Windows ?? [whole])
             {
-                if (a == b)
+                foreach (var (other, previous) in drawn)
                 {
-                    continue;
+                    var overlap = window.MinX < previous.MaxX && previous.MinX < window.MaxX
+                        && window.MinZ < previous.MaxZ && previous.MinZ < window.MaxZ;
+                    Assert.False(overlap, $"{key} {window} and {other} {previous} overlap");
                 }
 
-                var (sa, sb) = (settings.SizeOf(a.Level), settings.SizeOf(b.Level));
-                var overlap = a.MinX(settings) < b.MinX(settings) + sb && b.MinX(settings) < a.MinX(settings) + sa
-                    && a.MinZ(settings) < b.MinZ(settings) + sb && b.MinZ(settings) < a.MinZ(settings) + sa;
-                Assert.False(overlap, $"{a} and {b} overlap");
+                drawn.Add((key, window));
             }
         }
     }

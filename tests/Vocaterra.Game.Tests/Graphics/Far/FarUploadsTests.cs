@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Graphics.Far;
+using Vocaterra.Game.Graphics.Gl;
 
 namespace Vocaterra.Game.Tests.Graphics.Far;
 
@@ -10,7 +11,7 @@ public sealed class FarUploadsTests
     private static FarTile Tile(int level, int x, int vertices, bool uploaded = false)
     {
         var mesh = new FarTileMesh(new FarTileKey(level, x, 0), new VertexPositionColorTexture[vertices], vertices, [0, 1, 2], null, 3, 3, 0, default(BoundingBox), 1);
-        return new FarTile(mesh.Key) { Pending = mesh, Buffer = uploaded ? (VertexBuffer)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(VertexBuffer)) : null };
+        return new FarTile(mesh.Key) { Pending = mesh, GlBuffers = uploaded ? (GlFarBuffers)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(GlFarBuffers)) : null };
     }
 
     [Fact]

@@ -17,14 +17,11 @@ public sealed class FarViewChunkZoneTests(ITestOutputHelper output) : FarViewTes
     private const int Vox = 192;
     private const double Eye = 200;
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Given_TheZoneDrawnAndItsStandInsOnTheCard_When_AColumnUnderTheEyeIsNotDrawnForAMoment_Then_NoFarGroundIsDrawnOverTheChunksUntilTheGraceIsOut(bool gl)
+    [Fact]
+    public void Given_TheZoneDrawnAndItsStandInsOnTheCard_When_AColumnUnderTheEyeIsNotDrawnForAMoment_Then_NoFarGroundIsDrawnOverTheChunksUntilTheGraceIsOut()
     {
         using var pool = new JobPool(0);
         var view = Make(pool, Wide);
-        _ = view.UsePath(gl, static _ => { });
         var zoneDrawn = false;
         (int X, int Z)? waiting = null;
         bool Ready(int cx, int cz)

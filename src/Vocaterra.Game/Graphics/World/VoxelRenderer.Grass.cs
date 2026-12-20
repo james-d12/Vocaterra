@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Diagnostics;
 
@@ -89,7 +88,7 @@ public sealed partial class VoxelRenderer
             {
                 due.Add(coord);
             }
-            else if (gpu.Grass is not null && distance > keepSquared)
+            else if (gpu.GlGrass is not null && distance > keepSquared)
             {
                 gpu.ReleaseGrass(); // the old layer a remesh left on screen until its new one came, and the chunk is out of reach: let it go
             }
@@ -148,7 +147,7 @@ public sealed partial class VoxelRenderer
             biomeAt = (x, z) => ids[((((z - z0) >> 2) << 2) + ((x - x0) >> 2))];
         }
 
-        var options = new GrassLayerOptions(Preset.GrassCapPercent / 100f, _grassBiomes, biomeAt, _skyExposure?.Tile(coord.X, coord.Z), gpu.Band, ChunkMesher.IsGrey(BlockId.Grass, _tracker.GreyKinds), _effects.ClimateColours ? _ground : null, _glPass is not null);
+        var options = new GrassLayerOptions(Preset.GrassCapPercent / 100f, _grassBiomes, biomeAt, _skyExposure?.Tile(coord.X, coord.Z), gpu.Band, ChunkMesher.IsGrey(BlockId.Grass, _tracker.GreyKinds), _effects.ClimateColours ? _ground : null, true);
         return _pipeline.SubmitGrass(coord, options, this);
     }
 
@@ -156,9 +155,8 @@ public sealed partial class VoxelRenderer
     // edge to see: a tuft at a time goes, a quadrant at a time (8 blocks), never a whole chunk. No allocation.
     private void DrawGrass(ChunkGpu chunk, Vector3 eye, float reach, float slider)
     {
-        var buffer = chunk.Grass;
         var glBuffer = chunk.GlGrass;
-        if ((buffer is null && glBuffer is null) || chunk.GrassStart is not { } start || chunk.GrassCumulative is not { } cumulative)
+        if (glBuffer is null || chunk.GrassStart is not { } start || chunk.GrassCumulative is not { } cumulative)
         {
             return;
         }
@@ -183,16 +181,7 @@ public sealed partial class VoxelRenderer
                 continue;
             }
 
-            if (glBuffer is not null)
-            {
-                _glPass!.Draw(glBuffer, start[q], quads); // the quadrant's quads, from its first one (a base vertex)
-            }
-            else
-            {
-                _device.SetVertexBuffer(buffer);
-                _device.DrawIndexedPrimitives(PrimitiveType.TriangleList, start[q] * 4, 0, quads * 2);
-            }
-
+            _glPass.Draw(glBuffer, start[q], quads);
             _drawnGrassQuads += quads;
         }
     }

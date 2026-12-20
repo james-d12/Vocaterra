@@ -28,13 +28,11 @@ public enum GlPassKind
 }
 
 /// <summary>
-/// Every chunk pass drawn through the game's own GLSL program on MonoGame's context (B17a, B17b, B17c): the opaque faces, the lit pieces, the cut-outs, B18's grass layer, the water, and the far view's land. One program
-/// (<c>chunk.vert.glsl</c>, <c>chunk.frag.glsl</c>) does what <c>AlphaTestEffect</c> and <c>BasicEffect</c> do for the chunks (the texture times the vertex colour, the alpha test, the fog) and, since B17c, the light: the chunk meshes carry each
-/// corner's sky light, block light, occlusion and face as data (<see cref="World.LightData"/>, a second vertex stream) and the shader combines them with the frame's sun and glow (<see cref="GlLightFrame"/>), with a fog by height and the
-/// water shader. The vertex data is in buffers of this class's own, the atlas, the water's frames and the far view's textures in textures of its own, and one shared quad index buffer. The passes that meet by depth equality share the program and its
-/// bit-identical position transform. <see cref="Begin"/> and <see cref="End"/> are the one state scope of a stretch of drawing (<see cref="GlStateSaver"/>), the chunks' and, apart, the far view's: no MonoGame call may stand between them.
+/// Draws near and distant terrain on MonoGame's context. Each mesh owns its vertex
+/// array, chunks share quad indices, and all terrain shares the program and atlas.
+/// Hold the scope returned by <see cref="Begin"/> for GL drawing only.
 /// </summary>
-public sealed unsafe class GlChunkPass : IDisposable
+public sealed unsafe partial class GlChunkPass : IDisposable
 {
     /// <summary>The texture unit the pass samples from; MonoGame's samplers use the lowest ones, and the unit's own binding is saved and put back like the rest.</summary>
     public const int TextureUnit = 8;
@@ -45,19 +43,9 @@ public sealed unsafe class GlChunkPass : IDisposable
     // The mesher's table of how much of its colour a corner keeps by its occlusion level (B17c), the shader's too.
     private static readonly float[] AoKeep = [World.ChunkMesher.AoKeepOf(0), World.ChunkMesher.AoKeepOf(1), World.ChunkMesher.AoKeepOf(2), World.ChunkMesher.AoKeepOf(3)];
 
-    // MonoGame's sampler state of the water's frames has MaxMipLevel 5 (WaterTileLayout.MaxMipLevel: the coarsest level that still keeps one tile's picture apart from its neighbour's), which its OpenGL code sets as the
-    // texture's last mip level (TEXTURE_MAX_LEVEL); the block atlas has none (all its levels are sampled). B17b's first version took it for the base level, and the water came out smooth where the effects' has its glints.
-    private const int WaterMaxLevel = 5;
-
     private readonly GL _gl;
     private readonly GlProgram _program;
     private readonly GlStateSaver _state;
-    private readonly uint _vertexArray;
-    private readonly uint _indexBuffer;
-    private readonly uint _atlas;
-    private uint _farAtlas;
-    private uint _noise;
-    private readonly uint[] _waterFrames;
     private readonly int _uWorldViewProjection;
     private readonly int _uFogVector;
     private readonly int _uDiffuse;
@@ -68,6 +56,22 @@ public sealed unsafe class GlChunkPass : IDisposable
     private readonly int _uLightMode;
     private readonly int _uWater;
     private readonly int _uRelight;
+    private readonly int _uEye;
+    private readonly int _uSunDirection;
+    private readonly int _uSunColour;
+    private readonly int _uDayDirection;
+    private readonly int _uGlowColour;
+    private readonly int _uShadeTint;
+    private readonly int _uSunTint;
+    private readonly int _uBottomTint;
+    private readonly int _uSunHeight;
+    private readonly int _uAoKeep;
+    private readonly int _uHeightFog;
+    private readonly int _uWaterShader;
+    private readonly int _uTime;
+    private readonly int _uWaveAmount;
+    private readonly int _uPlayerLight;
+    private readonly int _uPlayerLightColour;
     private bool _inPass;
     private int _modeWanted;
     private int _modeSet = -1;
@@ -78,15 +82,12 @@ public sealed unsafe class GlChunkPass : IDisposable
     private int _drawnQuads;
     private int _stateChanges;
 
-    private GlChunkPass(GL gl, GlProgram program, uint vertexArray, uint indexBuffer, uint atlas, uint[] waterFrames, GlStateSaver state)
+    private GlChunkPass(GL gl, GlProgram program, GlInfo info)
     {
         _gl = gl;
         _program = program;
-        _vertexArray = vertexArray;
-        _indexBuffer = indexBuffer;
-        _atlas = atlas;
-        _waterFrames = waterFrames;
-        _state = state;
+        Info = info;
+        _state = new GlStateSaver(gl, TextureUnit, info.FixedRestartIndex);
         _uWorldViewProjection = program.Uniform("uWorldViewProjection");
         _uFogVector = program.Uniform("uFogVector");
         _uDiffuse = program.Uniform("uDiffuse");
@@ -97,6 +98,22 @@ public sealed unsafe class GlChunkPass : IDisposable
         _uLightMode = program.Uniform("uLightMode");
         _uWater = program.Uniform("uWater");
         _uRelight = program.Uniform("uRelight");
+        _uEye = program.Uniform("uEye");
+        _uSunDirection = program.Uniform("uSunDirection");
+        _uSunColour = program.Uniform("uSunColour");
+        _uDayDirection = program.Uniform("uDayDirection");
+        _uGlowColour = program.Uniform("uGlowColour");
+        _uShadeTint = program.Uniform("uShadeTint");
+        _uSunTint = program.Uniform("uSunTint");
+        _uBottomTint = program.Uniform("uBottomTint");
+        _uSunHeight = program.Uniform("uSunHeight");
+        _uAoKeep = program.Uniform("uAoKeep");
+        _uHeightFog = program.Uniform("uHeightFog");
+        _uWaterShader = program.Uniform("uWaterShader");
+        _uTime = program.Uniform("uTime");
+        _uWaveAmount = program.Uniform("uWaveAmount");
+        _uPlayerLight = program.Uniform("uPlayerLight");
+        _uPlayerLightColour = program.Uniform("uPlayerLightColour");
     }
 
     /// <summary>The uniforms of the program the pass sets (a name here that the sources do not declare would be set to nothing, silently: a test holds the two lists together).</summary>
@@ -117,7 +134,7 @@ public sealed unsafe class GlChunkPass : IDisposable
     ];
 
     /// <summary>What the driver says about the context (logged at the start).</summary>
-    public GlInfo Info { get; private init; } = null!;
+    public GlInfo Info { get; }
 
     /// <summary>The binding's functions on MonoGame's context.</summary>
     public GL Gl => _gl;
@@ -130,129 +147,6 @@ public sealed unsafe class GlChunkPass : IDisposable
 
     /// <summary>Whether the scope is open (<see cref="Begin"/> was called and <see cref="End"/> has not been yet).</summary>
     public bool InScope => _inPass;
-
-    /// <summary>
-    /// Loads the functions, reads the context, compiles the program and makes the pass's resources: its vertex array, the quad index buffer, a copy of the atlas texture and a copy of each frame of the water. Returns
-    /// <see langword="null"/> with the reason in <paramref name="error"/> when the context cannot run it (an old OpenGL, no SDL, a shader that did not compile), and the game then draws with the effects as always.
-    /// </summary>
-    /// <param name="device">MonoGame's graphics device, on the thread that holds its context.</param>
-    /// <param name="atlas">The block atlas whose texels (every mip level) are copied to a texture of the pass's own.</param>
-    /// <param name="waterFrames">The water's animation frames, copied the same way (in order).</param>
-    /// <param name="maxQuads">The most quads a mesh holds (the shared index buffer's size).</param>
-    /// <param name="log">Where the context's facts and a failure are said.</param>
-    /// <param name="error">The reason it could not be made, or an empty string.</param>
-    public static GlChunkPass? TryCreate(GraphicsDevice device, Texture2D atlas, IReadOnlyList<Texture2D> waterFrames, int maxQuads, Action<string> log, out string error)
-    {
-        ArgumentNullException.ThrowIfNull(device);
-        ArgumentNullException.ThrowIfNull(atlas);
-        ArgumentNullException.ThrowIfNull(waterFrames);
-        ArgumentNullException.ThrowIfNull(log);
-        if (!GlLoader.TryLoad(out var gl, out error) || gl is null)
-        {
-            return null;
-        }
-
-        var info = GlInfo.Query(gl);
-        foreach (var line in info.LogLines())
-        {
-            log(line);
-        }
-
-        if (!info.CanRunChunkPasses)
-        {
-            error = $"the context is OpenGL {info.Major}.{info.Minor}; the chunk passes need 3.3 (GLSL 330)";
-            return null;
-        }
-
-        var program = GlProgram.TryCreate(gl, "chunk", ShaderSources.Load(ShaderSources.ChunkVertex), ShaderSources.Load(ShaderSources.ChunkFragment), out error);
-        if (program is null)
-        {
-            return null;
-        }
-
-        // The texels are all read before anything is bound: MonoGame's GetData binds its own texture on the active unit, which would take the place of ours.
-        var atlasLevels = ReadLevels(atlas);
-        var frameLevels = waterFrames.Select(ReadLevels).ToList();
-        var state = new GlStateSaver(gl, TextureUnit, info.FixedRestartIndex);
-        state.Capture(); // the creation binds a vertex array, a buffer and textures: it is a scope like any other
-        var vertexArray = gl.GenVertexArray();
-        gl.BindVertexArray(vertexArray);
-        var indexBuffer = gl.GenBuffer();
-        gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, indexBuffer); // part of this vertex array: MonoGame's own index buffer binding is not touched
-        var indices = new ushort[maxQuads * 6];
-        for (var quad = 0; quad < maxQuads; quad++)
-        {
-            var v = (ushort)(quad * 4);
-            var i = quad * 6;
-            indices[i] = v;
-            indices[i + 1] = (ushort)(v + 1);
-            indices[i + 2] = (ushort)(v + 2);
-            indices[i + 3] = v;
-            indices[i + 4] = (ushort)(v + 2);
-            indices[i + 5] = (ushort)(v + 3);
-        }
-
-        gl.BufferData<ushort>(BufferTargetARB.ElementArrayBuffer, indices, BufferUsageARB.StaticDraw);
-        gl.PixelStore(PixelStoreParameter.UnpackAlignment, 4); // the texels are four bytes each (RGBA8)
-        var atlasTexture = UploadTexture(gl, atlas.Width, atlas.Height, atlasLevels, atlasLevels.Length - 1, GLEnum.NearestMipmapLinear, GLEnum.Nearest); // the block atlas sampler's settings: nearest within a level, linear between
-        var frames = new uint[frameLevels.Count];
-        for (var i = 0; i < frames.Length; i++)
-        {
-            frames[i] = UploadTexture(gl, waterFrames[i].Width, waterFrames[i].Height, frameLevels[i], WaterMaxLevel, GLEnum.LinearMipmapLinear, GLEnum.Linear); // WaterTextures.Sampler: trilinear
-        }
-
-        state.Restore();
-        if (state.ClearedErrors > 0)
-        {
-            error = $"the pass's resources raised GL error {state.FirstError}";
-            gl.DeleteBuffer(indexBuffer);
-            gl.DeleteVertexArray(vertexArray);
-            gl.DeleteTexture(atlasTexture);
-            gl.DeleteTextures(frames);
-            program.Dispose();
-            return null;
-        }
-
-        error = string.Empty;
-        return new GlChunkPass(gl, program, vertexArray, indexBuffer, atlasTexture, frames, state) { Info = info };
-    }
-
-    private static Color[][] ReadLevels(Texture2D texture)
-    {
-        var levels = new Color[texture.LevelCount][];
-        for (var level = 0; level < levels.Length; level++)
-        {
-            var width = Math.Max(1, texture.Width >> level);
-            var height = Math.Max(1, texture.Height >> level);
-            levels[level] = new Color[width * height];
-            texture.GetData(level, null, levels[level], 0, levels[level].Length);
-        }
-
-        return levels;
-    }
-
-    // The texels, every mip level, in a GL texture sampled the way the MonoGame sampler state says (clamped, the given filters, the given coarsest level).
-    private static uint UploadTexture(GL gl, int baseWidth, int baseHeight, Color[][] levels, int maxLevel, GLEnum minFilter, GLEnum magFilter, GLEnum wrap = GLEnum.ClampToEdge)
-    {
-        gl.ActiveTexture((GLEnum)((int)GLEnum.Texture0 + TextureUnit));
-        var texture = gl.GenTexture();
-        gl.BindTexture(TextureTarget.Texture2D, texture);
-        gl.BindSampler(TextureUnit, 0);
-        for (var level = 0; level < levels.Length; level++)
-        {
-            var width = Math.Max(1, baseWidth >> level);
-            var height = Math.Max(1, baseHeight >> level);
-            gl.TexImage2D<Color>(TextureTarget.Texture2D, level, InternalFormat.Rgba8, (uint)width, (uint)height, 0, PixelFormat.Rgba, PixelType.UnsignedByte, levels[level]);
-        }
-
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureBaseLevel, 0);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMaxLevel, maxLevel);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)minFilter);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)magFilter);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)wrap);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)wrap);
-        return texture;
-    }
 
     /// <summary>Uploads a chunk part's quads to a buffer of the pass's own (the first <paramref name="quads"/> quads of the mesh), or returns <see langword="null"/> for none. Draws nothing and leaves MonoGame's bindings alone: it binds the copy-write target, which MonoGame does not use.</summary>
     public GlChunkBuffer? Upload(ReadOnlySpan<World.MeshVertex> vertices, int quads) => Upload(vertices, default, quads);
@@ -323,21 +217,13 @@ public sealed unsafe class GlChunkPass : IDisposable
             return;
         }
 
-        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, tile.Vertices);
-        _gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, tile.Indices); // part of this vertex array
-        _gl.EnableVertexAttribArray(0);
-        _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, VertexSize, 0);
-        _gl.EnableVertexAttribArray(1);
-        _gl.VertexAttribPointer(1, 4, VertexAttribPointerType.UnsignedByte, true, VertexSize, 12);
-        _gl.EnableVertexAttribArray(2);
-        _gl.VertexAttribPointer(2, 2, VertexAttribPointerType.Float, false, VertexSize, 16);
+        BindMesh(ref tile.VertexArray, tile.Vertices, tile.Indices, 0);
         if (_modeSet != 0)
         {
             _gl.Uniform1(_uLightMode, 0);
             _modeSet = 0;
         }
 
-        _gl.DisableVertexAttribArray(3);
         var size = tile.Wide ? sizeof(int) : sizeof(ushort);
         _gl.DrawElements(GlPrimitive.Triangles, (uint)indexCount, tile.Wide ? DrawElementsType.UnsignedInt : DrawElementsType.UnsignedShort, (void*)(firstIndex * size));
         _drawCalls++;
@@ -367,21 +253,48 @@ public sealed unsafe class GlChunkPass : IDisposable
     /// <param name="backBufferHeight">The back buffer's height in pixels (MonoGame's viewport y is from the top; OpenGL's is from the bottom).</param>
     /// <param name="renderTarget">Whether a render target is bound (the scene under water): the clip y and the front face turn over.</param>
     /// <param name="light">The frame's light (B17c): the sun, the glow, the height fog, the water shader; <see langword="null"/> for the midday's, with none of the extras.</param>
-    public void Begin(in Matrix view, in Matrix projection, Vector3 fogColour, float fogStart, float fogEnd, in Viewport viewport, int backBufferHeight, bool renderTarget, GlLightFrame? light = null)
+    /// <param name="farLight">Relight the far land using the current sun direction.</param>
+    public DrawScope Begin(in Matrix view, in Matrix projection, Vector3 fogColour, float fogStart, float fogEnd, in Viewport viewport, int backBufferHeight, bool renderTarget, GlLightFrame? light = null, bool farLight = true)
     {
         if (_inPass)
         {
             throw new InvalidOperationException("A GL scope is already open.");
         }
 
+        _state.Capture(drawing: true);
         _inPass = true;
+        try
+        {
+            _farLight = farLight;
+            SetUpFrame(view, projection, fogColour, fogStart, fogEnd, viewport, backBufferHeight, renderTarget, light);
+            return new DrawScope(this);
+        }
+        catch
+        {
+            End();
+            throw;
+        }
+    }
+
+    /// <summary>Restores MonoGame's state even if a draw throws.</summary>
+    public readonly ref struct DrawScope
+    {
+        private readonly GlChunkPass _pass;
+        internal DrawScope(GlChunkPass pass) => _pass = pass;
+        public void Dispose() => _pass.End();
+    }
+
+    private bool _farLight;
+    private bool? _farTextured;
+
+    private void SetUpFrame(in Matrix view, in Matrix projection, Vector3 fogColour, float fogStart, float fogEnd, in Viewport viewport, int backBufferHeight, bool renderTarget, GlLightFrame? light)
+    {
         _drawCalls = 0;
         _drawnQuads = 0;
         _stateChanges = 0;
         _kind = null;
         _fogColour = fogColour;
         _light = light ?? GlLightFrame.Noon(Vector3.Zero);
-        _state.Capture();
         var (flipY, clockwise) = OrientationFor(renderTarget);
         _gl.Viewport(viewport.X, renderTarget ? viewport.Y : backBufferHeight - viewport.Y - viewport.Height, (uint)viewport.Width, (uint)viewport.Height);
         _gl.DepthRange(viewport.MinDepth, viewport.MaxDepth);
@@ -401,10 +314,6 @@ public sealed unsafe class GlChunkPass : IDisposable
         _gl.FrontFace(clockwise ? FrontFaceDirection.CW : FrontFaceDirection.Ccw); // MonoGame's CullClockwise: triangles run counter-clockwise seen from outside (clockwise in a render target)
         _gl.BlendEquationSeparate(BlendEquationModeEXT.FuncAdd, BlendEquationModeEXT.FuncAdd);
         _gl.UseProgram(_program.Handle);
-        _gl.BindVertexArray(_vertexArray);
-        _gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, _indexBuffer); // the far view's tiles bind their own indices to this vertex array: the shared quad indices are put back
-        _gl.ActiveTexture((GLEnum)((int)GLEnum.Texture0 + TextureUnit));
-        _gl.BindTexture(TextureTarget.Texture2D, _atlas);
         _gl.BindSampler(TextureUnit, 0);
         _gl.Uniform1(_uAtlas, TextureUnit);
         _gl.Uniform1(_uFlipY, flipY);
@@ -418,29 +327,29 @@ public sealed unsafe class GlChunkPass : IDisposable
         Use(GlPassKind.Opaque);
     }
 
-    // The frame's light: the sun, the glow, the tints and the occlusion table of the mesher (so the baked fallback and the shader share their numbers), the fog by height, the water shader's switch, time and movement.
+    // The frame's light: the sun, the glow, the tints and the occlusion table of the mesher (so the CPU light model and the shader share their numbers), the fog by height, the water shader's switch, time and movement.
     private void SetFrameUniforms()
     {
         var l = _light;
-        _gl.Uniform3(_program.Uniform("uEye"), l.Eye.X, l.Eye.Y, l.Eye.Z);
-        _gl.Uniform3(_program.Uniform("uSunDirection"), l.SunDirection.X, l.SunDirection.Y, l.SunDirection.Z);
-        _gl.Uniform3(_program.Uniform("uSunColour"), l.SunColour.X, l.SunColour.Y, l.SunColour.Z);
-        _gl.Uniform3(_program.Uniform("uDayDirection"), l.DayDirection.X, l.DayDirection.Y, l.DayDirection.Z);
-        _gl.Uniform3(_program.Uniform("uGlowColour"), l.GlowColour.X, l.GlowColour.Y, l.GlowColour.Z);
+        _gl.Uniform3(_uEye, l.Eye.X, l.Eye.Y, l.Eye.Z);
+        _gl.Uniform3(_uSunDirection, l.SunDirection.X, l.SunDirection.Y, l.SunDirection.Z);
+        _gl.Uniform3(_uSunColour, l.SunColour.X, l.SunColour.Y, l.SunColour.Z);
+        _gl.Uniform3(_uDayDirection, l.DayDirection.X, l.DayDirection.Y, l.DayDirection.Z);
+        _gl.Uniform3(_uGlowColour, l.GlowColour.X, l.GlowColour.Y, l.GlowColour.Z);
         var (sr, sg, sb) = World.ChunkMesher.ShadeTint;
-        _gl.Uniform3(_program.Uniform("uShadeTint"), sr, sg, sb);
+        _gl.Uniform3(_uShadeTint, sr, sg, sb);
         var (ur, ug, ub) = World.ChunkMesher.SunTint;
-        _gl.Uniform3(_program.Uniform("uSunTint"), ur, ug, ub);
+        _gl.Uniform3(_uSunTint, ur, ug, ub);
         var (br, bg, bb) = World.ChunkMesher.BottomTint;
-        _gl.Uniform3(_program.Uniform("uBottomTint"), br, bg, bb);
-        _gl.Uniform1(_program.Uniform("uSunHeight"), World.ChunkMesher.SunDirection.Y);
-        _gl.Uniform1(_program.Uniform("uAoKeep"), AoKeep);
-        _gl.Uniform4(_program.Uniform("uHeightFog"), l.HeightFogDensity, l.HeightFogBase, l.HeightFogScale, 0f);
-        _gl.Uniform1(_program.Uniform("uWaterShader"), l.WaterShader ? 1 : 0);
-        _gl.Uniform1(_program.Uniform("uTime"), l.Time);
-        _gl.Uniform1(_program.Uniform("uWaveAmount"), l.WaveAmount);
-        _gl.Uniform4(_program.Uniform("uPlayerLight"), l.PlayerLightPosition.X, l.PlayerLightPosition.Y, l.PlayerLightPosition.Z, l.PlayerLightRadius);
-        _gl.Uniform3(_program.Uniform("uPlayerLightColour"), l.PlayerLightColour.X, l.PlayerLightColour.Y, l.PlayerLightColour.Z);
+        _gl.Uniform3(_uBottomTint, br, bg, bb);
+        _gl.Uniform1(_uSunHeight, World.ChunkMesher.SunDirection.Y);
+        _gl.Uniform1(_uAoKeep, AoKeep);
+        _gl.Uniform4(_uHeightFog, l.HeightFogDensity, l.HeightFogBase, l.HeightFogScale, 0f);
+        _gl.Uniform1(_uWaterShader, l.WaterShader ? 1 : 0);
+        _gl.Uniform1(_uTime, l.Time);
+        _gl.Uniform1(_uWaveAmount, l.WaveAmount);
+        _gl.Uniform4(_uPlayerLight, l.PlayerLightPosition.X, l.PlayerLightPosition.Y, l.PlayerLightPosition.Z, l.PlayerLightRadius);
+        _gl.Uniform3(_uPlayerLightColour, l.PlayerLightColour.X, l.PlayerLightColour.Y, l.PlayerLightColour.Z);
     }
 
     /// <summary>Sets the context's state for a kind of draw (a no-op when the kind is the one in force). The water's frame is chosen with <see cref="SetWaterFrame"/>, the far view's texture with <see cref="SetFarTexture"/>.</summary>
@@ -452,13 +361,19 @@ public sealed unsafe class GlChunkPass : IDisposable
             return;
         }
 
+        if (_kind is GlPassKind.FarLand or GlPassKind.FarLit)
+        {
+            _gl.BindSampler(TextureUnit, 0);
+        }
+
+        _farTextured = null;
         _kind = kind;
         _stateChanges++;
         var far = kind is GlPassKind.FarLand or GlPassKind.FarLit or GlPassKind.FarWater;
         _modeWanted = kind is GlPassKind.Opaque or GlPassKind.Cutout or GlPassKind.Water ? 1 : 0; // the chunks' meshes carry their light as data; the far view's and the glow's colours are baked (a mesh with no light words is drawn baked too: see Draw)
         _modeSet = -1;
         _gl.Uniform1(_uWater, kind == GlPassKind.Water ? 1 : 0);
-        _gl.Uniform1(_uRelight, kind == GlPassKind.FarLand ? 1 : 0);
+        _gl.Uniform1(_uRelight, kind == GlPassKind.FarLand && _farLight ? 1 : 0);
         switch (kind)
         {
             case GlPassKind.Opaque or GlPassKind.Cutout:
@@ -481,7 +396,7 @@ public sealed unsafe class GlChunkPass : IDisposable
                 _gl.Enable(EnableCap.Blend);
                 _gl.BlendFuncSeparate(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha, BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha); // MonoGame's NonPremultiplied
                 SetCull(true);
-                _gl.Uniform1(_uAlphaReference, -1f); // no alpha test: BasicEffect drew the water
+                _gl.Uniform1(_uAlphaReference, -1f); // water has no alpha test
                 _gl.Uniform3(_uFogColour, _fogColour.X, _fogColour.Y, _fogColour.Z);
                 if (far)
                 {
@@ -496,47 +411,12 @@ public sealed unsafe class GlChunkPass : IDisposable
     /// <param name="textured">Whether the tile draws every face with its block's own atlas texture.</param>
     public void SetFarTexture(bool textured)
     {
-        if (_kind == GlPassKind.FarWater || !HasFarTextures)
+        if (_farTextured != textured && _kind is GlPassKind.FarLand or GlPassKind.FarLit)
         {
-            return;
+            _farTextured = textured;
+            _gl.BindTexture(TextureTarget.Texture2D, textured ? _atlas : _noise);
+            _gl.BindSampler(TextureUnit, textured ? _farSampler : 0);
         }
-
-        _gl.BindTexture(TextureTarget.Texture2D, textured ? _farAtlas : _noise);
-    }
-
-    /// <summary>Whether the far view's textures were made (<see cref="TryAddFarTextures"/>), so the far view can be drawn through this pass.</summary>
-    public bool HasFarTextures => _farAtlas != 0 && _noise != 0;
-
-    /// <summary>
-    /// Makes the far view's two textures (B17c): a copy of the block atlas sampled as the far sampler does (nearest within a level, linear between, down to the level at which one texel is a whole cell and no further, so no neighbouring cell bleeds in), and a
-    /// copy of the noise the flat-coloured tiles are textured with (every mip level, nearest up close, linear between levels, wrapping). Both are mipped.
-    /// </summary>
-    /// <param name="atlas">The block atlas's texture (its levels are copied again for the far sampler's own last level).</param>
-    /// <param name="noise">The far view's noise texture (<see cref="Far.FarNoise.Create"/>).</param>
-    /// <param name="atlasLastLevel">The last mip level the far view samples the atlas at (<c>log2</c> of a cell's size).</param>
-    public bool TryAddFarTextures(Texture2D atlas, Texture2D noise, int atlasLastLevel)
-    {
-        ArgumentNullException.ThrowIfNull(atlas);
-        ArgumentNullException.ThrowIfNull(noise);
-        if (HasFarTextures)
-        {
-            return true;
-        }
-
-        var atlasLevels = ReadLevels(atlas);
-        var noiseLevels = ReadLevels(noise);
-        var wasInScope = _inPass;
-        if (wasInScope)
-        {
-            return false; // the textures are made outside a scope (the copies read MonoGame's textures first)
-        }
-
-        _state.Capture();
-        _gl.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-        _farAtlas = UploadTexture(_gl, atlas.Width, atlas.Height, atlasLevels, Math.Min(atlasLastLevel, atlasLevels.Length - 1), GLEnum.NearestMipmapLinear, GLEnum.Nearest);
-        _noise = UploadTexture(_gl, noise.Width, noise.Height, noiseLevels, noiseLevels.Length - 1, GLEnum.LinearMipmapLinear, GLEnum.Nearest, GLEnum.Repeat);
-        _state.Restore();
-        return _state.ClearedErrors == 0;
     }
 
     /// <summary>Binds one frame of the water's art for the water draws that follow (call after <see cref="Use"/> with <see cref="GlPassKind.Water"/>).</summary>
@@ -555,7 +435,7 @@ public sealed unsafe class GlChunkPass : IDisposable
         }
     }
 
-    /// <summary>Sets the tint for the draws that follow (the band's tint, white for the lit pieces, the glow's colour): <c>AlphaTestEffect.DiffuseColor</c>.</summary>
+    /// <summary>Sets the tint for baked colours, including far terrain and self-lit pieces.</summary>
     public void SetDiffuse(Vector3 tint) => _gl.Uniform3(_uDiffuse, tint.X, tint.Y, tint.Z);
 
     /// <summary>Draws one buffer's quads, all of them or a range of them (the grass layer draws a quadrant at a time).</summary>
@@ -577,60 +457,46 @@ public sealed unsafe class GlChunkPass : IDisposable
             _modeSet = mode;
         }
 
-        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, buffer.Handle);
+        BindMesh(ref buffer.VertexArray, buffer.Handle, _indexBuffer, buffer.LightHandle);
+        _gl.DrawElementsBaseVertex(GlPrimitive.Triangles, (uint)(count * 6), DrawElementsType.UnsignedShort, (void*)0, firstQuad * 4); // offset 0 into the bound index buffer (this vertex array's)
+        _drawCalls++;
+        _drawnQuads += count;
+    }
+
+    // Configure a VAO on first draw, inside the saved scope. Uploads outside the
+    // scope only touch COPY_WRITE_BUFFER, so they need no per-mesh state queries.
+    private void BindMesh(ref uint vertexArray, uint vertices, uint indices, uint lights)
+    {
+        if (vertexArray != 0)
+        {
+            _gl.BindVertexArray(vertexArray);
+            return;
+        }
+
+        _state.BeforeArrayBufferChange();
+        vertexArray = _gl.GenVertexArray();
+        _gl.BindVertexArray(vertexArray);
+        _gl.BindBuffer(BufferTargetARB.ElementArrayBuffer, indices);
+        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, vertices);
         _gl.EnableVertexAttribArray(0);
         _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, VertexSize, 0);
         _gl.EnableVertexAttribArray(1);
         _gl.VertexAttribPointer(1, 4, VertexAttribPointerType.UnsignedByte, true, VertexSize, 12);
         _gl.EnableVertexAttribArray(2);
         _gl.VertexAttribPointer(2, 2, VertexAttribPointerType.Float, false, VertexSize, 16);
-        if (buffer.LightHandle != 0)
+        if (lights != 0)
         {
-            _gl.BindBuffer(BufferTargetARB.ArrayBuffer, buffer.LightHandle);
+            _gl.BindBuffer(BufferTargetARB.ArrayBuffer, lights);
             _gl.EnableVertexAttribArray(3);
-            _gl.VertexAttribIPointer(3, 4, VertexAttribIType.UnsignedByte, World.LightData.SizeInBytes, 0); // the light word: four bytes as integers (sky, block, occlusion | face | flags, extra)
+            _gl.VertexAttribIPointer(3, 4, VertexAttribIType.UnsignedByte, World.LightData.SizeInBytes, 0);
         }
-        else
-        {
-            _gl.DisableVertexAttribArray(3);
-        }
-
-        _gl.DrawElementsBaseVertex(GlPrimitive.Triangles, (uint)(count * 6), DrawElementsType.UnsignedShort, (void*)0, firstQuad * 4); // offset 0 into the bound index buffer (this vertex array's)
-        _drawCalls++;
-        _drawnQuads += count;
     }
 
-    /// <summary>Closes the frame's scope: the context's state is put back as it was before <see cref="Begin"/>.</summary>
-    public void End()
+    private void End()
     {
-        if (!_inPass)
-        {
-            return;
-        }
-
+        _inPass = false;
         _state.Restore();
         LastPass = (_drawCalls, _drawnQuads, _stateChanges);
-        _inPass = false;
-    }
-
-    /// <inheritdoc />
-    public void Dispose()
-    {
-        _gl.DeleteTexture(_atlas);
-        if (_farAtlas != 0)
-        {
-            _gl.DeleteTexture(_farAtlas);
-        }
-
-        if (_noise != 0)
-        {
-            _gl.DeleteTexture(_noise);
-        }
-
-        _gl.DeleteTextures(_waterFrames);
-        _gl.DeleteBuffer(_indexBuffer);
-        _gl.DeleteVertexArray(_vertexArray);
-        _program.Dispose();
     }
 
     private static void Write(in Matrix m, Span<float> target)

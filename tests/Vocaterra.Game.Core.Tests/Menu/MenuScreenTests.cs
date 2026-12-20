@@ -175,7 +175,7 @@ public sealed class MenuScreenTests
             rig.Menu.HandleInput(Press(GameKey.Down));
         }
 
-        Assert.Equal(SettingId.Shaders.ToString(), rig.Menu.Rows[rig.Menu.SettingsSelected].Id); // the "Shaders and effects" subheading is passed over
+        Assert.Equal(SettingId.Msaa.ToString(), rig.Menu.Rows[rig.Menu.SettingsSelected].Id); // the "Shaders and effects" subheading is passed over
         for (var i = 0; i < 200; i++)
         {
             rig.Menu.HandleInput(Press(GameKey.Down));

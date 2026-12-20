@@ -42,10 +42,9 @@ public sealed class FarViewFlightTests(ITestOutputHelper output) : FarViewTestsB
     }
 
     [Theory]
-    [InlineData(true, 3.0, false)]
-    [InlineData(false, 3.0, false)]
-    [InlineData(true, 3.0, true)]
-    public void Given_AFastEyeAndTheGateArming_When_EveryFrameIsAssembled_Then_NoLeafTheChunksDoNotShowIsLeftToTheSky(bool gl, double blocksPerFrame, bool withRing)
+    [InlineData(3.0, false)]
+    [InlineData(3.0, true)]
+    public void Given_AFastEyeAndTheGateArming_When_EveryFrameIsAssembled_Then_NoLeafTheChunksDoNotShowIsLeftToTheSky(double blocksPerFrame, bool withRing)
     {
         using var pool = new JobPool(0);
         var view = Make(pool, Wide);
@@ -79,7 +78,6 @@ public sealed class FarViewFlightTests(ITestOutputHelper output) : FarViewTestsB
             return frame >= at;
         }
 
-        _ = view.UsePath(gl, static _ => { });
         view.SetNearReady(Ready);
         gate.Arm(0, eyeX, eyeZ);
         var sky = new Dictionary<string, int>();
@@ -190,7 +188,7 @@ public sealed class FarViewFlightTests(ITestOutputHelper output) : FarViewTestsB
             }
         }
 
-        Output.WriteLine($"gl {gl}, ring {withRing}, {blocksPerFrame} blocks a frame: frames with a leaf left to the sky: {skyFrames} of {1500 - FlightFrom}; the gate opened at frame {gateOpenedAt}; {gate.Line}");
+        Output.WriteLine($"ring {withRing}, {blocksPerFrame} blocks a frame: frames with a leaf left to the sky: {skyFrames} of {1500 - FlightFrom}; the gate opened at frame {gateOpenedAt}; {gate.Line}");
         foreach (var (label, count) in sky.OrderBy(static kv => kv.Key))
         {
             Output.WriteLine($"  {label}: {count} leaf-frames");

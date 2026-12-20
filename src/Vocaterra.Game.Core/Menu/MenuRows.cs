@@ -36,7 +36,6 @@ public static class MenuRows
                     MenuRow.Of(settings, SettingId.Blur),
                     MenuRow.Of(settings, SettingId.ViewEffects),
                     MenuRow.Subheading("subEffects"), // the graphics effects of B17b and B17c: each its own toggle, on by default; B18's grass and B22's antialiasing joined them
-                    MenuRow.Of(settings, SettingId.Shaders),
                     MenuRow.Of(settings, SettingId.Msaa),
                     MenuRow.Of(settings, SettingId.Grass),
                     MenuRow.Of(settings, SettingId.SunFollowsHour),

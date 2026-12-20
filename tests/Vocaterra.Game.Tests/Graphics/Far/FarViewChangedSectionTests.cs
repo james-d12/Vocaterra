@@ -1,5 +1,6 @@
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Graphics.Far;
+using Vocaterra.Game.Graphics.Gl;
 using Vocaterra.Game.Streaming;
 using Vocaterra.Game.Tests.Streaming;
 using Vocaterra.Game.Tests.TestSupport;
@@ -62,7 +63,7 @@ public sealed class FarViewChangedSectionTests(ITestOutputHelper output) : FarVi
         Assert.True(SettleGuard.Settle(limit => view.Settle(192, 192, Voxel, Release, limit), () => view.Stats.Built), "the view settles (no slice without progress)");
         var tile = view.PendingTiles.First(static t => t.Key.Level == 0); // built, not on the card (no renderer here): made to look like a tile on the card with a newer mesh waiting
         tile.OnCard = true;
-        tile.Buffer = (Microsoft.Xna.Framework.Graphics.VertexBuffer)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Microsoft.Xna.Framework.Graphics.VertexBuffer));
+        tile.GlBuffers = (GlFarBuffers)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(GlFarBuffers));
         Assert.NotNull(tile.Pending);
 
         for (var frame = 0; frame < 20; frame++)
@@ -74,7 +75,7 @@ public sealed class FarViewChangedSectionTests(ITestOutputHelper output) : FarVi
         Assert.True(SettleGuard.Settle(limit => view.Settle(192, 192, Voxel, Release, limit), () => view.Stats.Built), "the view settles (no slice without progress)");
         var again = view.PendingTiles.First(t => t.Key == tile.Key);
         Assert.NotSame(tile, again);
-        Assert.Null(again.Buffer);
+        Assert.Null(again.GlBuffers);
         Assert.NotNull(again.Pending);
         Assert.Equal(0, view.Stale);
     }

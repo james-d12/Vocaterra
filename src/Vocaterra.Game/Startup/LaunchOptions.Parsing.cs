@@ -49,7 +49,6 @@ public sealed partial record LaunchOptions
         var dev = false;
         var streamStats = false;
         var noSettle = false;
-        bool? glShaders = null;
         var lodging = false;
         var strictSave = false;
         for (var i = 0; i < args.Count; i++)
@@ -185,10 +184,16 @@ public sealed partial record LaunchOptions
                         noSettle = true;
                         break;
                     case "--gl-shaders":
-                        glShaders = true;
-                        if (i + 1 < args.Count && args[i + 1] is "on" or "off")
+                        // Older launch scripts can still explicitly request the current renderer.
+                        if (i + 1 < args.Count && args[i + 1] == "off")
                         {
-                            glShaders = args[++i] == "on"; // the value is optional: a bare flag is on
+                            error = "--gl-shaders off is no longer supported. Terrain requires OpenGL 3.3.";
+                            return false;
+                        }
+
+                        if (i + 1 < args.Count && args[i + 1] == "on")
+                        {
+                            i++;
                         }
 
                         break;
@@ -1427,7 +1432,6 @@ public sealed partial record LaunchOptions
             Dev = dev,
             StreamStats = streamStats,
             NoSettle = noSettle,
-            GlShaders = glShaders,
             Lodging = lodging,
             StrictSave = strictSave || playtest,
             ScreenshotPath = screenshot,

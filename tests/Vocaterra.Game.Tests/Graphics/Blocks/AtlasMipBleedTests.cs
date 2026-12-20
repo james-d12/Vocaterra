@@ -67,10 +67,8 @@ public sealed class AtlasMipBleedTests
     [Fact]
     public void Given_TheFarViewsSamplerAndTheChunksView_When_TheLevelsAreCounted_Then_NeitherSamplesPastTheCellLevel()
     {
-        var far = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "Far", "FarTerrainRenderer.cs"));
-        Assert.Contains("MaxMipLevel = (int)Math.Log2(Blocks.BlockAtlasLayout.CellSize)", far, StringComparison.Ordinal);
-        var pass = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "Far", "FarTerrainRenderer.cs"));
-        Assert.Contains("pass.TryAddFarTextures(_atlas, _noise, (int)Math.Log2(Blocks.BlockAtlasLayout.CellSize))", pass, StringComparison.Ordinal);
+        var resources = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "Gl", "GlChunkPass.Resources.cs"));
+        Assert.Contains("SamplerParameterF.MaxLod, MathF.Log2(BlockAtlasLayout.CellSize)", resources, StringComparison.Ordinal);
 
         // A chunk is drawn at most a view distance away (the High preset's 400 blocks): a block is 1 / (2 tan(fov / 2) * distance / width) pixels wide, a texel a sixteenth of that; the level is log2 of the texels a pixel covers.
         foreach (var width in new[] { 1280, 2560, 3840 })

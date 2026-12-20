@@ -39,7 +39,6 @@ public sealed class SceneDrawer : IDisposable
     private SpriteBatch? _spriteBatch;
     private Texture2D? _pixel;
     private BlockAtlas? _blockAtlas;
-    private WaterTextures? _waterTextures;
     private VoxelRenderer? _renderer;
     private GreyscaleWorld? _colours;
     private IReadOnlyList<IFrameLayer> _layers = [];
@@ -153,9 +152,6 @@ public sealed class SceneDrawer : IDisposable
 
     private int _grassPercent;
     private GraphicsEffects _effects = GraphicsEffects.All;
-    private GraphicsDevice? _device;
-    private bool _shaders = true;
-    private bool _shadersUnavailable;
 
     /// <summary>
     /// Takes the decorative grass's density in percent (B18; the run's start, then the menu's Grass setting): before <see cref="Load"/> it is the value the renderer starts with, after it the renderer follows at once
@@ -179,55 +175,6 @@ public sealed class SceneDrawer : IDisposable
         _effects = effects;
         _renderer?.SetEffects(effects);
         _streaming?.SetClimateColours(effects.ClimateColours, VoxelRenderer.ReleaseFarTile);
-    }
-
-    /// <summary>
-    /// Takes the Shaders setting (B17b; the run's start, then the menu's row and <c>--gl-shaders</c>): on, the chunks are drawn through the game's own GLSL program when the context can run it (the log says why not, and the effects
-    /// draw as always); off, through MonoGame's effects. Before <see cref="Load"/> it is the choice the scene starts with; after it the renderer follows at once, with no restart: the meshes are built again in the other kind of buffers
-    /// (nearest first, on the workers), so the world fills in for a moment.
-    /// </summary>
-    /// <param name="on">Whether the game's own shaders draw the chunks.</param>
-    public void ApplyShaders(bool on)
-    {
-        _shaders = on;
-        if (_renderer is not null)
-        {
-            SwitchShaders();
-        }
-    }
-
-    /// <summary>Whether the chunks are drawn through the game's own GLSL program now (false while the effects draw: the setting is off, or the context could not run the program).</summary>
-    public bool ShadersInUse => _renderer?.GlPass is not null;
-
-    private void SwitchShaders()
-    {
-        var renderer = _renderer!;
-        if (!_shaders)
-        {
-            if (renderer.GlPass is not null)
-            {
-                renderer.SetGlPass(null);
-                _console("gl: shaders off, the chunks are drawn with the effects");
-            }
-
-            return;
-        }
-
-        if (renderer.GlPass is not null || _shadersUnavailable)
-        {
-            return;
-        }
-
-        var pass = GlChunkPass.TryCreate(_device!, _blockAtlas!.Texture, _waterTextures!.Frames, VoxelRenderer.MaxQuadsPerChunkMesh, _console, out var glError);
-        if (pass is null)
-        {
-            _shadersUnavailable = true; // the same context fails the same way: said once, and the effects draw as always
-            _console($"gl: shaders not used, the effects draw as always: {glError}");
-            return;
-        }
-
-        renderer.SetGlPass(pass);
-        _console("gl: every chunk pass is drawn through the game's own GLSL program (chunk.vert.glsl, chunk.frag.glsl)");
     }
 
     /// <summary>The time each frame spent streaming the world (the residency and the far view) and meshing chunks, for the stream stats line.</summary>
@@ -261,22 +208,22 @@ public sealed class SceneDrawer : IDisposable
         _spriteBatch = new SpriteBatch(device);
         _pixel = new Texture2D(device, 1, 1);
         _pixel.SetData([Color.White]);
-        _blockAtlas = new BlockAtlas(device, _session.Data.Items);
+        var atlasPixels = BlockArt.AtlasPixels();
+        _blockAtlas = new BlockAtlas(device, _session.Data.Items, atlasPixels);
         var started = MonotonicClock.Milliseconds();
-        _waterTextures = new WaterTextures(device);
-        _renderer = new VoxelRenderer(device, _blockAtlas, _waterTextures, _session.Simulation.Grid, Preset, SkyLook.At(SkyLookInput.At(_session.Simulation.Atmosphere, _session.Simulation.Weather.Data.CloudAltitude)), _session.Scene.Currents, _console, _session.Scene.Places is { } places ? places.NaturalSurfaceAt : null, _session.Scene.Places is { } biomes ? (x, z) => biomes.BiomeAt(x, z).Id : null, _session.Scene.Places is { } ground ? GroundClimate.Of(ground) : null);
+        var pass = GlChunkPass.TryCreate(atlasPixels, VoxelRenderer.MaxQuadsPerChunkMesh, _console, out var error)
+            ?? throw new InvalidOperationException($"Terrain rendering requires OpenGL 3.3 and GLSL 330. {error}");
+        _renderer = new VoxelRenderer(device, _blockAtlas, pass, _session.Simulation.Grid, Preset, SkyLook.At(SkyLookInput.At(_session.Simulation.Atmosphere, _session.Simulation.Weather.Data.CloudAltitude)), _session.Scene.Currents, _console, _session.Scene.Places is { } places ? places.NaturalSurfaceAt : null, _session.Scene.Places is { } biomes ? (x, z) => biomes.BiomeAt(x, z).Id : null, _session.Scene.Places is { } ground ? GroundClimate.Of(ground) : null);
         _renderer.SetGrass(_grassPercent);
         _renderer.SetSmokeSources(Weather.VillageAmbienceRenderer.SmokeSourcesFrom(_session.Data.Scene, _session.Simulation.Grid));
         _session.Simulation.TuftAt = _renderer.TuftDrawnAt; // G02: holding interact on a grass block clears the tuft the layer draws there
         _renderer.SetEffects(_effects);
-        _device = device;
         if (_options.StreamStats)
         {
-            _renderer.SetCardTimer(GlCardTimer.TryCreate(_console)); // the card's time for the chunk passes, with either path (B17b)
-            _renderer.SetFarCardTimer(GlCardTimer.TryCreate(_console)); // and for the far view's pass (B47)
+            _renderer.SetCardTimer(GlCardTimer.TryCreate(pass, _console));
+            _renderer.SetFarCardTimer(GlCardTimer.TryCreate(pass, _console)); // and for the far view's pass (B47)
         }
 
-        SwitchShaders();
         _renderer.SetFigures(_figures);
         _streaming = StreamedWorldHost.For(_session.Scene, Preset, WorkersAtStart(), StreamedWorldHost.LodWorldName(_session.Simulation.StateHeader));
         _streaming?.SetClimateColours(_effects.ClimateColours, VoxelRenderer.ReleaseFarTile);
@@ -437,7 +384,6 @@ public sealed class SceneDrawer : IDisposable
         _streaming?.Dispose();
         _meshPool?.Dispose();
         _renderer?.Dispose();
-        _waterTextures?.Dispose();
         _blockAtlas?.Dispose();
         _pixel?.Dispose();
         _spriteBatch?.Dispose();

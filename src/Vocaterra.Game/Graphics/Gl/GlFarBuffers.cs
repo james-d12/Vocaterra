@@ -6,6 +6,7 @@ namespace Vocaterra.Game.Graphics.Gl;
 public sealed class GlFarBuffers : IDisposable
 {
     private readonly GL _gl;
+    internal uint VertexArray;
     private uint _vertices;
     private uint _indices;
 
@@ -27,6 +28,12 @@ public sealed class GlFarBuffers : IDisposable
     /// <inheritdoc />
     public void Dispose()
     {
+        if (VertexArray != 0)
+        {
+            _gl.DeleteVertexArray(VertexArray);
+            VertexArray = 0;
+        }
+
         if (_vertices != 0)
         {
             _gl.DeleteBuffer(_vertices);

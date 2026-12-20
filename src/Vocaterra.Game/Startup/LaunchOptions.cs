@@ -440,12 +440,6 @@ public sealed partial record LaunchOptions
     /// <summary>Whether <c>--no-settle</c> was given: a scripted run streams the world as a live one does (a few chunks and tiles a frame, the far land standing in), and does not wait for everything to be in place before a picture (B07, a test aid for the live path).</summary>
     public bool NoSettle { get; init; }
 
-    /// <summary>
-    /// What <c>--gl-shaders [on|off]</c> said (B17a, B17b): every chunk pass drawn through the game's own GLSL program on MonoGame's OpenGL context (on), or through MonoGame's effects (off); <see langword="null"/> leaves the saved
-    /// setting (on for a new game). Either way the effects draw when the context cannot run the program (the log says why).
-    /// </summary>
-    public bool? GlShaders { get; init; }
-
     /// <summary>What <c>--sun-follows-hour [on|off]</c> said (B17c), or <see langword="null"/> for the saved setting (on for a new game).</summary>
     public bool? SunFollowsHour { get; init; }
 
@@ -483,7 +477,7 @@ public sealed partial record LaunchOptions
     public string? WorldSavePath => WorldFolder is null ? null : Path.Combine(WorldFolder, Core.Worlds.WorldFiles.SaveFileName);
 
     /// <summary>The settings the command line fixed for this run, each over the settings file's value (a flag wins for the run).</summary>
-    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa, Font);
+    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa, Font);
 
     /// <summary>The options of a playtest's world chosen on the title (Q05), with the check the playtest implies: the pre-check for a new world, the recall check for a saved one. Any other run is unchanged.</summary>
     /// <param name="loadsASave">Whether the world has a save to load.</param>

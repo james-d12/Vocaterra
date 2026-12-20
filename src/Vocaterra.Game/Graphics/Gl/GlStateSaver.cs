@@ -3,8 +3,8 @@ using Silk.NET.OpenGL;
 namespace Vocaterra.Game.Graphics.Gl;
 
 /// <summary>
-/// What the game's own GL work of a frame changes of the context's state, read before it and put back after it (B17a; the scope round all of a frame's chunk passes since B17b: one <see cref="Capture"/> and one
-/// <see cref="Restore"/> a frame, and no MonoGame call between them). MonoGame keeps a cache of what it believes the context holds
+/// Each terrain scope saves the state it changes and restores it before returning to MonoGame.
+/// The far and near scopes are separated by MonoGame draws. MonoGame caches device state
 /// (its blend, depth, rasteriser and sampler states, the bound program, buffers and textures) and skips a call when the cache says it is already done; a pass of ours that left the
 /// context in another state would make the cache wrong, and MonoGame's next draw would come out with our state. The cache is not readable from outside, but it is only ever wrong when the
 /// context differs from what it was when the pass began, so the rule is: read the real state before, set what the pass needs, and write back exactly what was read. Whatever MonoGame
@@ -13,7 +13,7 @@ namespace Vocaterra.Game.Graphics.Gl;
 /// <remarks>
 /// What is saved: the program, the vertex array and array buffer bindings, the active texture unit and the 2D texture and sampler bound on the unit the passes use, the enable bits the passes
 /// touch (depth test, cull face, blend, stencil test, scissor test, polygon offset, primitive restart), the depth function and mask, the cull mode and front face, the colour mask, the blend function
-/// and equation (the glow's and the water's), the pixel store's unpack alignment (the texture uploads), the viewport and the depth range. What is not: the element array buffer (it is part of the vertex
+/// and equation for water, the pixel store's unpack alignment (the texture uploads), the viewport and the depth range. What is not: the element array buffer (it is part of the vertex
 /// array, and the passes have a vertex array of their own), the framebuffer (never changed), the polygon offset's factors (only the enable bit is toggled), line and point sizes, clip distances, the
 /// uniform values of other programs (a program keeps its own).
 /// </remarks>
@@ -23,7 +23,7 @@ public sealed class GlStateSaver
     private readonly int _textureUnit;
     private int _program;
     private int _vertexArray;
-    private int _arrayBuffer;
+    private int? _arrayBuffer;
     private int _activeTexture;
     private int _texture2D;
     private int _sampler;
@@ -37,7 +37,7 @@ public sealed class GlStateSaver
     private bool _primitiveRestartFixed;
     private readonly int[] _blendFunction = new int[4];
     private readonly int[] _blendEquation = new int[2];
-    private int _unpackAlignment;
+    private int? _unpackAlignment;
     private int _depthFunc;
     private bool _depthMask;
     private int _cullMode;
@@ -69,16 +69,18 @@ public sealed class GlStateSaver
     public GLEnum FirstError { get; private set; }
 
     /// <summary>Reads the state the pass is about to change. Errors left by the code before are cleared first, so the pass's own are told apart.</summary>
-    public void Capture()
+    public void Capture(bool drawing = false)
     {
+        if (_captured)
+        {
+            throw new InvalidOperationException("GL state already captured.");
+        }
+
         DrainErrors(countThem: false);
         _program = _gl.GetInteger(GLEnum.CurrentProgram);
         _vertexArray = _gl.GetInteger(GLEnum.VertexArrayBinding);
-        _arrayBuffer = _gl.GetInteger(GLEnum.ArrayBufferBinding);
-        _activeTexture = _gl.GetInteger(GLEnum.ActiveTexture);
-        _gl.ActiveTexture((GLEnum)((int)GLEnum.Texture0 + _textureUnit));
-        _texture2D = _gl.GetInteger(GLEnum.TextureBinding2D);
-        _sampler = _gl.GetInteger(GLEnum.SamplerBinding);
+        _arrayBuffer = drawing ? null : _gl.GetInteger(GLEnum.ArrayBufferBinding);
+        _unpackAlignment = drawing ? null : _gl.GetInteger(GLEnum.UnpackAlignment);
         _depthTest = _gl.IsEnabled(EnableCap.DepthTest);
         _cullFace = _gl.IsEnabled(EnableCap.CullFace);
         _blend = _gl.IsEnabled(EnableCap.Blend);
@@ -93,7 +95,6 @@ public sealed class GlStateSaver
         _gl.GetInteger(GLEnum.BlendDstAlpha, out _blendFunction[3]);
         _gl.GetInteger(GLEnum.BlendEquationRgb, out _blendEquation[0]);
         _gl.GetInteger(GLEnum.BlendEquationAlpha, out _blendEquation[1]);
-        _gl.GetInteger(GLEnum.UnpackAlignment, out _unpackAlignment);
         _depthFunc = _gl.GetInteger(GLEnum.DepthFunc);
         _depthMask = _gl.GetBoolean(GLEnum.DepthWritemask);
         _cullMode = _gl.GetInteger(GLEnum.CullFaceMode);
@@ -107,8 +108,28 @@ public sealed class GlStateSaver
 
         _gl.GetInteger(GLEnum.Viewport, _viewport);
         _gl.GetDouble(GLEnum.DepthRange, _depthRange);
-        _captured = true;
+        // Switching units is the only mutation during capture. Leave the pass's
+        // unit active on success, or put back the original if a query fails.
+        _activeTexture = _gl.GetInteger(GLEnum.ActiveTexture);
+        try
+        {
+            _gl.ActiveTexture((GLEnum)((int)GLEnum.Texture0 + _textureUnit));
+            _texture2D = _gl.GetInteger(GLEnum.TextureBinding2D);
+            _sampler = _gl.GetInteger(GLEnum.SamplerBinding);
+            _captured = true;
+        }
+        finally
+        {
+            if (!_captured)
+            {
+                _gl.ActiveTexture((GLEnum)_activeTexture);
+            }
+        }
     }
+
+    // Only a newly visible mesh touches the array buffer. Existing VAOs keep
+    // their attribute bindings across draws without a query or a rebind.
+    internal void BeforeArrayBufferChange() => _arrayBuffer ??= _gl.GetInteger(GLEnum.ArrayBufferBinding);
 
     /// <summary>Writes back what <see cref="Capture"/> read, and clears the errors the pass left.</summary>
     public void Restore()
@@ -120,7 +141,11 @@ public sealed class GlStateSaver
 
         _gl.UseProgram((uint)_program);
         _gl.BindVertexArray((uint)_vertexArray);
-        _gl.BindBuffer(BufferTargetARB.ArrayBuffer, (uint)_arrayBuffer);
+        if (_arrayBuffer is { } buffer)
+        {
+            _gl.BindBuffer(BufferTargetARB.ArrayBuffer, (uint)buffer);
+        }
+
         _gl.BindTexture(TextureTarget.Texture2D, (uint)_texture2D);
         _gl.BindSampler((uint)_textureUnit, (uint)_sampler);
         _gl.ActiveTexture((GLEnum)_activeTexture);
@@ -138,7 +163,11 @@ public sealed class GlStateSaver
 
         _gl.BlendFuncSeparate((BlendingFactor)_blendFunction[0], (BlendingFactor)_blendFunction[1], (BlendingFactor)_blendFunction[2], (BlendingFactor)_blendFunction[3]);
         _gl.BlendEquationSeparate((BlendEquationModeEXT)_blendEquation[0], (BlendEquationModeEXT)_blendEquation[1]);
-        _gl.PixelStore(PixelStoreParameter.UnpackAlignment, _unpackAlignment);
+        if (_unpackAlignment is { } alignment)
+        {
+            _gl.PixelStore(PixelStoreParameter.UnpackAlignment, alignment);
+        }
+
         _gl.DepthFunc((DepthFunction)_depthFunc);
         _gl.DepthMask(_depthMask);
         _gl.CullFace((TriangleFace)_cullMode);

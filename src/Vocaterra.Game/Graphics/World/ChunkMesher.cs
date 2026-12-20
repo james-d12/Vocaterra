@@ -140,7 +140,7 @@ public enum BlockShape
 /// <param name="Band">The light band to bake (S15, E02): the sun's multiplier in the vertex colours, Day at full strength, Dusk lower and warmer, Night low and blue (<see cref="LightBands"/>). The glow mesh does not depend on it.</param>
 /// <param name="Ground">The ground temperature and humidity at a block (x, y, z) (B22, <see cref="LandColours"/>): the grass and the oak leaves take their colour from them; <see langword="null"/> for the colour map's middle everywhere.</param>
 /// <param name="Sky">The surface of the chunk column and the ring round it (B12): a cube face is darkened by how far under the open sky the cell in front of it is (<see cref="SkyDepthLight"/>); <see langword="null"/> for no darkening (the open ground, a bare test).</param>
-/// <param name="Data">B17c: whether the light goes into the mesh as data (<see cref="LightData"/>, a second vertex stream the shader combines with the frame's sun and glow; the vertex colour is the material only, and there is no glow mesh and no band) or is baked into the vertex colours as it always was (the default: the effects' path, the fallback, and every test written before B17c). The same function of the same blocks either way.</param>
+/// <param name="Data">B17c: whether the light goes into the mesh as data (<see cref="LightData"/>, a second vertex stream the shader combines with the frame's sun and glow; the vertex colour is the material only, and there is no glow mesh and no band) or is baked into the vertex colours as it always was (the default for CPU reference meshes). The same function of the same blocks either way.</param>
 /// <param name="WaterTint">B22, B17c: whether the water's surface bakes the tint by depth into its colour (a baked mesh only: in a data mesh the shader tints by the depth the vertex carries, under the water shader's setting).</param>
 public readonly record struct MeshOptions(bool AmbientOcclusion = true, int PlantKeepPercent = 100, IReadOnlyList<BlockPos>? Lights = null, LightBand Band = LightBand.Day, SkySurface? Sky = null, Func<int, int, int, (int Temperature, int Humidity)>? Ground = null, bool Data = false, bool WaterTint = true)
 {
@@ -1001,7 +1001,7 @@ public static class ChunkMesher
         }
     }
 
-    // Solid scenery uses the same corner lights as shaped building pieces, both in the shader and the fallback.
+    // Solid scenery uses the same corner lights as shaped building pieces, both in the shader and in CPU reference meshes.
     private readonly struct PropFaces(MeshBuffer buffer, MeshBuffer glowBuffer, Glow glow, (float R, float G, float B) sun, LightBand band, bool data)
     {
         public void Box((int X, int Y, int Z) origin, in Box box, BlockId id, BlockCell? cell, bool grey)
