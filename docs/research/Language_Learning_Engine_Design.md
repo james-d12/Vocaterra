@@ -8,6 +8,8 @@ GlossaKit will let different games share language processing, course data and le
 
 > **First milestone** — A player types *Necesito agua* with a hint in a lesson, later asks a shopkeeper for water and encounters the same word in a different game. Each game can explain which words the player used, what they saw before answering and which skill they demonstrated. Vocaterra alone decides whether the shopkeeper awards a bottle.
 
+**Dialogue difficulty.** Give each conversation turn [several ways to say the same thing](#dialogue-difficulty-from-a1-to-c2). A beginner and an experienced speaker can follow the same story with different wording, reply practice and help.
+
 Share the libraries and reviewed course definitions. Keep a separate profile for each save and course. Test these decisions in two ways. Change the host while keeping Spanish fixed. Then keep the host and change the course and script. Transferring a player’s history across games is a separate, later decision.
 
 ## Contents
@@ -18,7 +20,7 @@ Share the libraries and reviewed course definitions. Keep a separate profile for
 4. [What the player knows](#4-what-the-player-knows)
 5. [From NLP and actions to evidence](#5-from-nlp-and-actions-to-evidence)
 6. [Progression, retention and player level](#6-progression-retention-and-player-level)
-7. [Practice selection and the Language Director](#7-practice-selection-and-the-language-director)
+7. [Practice selection and the Language Director](#7-practice-selection-and-the-language-director) · [Dialogue difficulty from A1 to C2](#dialogue-difficulty-from-a1-to-c2)
 8. [Applying the system to game activities](#8-applying-the-system-to-game-activities)
 9. [Implementation contracts and content](#9-implementation-contracts-and-content)
 10. [Persistence, migration and the journal](#10-persistence-migration-and-the-journal)
@@ -276,7 +278,7 @@ Assign reliability independently per target. Start with reviewed typed and choic
 
 ### Resolving a target
 
-The smallest unit of assessment is one target and one skill in one encounter. An encounter is one opportunity with a stable prompt and its retries, including any hints. A new instructional step can open another encounter. A replay cannot.
+The smallest unit of assessment is one target and one skill in one encounter. An encounter is one opportunity with a stable meaning and response task. It includes equivalent rephrasings, hints and retries. A new instructional step can open another encounter. A replay cannot.
 
 1. Validate the event and ordered attempts. Reject mismatched versions, impossible origins and references to closed encounters. Deduplicate whole attempts before grouping by unit and skill. One attempt can support several different targets.
 2. Require an applicable opportunity and reliable evidence. Production needs the player’s own expression. A reviewed positive match can be incidental. If a valid alternative omits the preferred word, leave that word unassessed. Conflicting claims about one target in an attempt are inconclusive.
@@ -418,16 +420,58 @@ A first selection heuristic allows the next **content band** when at least 80% o
 
 ## 7. Practice selection and the Language Director
 
-### Two decisions at different times
+### Dialogue difficulty from A1 to C2
+
+**Author the story once.** Give each meaningful turn a stable ID and a family of reviewed versions. The host owns the speaker, speech act, facts, required slots, consequences and outgoing branches. Versions can change vocabulary, syntax, idiom, explicitness, rhythm and how information is split across lines. Preserve the speaker’s personality, relationship, urgency and all clues the player needs. Apply this to ambient conversation, quest offers, follow-up questions, refusals, reminders and completion lines.
+
+Use the [Council of Europe’s CEFR descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions) as a reference for authoring and review. The course defines an ordered scale, such as `a1 → a2 → b1 → b2 → c1 → c2`. GlossaKit treats band IDs as data so a course can use finer steps or a different scale. A label describes the intended challenge of an activity. Completing one line gives no CEFR placement or blanket mastery, consistent with [D-game-10](../game/decisions.md#d-game-10-learning-measurement-decided-from-the-brief).
+
+#### One delivery quest, six possible versions
+
+The baker has two loaves on the counter. She asks the player to take them to the inn **today before 18:00**. The player can accept, decline or ask for clarification. Only acceptance starts the delivery quest. The same reward is paid on successful delivery. These are illustrative Spanish drafts for language review and playtesting. The labels are provisional.
+
+| Intended band | Baker’s offer | What changes for the listener |
+|---|---|---|
+| A1 | ¿Puedes llevar dos panes a la posada? Hoy, antes de las seis de la tarde. | Direct question. The deadline comes separately. |
+| A2 | Tengo dos panes para la posada. ¿Puedes llevarlos hoy antes de las seis de la tarde? | Connect *los* to the loaves in the first sentence. |
+| B1 | ¿Te viene bien llevar estos dos panes a la posada antes de las seis de esta tarde? | Recognise a request phrased as a question about availability. |
+| B2 | ¿Me harías el favor de llevar estos dos panes a la posada antes de que den las seis esta tarde? | Follow a conditional request and a time clause. |
+| C1 | Te agradecería que, antes de las seis de esta tarde, te encargaras de llevar estos dos panes a la posada. | Retain the deadline across an embedded, indirect request. |
+| C2 | ¿Me llevas hoy estos dos panes a la posada? Eso sí, que no te den las seis de la tarde por el camino. | Recover the strict deadline from an idiomatic aside. |
+
+Keep the same conversation graph after this offer. *Sí, claro* and *Cuenta conmigo* can accept at any band. *¿A qué hora?* repeats the deadline and returns to the outstanding offer. A refusal never starts the quest. If reviewers find a version softens the deadline, changes the relationship or adds a promise, reject it. Short everyday lines can serve several bands. A single *Hola* may fit them all.
+
+The same rule applies to a full exchange. On the clarification branch the baker might say *Antes de las seis de la tarde. Hoy.* or *Con tal de que lleguen hoy antes de las seis de la tarde, me vale.* Both return to the pending offer. Asking again cannot restart the clock or quietly accept the job.
+
+#### Three controls for the player
+
+| Control | Example | Effect |
+|---|---|---|
+| Language received | B1 reading, A2 listening | Select wording for the channel used. With matching voice and captions pick one version safe for both. |
+| Reply practice | A1 speaking, B1 writing | Offer an appropriate optional model or follow-up. Keep all valid ways to resolve the game task. |
+| Assistance | Slower replay, translation, model answer | Change help independently. Record only what reached the player and which targets it revealed. |
+
+A player can use **Adaptive** or **Fixed** for each channel. With no history, start at the course entry band or the player’s selected starting point. A choice changes presentation only. In Adaptive, use section 6’s local ability and skill evidence to offer the next band at a new turn boundary. Keep any player ceiling. A single miss can trigger help for this turn without dropping the whole course. In Fixed, prefer the requested band until the player changes it. Neither mode changes quest difficulty, price, rewards, time limits or valid answers.
+
+**Replay**, **Say it more simply** and **Try a harder version** operate on the current turn. Replay keeps the line and voice. Rephrasing selects the closest eligible version in the requested direction. If none exists, leave the current turn intact and offer available help. Keep the same encounter, quest parameters, attempt history and previous reveals. Confirmed extra wording adds exposure and may supply a cue. It cannot award a second outcome or erase an earlier miss. A permanent setting change takes effect on the next turn.
+
+#### Choosing a version
+
+1. Bind the story facts once. Resolve dynamic names, quantity, destination, tense and deadline from the same data for every version. Filter by contract, language, reviewed assets, capabilities, accessibility and lesson limits.
+2. Resolve the desired band per channel. For ordinary selection take the requested band if available, otherwise the nearest lower compatible band. Never silently go higher. If none qualifies, use a reviewed accessible equivalent or the host’s safe task fallback. An essential quest must remain playable. A missing advanced clip cannot cause another language to play.
+3. Within the selected band, rank eligible practice needs and use the deterministic ties below. An overdue word cannot force a harder version. Pin the wording for replay and use a consistent band through connected lines of the same turn.
+4. Log desired and delivered bands, channel, variant, decision reason, exclusions and any simplification. The learner sees evidence only for what happened. A correct A1 reply to a B2 prompt proves neither B2 speaking nor comprehension of every construction in the prompt.
+
+**Example.** A learner prefers B1 reading, A2 listening and A1 speaking. With captions and audio on, the baker uses the linked A2 version with its matching subtitles. A short *Sí, claro* accepts. If the player asks for the simpler offer first, keep both deliveries and their cues. Successful delivery of bread later cannot establish that the learner understood the A2 pronoun *los*.
+
+### How difficulty and practice selection fit together
 
 **Before a turn**, the Director asks which eligible version would help most. **After the turn**, the learner model updates from what actually happened. Selection itself awards nothing. A session may contain many ordinary turns with no optional review.
 
-1. The game supplies an intent, exact slots, outcome reference, allowed modalities, context and whether an extra exchange is acceptable.
-2. The catalogue filters candidates by course, locale, resources, prerequisites and gameplay equivalence. Reject mismatched quantities, new time limits, changed destinations and unsupported reply modes.
-3. Use the player's chosen help settings and the local ability profile to limit difficulty. For ordinary beginner turns, prefer one new target at most. If the required line has more, supply help and avoid adding a separate challenge.
-4. Build candidates by variant, target, skill, context, elicitation and guaranteed cue. Exclude unsupported sources, missing assets and variants that cannot test the intended skill. Hearing *cortar* alone cannot elicit speech. A guaranteed model can support speaking practice but cannot satisfy an unaided recall need.
-5. The scheduler returns eligible needs in deterministic order. The Director uses each variant’s highest-ranked target only. Among ties, prefer unseen variants, then the least recently presented, then ordinal variant ID. Long lines gain no advantage from extra tags.
-6. Present the selection and record a trace. If no practice fits, use the normal reviewed variant with the appropriate assistance.
+1. The Director passes the eligible versions for the selected band to the practice selector. Respect the player’s preferred help. For beginners prefer at most one new target. When required dialogue introduces more, supply help and omit the extra challenge.
+2. Build candidates by variant, target, skill, context, elicitation and guaranteed cue. Hearing *cortar* alone cannot elicit speech. A guaranteed model can support speaking practice but cannot satisfy an unaided recall need.
+3. The scheduler ranks eligible needs. The Director uses each variant’s highest-ranked target only. Among ties, prefer unseen variants, then the least recently presented, then ordinal variant ID. Long lines gain no advantage from extra tags.
+4. Present the selection and record a trace. If no practice fits, use the normal reviewed variant at the selected difficulty with the appropriate assistance.
 
 ### First scheduling policy
 
@@ -455,7 +499,7 @@ Use priorities to choose among compatible candidates. A due verb in a private pr
 
 ### Decision trace example
 
-> Synthetic workshop, turn 42. The player spoke *cortar* independently in the kitchen on day 2. Spoken recall is due. Three variants passed gameplay checks. One included the answer and one required an unavailable voice clip. The Director chose “¿Qué tienes que hacer con las tablas?” with a hint available. The player said “Tengo que cortar las tablas.” The adapter identified the verb reliably. The journal recorded independent speech for the verb and cued use of the obligation frame.
+> Synthetic workshop, turn 42. The player spoke *cortar* independently in the kitchen on day 2. Spoken recall is due. Three variants met the same gameplay contract before checking assets and difficulty. One included the answer and one required an unavailable voice clip. The Director chose “¿Qué tienes que hacer con las tablas?” with a hint available. The player said “Tengo que cortar las tablas.” The adapter identified the verb reliably. The journal recorded independent speech for the verb and cued use of the obligation frame.
 
 A developer should be able to inspect the candidate IDs, exclusion reasons, current policy and content revisions, winning target, cues and resulting evidence without opening raw audio.
 
@@ -529,7 +573,8 @@ public sealed record Opportunity(
 public sealed record Aid(Target Target, Cue Cue);
 public sealed record Presentation(
     int Order, DateTimeOffset At, string ResourceId, Channel Channel,
-    string? Locale, IReadOnlyList<string> ExposedUnits, IReadOnlyList<Aid> Aids);
+    string? Locale, string? VariantId, string? DeliveredBand,
+    IReadOnlyList<string> ExposedUnits, IReadOnlyList<Aid> Aids);
 public sealed record Observation(
     Target Target, Signal Signal, Reliability Reliability, Cue EffectiveCue,
     bool IsolatedContrast, int Occurrences, string Reason);
@@ -579,6 +624,7 @@ public interface IPracticeScheduler<TSnapshot>
 
 - Take immutable copies. Validate IDs, versions, allowed modes, skill applicability and sequence before applying the whole event. Fail atomically on invalid structure. An unavailable or ambiguous signal in a valid record is inconclusive for that target. Use reason codes only for explanations. Never infer a score from their text.
 - Use one event ID per encounter. Within it, deliveries and submissions share one strictly ordered timeline. A presentation records confirmed delivery only. Retain resource IDs for prompts, alternatives and feedback. Unverified aids require `unknown` wherever they might have helped. Exposure counts come from `ExposedUnits` by channel. Use timestamps for journal display and sequence for replay.
+- Keep the requested band and selection policy in the host. `Encounter.VariantId` identifies the opening version. Log the actual variant and band on each delivery, including a simpler rephrasing. Leave these null for ungraded resources. Neither a high band nor a replay changes a score directly. `Rank` sees only candidates the host has already filtered for difficulty.
 - Pin the provider version for the encounter and record the actual mode per attempt. Never relabel a free decode as constrained. A technical failure carries no scored observations. A conclusive result requires an assigned practice day.
 - Resolve observations against opportunities and the pinned binding. Include any reviewed incidental target as optional. A choice or action can never prove speech or writing. Verify each effective cue against presentations earlier than that submission, including inherited reveals. Group by attempt, unit and skill, then apply section 5. Count a multiword occurrence once. Multiple observations in an attempt must not duplicate delivery, counts or effects.
 - `Inspect` returns a projection at the requested day. Track attempts, assessed encounters, independent days, interval decisions and occurrence counts separately. Keep channel-specific exposures and per-result history in the snapshot or its summary indices. Use explicit structural comparisons of ordered values in replay tests. C# record equality alone cannot compare list contents reliably.
@@ -591,7 +637,9 @@ An illustrative binding for the shopkeeper links to existing assets. This is pro
 ```json
 {
   "courseId": "es.foundation",
+  "turnId": "shop.water.request",
   "variantId": "shop.water.typed",
+  "bands": { "reading": ["a1"], "listening": ["a1"], "replyPractice": ["a1"] },
   "lessonId": "una-botella",
   "stepId": "water",
   "promptId": "shopkeeper.need",
@@ -610,6 +658,39 @@ An illustrative binding for the shopkeeper links to existing assets. This is pro
 ```
 
 `explicit_water_sense` requires an explicit accepted expression for water. `accepted_necesitar_form` requires the corresponding analysed verb. The task requires a water request but neither particular lexical choice is mandatory. Check the actual accepted alternative and all delivered aids. The shopkeeper owns the transaction. The café substitutes its own slot and response mappings.
+
+### Authoring a dialogue at multiple levels
+
+Store the quest parameters and branches once. The family below illustrates the baker’s offer in section 7. Two versions are shown. Each references separately reviewed lines, voice assets and cue annotations. Reuse a line across bands when it sounds natural. Additional languages bind their own versions to the same turn and outcome IDs.
+
+```json
+{
+  "turnId": "baker.delivery.offer",
+  "contract": {
+    "speaker": "baker", "intent": "offer_delivery",
+    "item": "bread", "quantity": 2, "destination": "inn",
+    "day": "offer_day", "beforeLocalTime": "18:00",
+    "accept": "delivery.start", "decline": "delivery.decline",
+    "clarify": "delivery.repeat_terms", "rewardRule": "delivery.on_completion"
+  },
+  "courseId": "es.foundation",
+  "defaultVariantId": "baker.delivery.direct",
+  "variants": [
+    {
+      "variantId": "baker.delivery.direct", "lineIds": ["baker.delivery.direct.1"],
+      "bands": { "reading": ["a1"], "listening": ["a1"], "replyPractice": ["a1"] }
+    },
+    {
+      "variantId": "baker.delivery.linked", "lineIds": ["baker.delivery.linked.1"],
+      "bands": { "reading": ["a2"], "listening": ["a2"], "replyPractice": ["a1", "a2"] }
+    }
+  ]
+}
+```
+
+These IDs describe a test fixture. In Vocaterra extend the existing [dialogue catalogue](../../src/Vocaterra.Nlp/Response/Templates/DialogueCatalog.cs) through host-owned metadata keyed by stable, explicit line IDs. A [variant pool](../../src/Vocaterra.Nlp/Response/Templates/VariantPool.cs) currently allows seeded variation. For a levelled turn, select the exact eligible version once. Do not let a later unrestricted pool draw replace it. Use the same lines for speech, subtitles and replay. Leave unbound pools alone.
+
+Keep the current [A1 and A2 lesson schema](../../content/schema/lesson.schema.json), [lesson limits](../../src/Vocaterra.Game.Core/Language/Lessons/LessonBook.cs) and [bundle ceiling](../game/decisions.md#d-game-22-the-village-and-the-lessons-decided-for-phase-a-2026-10-30) in force. An A1 lesson can still use only its approved A1 material. Start with an A1/A2 pair in an eligible context. Test B1–C2 in separate design fixtures until the corresponding resources, course lists, schema, validators, audio and review coverage exist. [Lemma checks](../../src/Vocaterra.Nlp/Content/CefrChecker.cs) help catch vocabulary issues. Human review must also check grammar, discourse, register, inference, pronunciation, pacing and the meaning of rendered slot values.
 
 ### Portable evidence record
 
@@ -635,7 +716,8 @@ This is the complete close event for the synthetic workshop example on day 3. Us
   "presentations": [
     {
       "order": 1, "at": "2026-12-03T10:00:00Z", "resourceId": "workshop.question.1",
-      "channel": "text", "locale": "es-419", "exposedUnits": ["es.pattern.tener_que"],
+      "channel": "text", "locale": "es-419", "variantId": "workshop.next-action.open",
+      "deliveredBand": "a2", "exposedUnits": ["es.pattern.tener_que"],
       "aids": [
         { "target": { "unitId": "es.pattern.tener_que", "skill": "speaking" }, "cue": "partial" }
       ]
@@ -670,8 +752,8 @@ This is the complete close event for the synthetic workshop example on day 3. Us
 
 - Create one canonical gameplay contract and link all variants to it. CI compares invariant parameters and outcomes. A language reviewer verifies naturalness, ambiguity, accepted alternatives, register, cues and audio. Static slot checks alone cannot detect a mistranslation.
 - Ask content authors to tag only learning targets they can meaningfully assess. Most ordinary lines can remain plain dialogue. If a unit lacks a binding, degrade to exposure or unassessed interaction.
-- Build indices by intent, locale, modality and unit ID at load time. Rank the small offered set on demand. Never scan the entire course or event log every frame.
-- Validate conflicting IDs, broken references, prerequisite cycles, invalid skill mappings, stale assets, silent answer leakage and fallback loops. Treat unsupported provider features as explicit capability failures.
+- Build indices by turn, intent, locale, modality, band and unit ID at load time. Rank the small offered set on demand. Never scan the entire course or event log every frame.
+- Validate conflicting IDs, broken references, unknown or unordered bands, unreachable branches, missing fallback coverage, prerequisite cycles, invalid skill mappings, stale assets, silent answer leakage and fallback loops. Treat unsupported provider features as explicit capability failures.
 - Create reviewed positive, alternate, uncertain and negative response fixtures. A new pack should pass the same portable contract tests plus its language-specific tests.
 
 ## 10. Persistence, migration and the journal
@@ -682,11 +764,11 @@ Use **one profile per save and course** in v1. Allocate a profile ID independent
 
 | Saved together | Required contents |
 |---|---|
-| World and host state | Inventory, task state, settled request IDs needed for deduplication, journal references, recent variants, pacing budget and cooldowns |
+| World and host state | Inventory, task state, settled request IDs needed for deduplication, journal references, per-channel difficulty settings, recent variants, pacing budget and cooldowns |
 | Profile header | Profile and generation, course ID and revision, schema, policy and clock revisions, last qualifying date and assigned index |
 | Checkpoint | Per-target summary, day and context indices for gates, checkpoint sequence and revisions |
 | Bounded event history | Ordered compact events after the checkpoint, their identities and payloads, last applied sequence and next event number |
-| Open encounter, if any | Pinned versions, timeline, assigned day, attempted responses, first conclusive results and aids already revealed |
+| Open encounter, if any | Turn and branch, pinned versions, delivered wording and band, timeline, assigned day, attempted responses, first conclusive results and aids already revealed |
 
 Use [SaveGame.Capture](../../src/Vocaterra.Game.Core/Save/SaveGame.cs) at a settled boundary. No worker may still be mutating the turn. A settled retry can remain open. Save its facts or explicitly close it before capture. [SaveFile.Write](../../src/Vocaterra.Game.Core/Save/SaveFile.cs) flushes a temporary file and replaces the save. Use the same replacement for world and learner. Recovery loads the old pair or the new pair. A crash before a save can lose recent play in both.
 
@@ -753,6 +835,11 @@ These tests are requirements for implementation. Speech cases use controlled pro
 | P08 | Save after four ordinary interactions, finish one more, cancel before presenting, then deliver the extra. | Budget survives cancellation, spends once and observes the three-encounter cooldown. |
 | P09 | Cross midnight before submission and during retries. Roll the clock back and simulate a broken recording. | First eligible submission sets the date. No extra or negative advance. Technical failure alone assigns no day. |
 | P10 | Reuse practice dates across a band and split ten shopping targets as in section 6. | Count dates by union and show all four groups. Direct ability scores never add a duplicate target. |
+| D01 | Play each baker version with acceptance, clarification and refusal. Mutate the quantity, time or destination in one fixture. | Same branches, inventory and reward. Delivery at 17:59 qualifies and 18:00 is late. Reject the altered fixture. |
+| D02 | Request B1 reading, A2 listening and A1 replies. Enable captions and voice together. | One approved version meets both channel limits. A simple valid answer works at every level. |
+| D03 | Replay, simplify and resume from a save after revealing an answer. | Stable original task, retained cues and first result, no second effect. No independent credit from a revealed answer. |
+| D04 | Remove the requested band or its voice asset. Try an advanced setting in an A1 lesson. | Use a lower approved version or safe fallback. No silent increase, lesson violation or language change. |
+| D05 | Advance one ability in Adaptive, pin another in Fixed, then miss one item. | Only the eligible ability and channel change at a turn boundary. No automatic change to the fixed setting, quest rules or unrelated skills. |
 | S01 | Interrupt the save before and after replacing the world file. | Restore a consistent pair with no repeated world effect. |
 | S02 | If legacy import is enabled, import the same journal twice with more than 500 historical uses. | Preserve totals and ambiguity exactly once. No invented recall. |
 | S03 | Switch course during a pending audio turn or reset the profile. | Late callbacks never update the new course or generation. |
@@ -768,6 +855,7 @@ Use ordinary unit tests for policy transitions, generated sequences for invarian
 | Question | Compare | Warning sign |
 |---|---|---|
 | Is recall transferring? | First unaided attempts on familiar items in a different activity after a delay | High repetition counts but little success outside the original prompt |
+| Does the wording fit? | Compare understanding of facts, simplification requests and delayed unaided answers for the same quest across bands. | Players lose track of a deadline, infer a different objective or avoid a character. |
 | Is adaptation useful? | Hint requests, voluntary replays and independent success on matched tasks | Players repeatedly reopen hints the Director just removed |
 | Do shortcut restrictions help? | Optional refresher versus seven-day suspension, with comparable opportunities | Abandoned recipes or lower return rates without better recall |
 | Is assessment trustworthy? | Human-reviewed sample of accepted, rejected and uncertain attempts by input mode | Accents or equipment consistently trigger false misses |
@@ -785,7 +873,7 @@ Start with two independent portability checks. One compares real typed inputs in
 | 1 · Portable learning | Implement the reducer, policy, queries, save contract and choice client with a small Spanish course and a different-script fixture. | A01–A05 and A07 pass. Both section 6 traces reproduce. Save/load preserves the projection. No Spanish or game branches in Learning. |
 | 2 · Typed bridge | Add reviewed bindings. Run Vocaterra and the café from raw text with the same course in observation mode. | A06 and the evidence cases pass with synthetic speech where needed. Both clients explain credit from the actual response and cues. No existing hint, reward or lesson changes. |
 | 3 · Playable comparison | Connect the guide, shopkeeper and bread station. Test saves, retries and journal projections against the baseline with the bridge disabled. | Same inventory, agent state, lesson transitions and legacy journal counts. One bottle grant at most. An automatic bake cannot change language progress. |
-| 4 · One adaptive choice | Switch one optional review decision and its journal explanation together. Retain the approved fallback and a switch back to legacy selection. | No duplicate reviews. Reproduce ranking, cues, exclusions and resulting credit. Measure first unaided attempts after a delay and repeated targeting. |
+| 4 · Dialogue difficulty and review | Trial a reviewed A1/A2 pair for one quest in Fixed and Adaptive modes. Switch one optional review decision and its journal explanation together. Retain the default and a switch back to legacy selection. | D01–D05 pass. Reproduce the difficulty decision, ranking, cues and resulting credit. No duplicate reviews. Measure first unaided attempts after a delay. |
 | 5 · Expansion | Validate speech by provider and mode. Plan the namespace migration as a separate compatibility change. | No speech requirement for ordinary progression. Public clients build independently and game saves retain their IDs. |
 
 ### First playable scope
