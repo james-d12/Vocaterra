@@ -2,15 +2,13 @@
 
 **Language processing and adaptive learning for games and applications**
 
-GlossaKit is a modular language engine for .NET. It analyses what players say, tracks what they can understand and express, and recommends what to practise next. Each game controls its own world, rules and presentation. Vocaterra is the first game to use this design.
+**Revised proposal for v1 · 20 December 2026** · Offline, single-player .NET applications
 
-**Technical design · Proposed v1 · 20 December 2026**
-**Audience** Game, NLP, content and learning-design contributors
-**Scope** Offline, single-player learning across dialogue, professions, companions and exploration
+GlossaKit will let different games share language processing, course data and learner tracking. Vocaterra is the first integration. The [design review](2026-12-20-glossakit-design-review.md) tested the existing Spanish analyser in a standalone café client and traced the game’s current scoring. The learning API, bindings and policies below are proposed work.
 
-> **Decision** Keep `GlossaKit.Nlp` and `GlossaKit.Learning` independent. Connect them through an optional adapter. Vocaterra supplies the opportunities for practice and owns all world decisions. Store what the player had the opportunity to demonstrate, what they actually did and how much help they received. The Language Director uses that evidence to choose the next appropriate interaction. Language packs define what counts as a meaningful unit of knowledge in each language.
+> **First milestone** — A player types *Necesito agua* with a hint in a lesson, later asks a shopkeeper for water and encounters the same word in a different game. Each game can explain which words the player used, what they saw before answering and which skill they demonstrated. Vocaterra alone decides whether the shopkeeper awards a bottle.
 
-A player makes an omelette, later explains a job to the carpenter and returns to the kitchen a week later. Vocaterra should remember that they used *cortar* independently in the workshop, recognise that they have only repeated *batir* from a prompt and offer help with the eggs. The player keeps their earned cooking shortcut. That is the first end-to-end behaviour this design aims to deliver.
+Share the libraries and reviewed course definitions. Keep a separate profile for each save and course. Test these decisions in two ways. Change the host while keeping Spanish fixed. Then keep the host and change the course and script. Transferring a player’s history across games is a separate, later decision.
 
 ## Contents
 
@@ -31,9 +29,9 @@ A player makes an omelette, later explains a job to the carpenter and returns to
 
 ### What exists and what is proposed
 
-The starting point is the existing NLP pipeline, the simulation and game projects, basic learning history, journal and authored content. The November 2026 *Language Director & Adaptive Language Progression* design already describes intent-preserving variants, assistance and evidence. This document expands the learner model behind that design. It does not assume all Director features have shipped.
+Start from the [current NLP API](../nlp/api.md), [game boundary](../nlp/adr/0009-core-and-game-boundary.md) and [language pack architecture](../nlp/adr/0012-one-engine-assembly-and-language-packs.md). The game and NLP already track several kinds of progress. In the reviewed build, opening a support card could advance an NPC’s phrase estimate before any answer. Asking for two apples could earn supported use of the shopkeeper’s water phrase. Neither fact establishes independent use of *agua*.
 
-The GlossaKit namespace is the agreed target. No live source checkout was available to verify the proposed C# types, example IDs, events, schemas or numeric policies against the implementation. Before implementation, compare them with the repository's `docs/nlp/API.md`, `docs/nlp/adr/0009-core-and-game-boundary.md`, the current game save format and the actual Director and journal entry points. Reuse equivalent types and stores.
+**Keep four questions separate.** What did the provider recognise? Did the answer meet the exercise’s requirements? What happened in the world? What did the player demonstrate? A shop can understand a request and run out of stock. A lesson can also advance after a failed attempt.
 
 | Owner | Owns | Boundary |
 |---|---|---|
@@ -46,7 +44,17 @@ The GlossaKit namespace is the agreed target. No live source checkout was availa
 | Practice scheduler | Ranks relevant opportunities using the current learner snapshot | Cannot start a conversation or force a task. |
 | Journal | Presents evidence, examples, progress and optional review | Reads the same model as the Director. |
 
-**Keep two independent decisions.** A spoken request can successfully buy eggs while containing an agreement error. The game completes the purchase. The learner model credits the request and records the specific error only if the evidence supports it. An uncertain recognition result can trigger clarification without lowering the player's estimate.
+### Authority during migration
+
+Run GlossaKit in observation mode first. The game behaves exactly as before. Compare the proposed results with existing decisions, including cases where their meanings differ.
+
+| Existing owner | What survives | What changes |
+|---|---|---|
+| [NPC learner models](../../src/Vocaterra.Nlp/Decision/Learning/LearnerModel.cs) and [NPC saves](../../src/Vocaterra.Game.Core/Npc/NpcService.Save.cs) | Per-agent Bayesian Knowledge Tracing, existing conversation API and [replay behaviour](../nlp/replay.md). | Never seed portable attainment from NPC probabilities, queued card events or the absence of an error. Retire compatibility behaviour only at a versioned boundary. |
+| NLP utterance rating, [FSRS](../../src/Vocaterra.Nlp/Decision/Scheduling/Fsrs.cs) and [ContentPicker](../../src/Vocaterra.Nlp/Decision/Learning/ContentPicker.cs) | Keep the existing public helpers available to clients. | A turn rating cannot grade every target. GlossaKit applies one versioned policy per profile. Do not run two schedules for one decision. |
+| [LearnerRecord](../../src/Vocaterra.Game.Core/Language/Learner/LearnerRecord.cs) and LearnerWords | Raw input history, examples and cumulative word and form counts in Vocaterra. | Link examples by opaque ID. GlossaKit alone derives portable skill estimates, readiness and practice needs. |
+| WordProgress, PhraseProgress and [ReviewDeck](../../src/Vocaterra.Game.Core/Language/Phrases/ReviewDeck.cs) | Discovery, earned colours, rewards and existing support and timing rules for unbound content. | For a migrated decision, switch the selector and journal explanation together. Include [LessonRunner.ChooseReview](../../src/Vocaterra.Game.Core/Language/Lessons/LessonRunner.cs). Offer all eligible variants, including faded phrases, and suppress duplicate legacy prompts. |
+| LessonRunner, [ProcedureProgress](../../src/Vocaterra.Game.Core/Activities/ProcedureProgress.cs) and BookPages | Lesson flow, recipes, shortcuts and presentation stay in the game. | Display the portable estimate alongside the relevant game accomplishment. Existing typed credit weights never change the recorded input mode. |
 
 **Implementation constraint.** Keep the existing NLP projects. Add a deterministic learning library and a narrow integration boundary in the existing .NET solution. Use existing dependency injection or composition. Avoid a network service, a second speech pipeline, a database server, runtime-generated dialogue and a general plug-in loader.
 
@@ -59,80 +67,94 @@ Use `GlossaKit` as the root namespace for reusable libraries. Reserve `Vocaterra
 | `GlossaKit.Nlp` | Language processing, with specialised namespaces such as `GlossaKit.Nlp.Audio`, `GlossaKit.Nlp.Phonology` and `GlossaKit.Nlp.Evaluation` |
 | `GlossaKit.Learning` | Evidence, learner profiles, retention and practice scheduling |
 | `GlossaKit.Learning.Adapters.Nlp` | Optional bridge between the independent cores |
-| `GlossaKit.Languages.Spanish` | Spanish-specific resources and bindings, following the `GlossaKit.Languages.<Language>` convention |
-| `Vocaterra.Host` | Wires the libraries into the game and selects resources at startup |
+| `GlossaKit.Languages.Spanish` | Proposed name for Spanish provider code. Distribute plain course data separately from this assembly. |
+| `Vocaterra.Game.Core` | Session integration, game-specific mappings, Director and save boundary. |
+| `Vocaterra.Game` and `Vocaterra.Host` | The [playable game](../../src/Vocaterra.Game/Startup/GameSetup.cs) and [console client](../../src/Vocaterra.Host/Vocaterra.Host.csproj) have separate start-up paths. Each selects its resources. |
 
-Keep the two cores and the optional bridge in independently buildable assemblies. Within each core, related namespaces can share an assembly until separate dependencies or distribution needs justify a split.
+### First buildable dependency graph
+
+Arrows show project references during the transition. Only the learning library and bridge are new assemblies. The course is data that a host validates and supplies.
 
 ```mermaid
 flowchart TD
-    H["Vocaterra.Host"] --> G["Vocaterra game integration"]
-    H --> B["GlossaKit.Learning.Adapters.Nlp"]
-    G --> L["GlossaKit.Learning"]
+    G["Vocaterra.Game"] --> V["Vocaterra.Game.Core"]
+    H["Vocaterra.Host"] --> V
+    H --> N["Vocaterra.Nlp"]
+    V --> L["GlossaKit.Learning"]
+    V --> B["GlossaKit.Learning.Adapters.Nlp"]
+    V --> S["Vocaterra.Nlp.Es"]
+    V --> N
+    S --> N
     B --> L
-    B --> N["GlossaKit.Nlp"]
-    X["Second host with text choices"] --> L
-    Y["Speech tool"] --> N
+    B --> N
+    X["Choice-only host"] --> L
+    C["Typed café host"] --> B
+    C --> S
+    C --> N
+    C --> L
 ```
 
-Arrows mean **depends on**. The diagram shows the learning path. Existing speech features may continue to reference the NLP core. There is no reference in either direction between the two cores.
-
-| Boundary | Input | Output |
-|---|---|---|
-| `GlossaKit.Nlp` | Audio or text, locale resources and evaluation context as supported by its API | Analysis, recognition, evaluation and response signals |
-| `GlossaKit.Learning.Adapters.Nlp` | Evaluated results and reviewed target bindings | Target observations with reliability and reason codes when available |
-| `GlossaKit.Learning` | Course descriptors, observations, explicit time, policy and candidate targets | Portable learner state, summaries, ordered practice needs and reasons |
-| `Vocaterra` | Intents, world state, cues, player actions, available assets and the ranked needs | Actual dialogue, hint UI, quest outcomes, save integration and journal |
-
-**Keep the Language Director in Vocaterra.** Choosing which villager can ask a question depends on the game. Ranking which requested unit needs practice belongs in the reusable library. A second game can write an entirely different Director. If both games later duplicate the same selection algorithm, extract only that proven common behaviour.
-
-**Migration to GlossaKit.** Introduce `GlossaKit.Learning` independently. The bridge can reference the existing NLP projects during the transition to `GlossaKit.Nlp.*`. Validate public API compatibility and update project references as a separate change. Keep save keys, course IDs and asset paths stable during the rename.
+- **Learning** takes a course descriptor, a versioned policy, explicit time and encounters. It requires only the framework. The scheduler ranks the supplied candidates. Each game decides which people, actions and assets can satisfy them.
+- **NLP** keeps its independent text and speech entry points. The bridge accepts evaluated results and mappings and emits candidate evidence. It never calls back into a game, runs recognition again or updates a profile. Clients can use either core alone.
+- **Distribution** needs two checks. The [Spanish project](../../src/Vocaterra.Nlp.Es/Vocaterra.Nlp.Es.csproj) embeds a seed from `content/game-v1`. Test a clean build with an explicit `VocaterraLexiconSeed` outside the game tree and preserve the resource name when relocating the canonical seed. The [NLP project](../../src/Vocaterra.Nlp/Vocaterra.Nlp.csproj) brings native runtime dependencies even if a typed run never loads a model. Inspect the published choice client for these dependencies. Split providers later if a lightweight typed package is needed.
+- **Integration** must allow just the new project references in [ArchitectureRulesTests](../../tests/Vocaterra.Game.Core.Tests/Architecture/ArchitectureRulesTests.cs), reject references between the two cores in either direction and include the test projects in [CI](../../.github/workflows/ci.yml). Retain the single-engine layering checks.
+- **Rename separately** once both clients exercise the public API. Moving public types to `GlossaKit.Nlp.*` affects callers. Test a coordinated rebuild or a versioned compatibility layer, project classification in [Directory.Build.props](../../Directory.Build.props), [solution filter](../../Vocaterra.Nlp.slnf), packaging, scripts and resources. Keep learning behaviour, save keys, course IDs and asset paths stable.
 
 ## 2. One interaction from start to finish
 
-The carpenter asks what the player needs to do with the boards. The goal is to agree on cutting them. The conversation accepts several meaningful answers. The player has previously heard the verb while cooking.
+### The same answer in three settings
+
+The first two rows are existing Vocaterra lessons. The third is a standalone test client with a different intent catalogue. All can recognise *Necesito agua*. The shared course is `es.foundation`, and the illustrative sense is `es.lex.agua.water`.
+
+| Host and opportunity | Local meaning | What to observe |
+|---|---|---|
+| [Guide lesson](../../content/game-v1/game/lessons/tengo-y-necesito.json), `t3-need` | `necesito-agua`, `state_want` | Show the answer before typing in the test. Count supported writing for *agua*. |
+| [Shopkeeper lesson](../../content/game-v1/game/lessons/una-botella.json), `water` | `pedir-agua`, `request_item`, `item=agua` | Test with and without an actual model answer. The question *¿Qué necesitas?* can cue *necesitar* while leaving *agua* uncued. The game decides whether to emit `stall.give_water`. |
+| Café, `counter` | `order_drink`, `drink=agua` | Record the same writing result for equivalent cues and meaning. The café can add a drink to its own order. It needs no NPC or bottle code. |
 
 ```mermaid
 sequenceDiagram
-    participant G as Game
+    participant G as Host session
     participant D as Director
-    participant L as Learner and scheduler
+    participant L as Learning
     participant P as Player
-    participant N as NLP and bridge
-    G->>D: Offer valid workshop interaction
-    D->>L: Rank eligible practice targets
-    L-->>D: Cutting verb due for spoken recall
-    D-->>G: Reviewed question and help policy
-    G->>P: ¿Qué tienes que hacer con las tablas?
-    P->>N: Tengo que cortar las tablas.
-    N-->>G: Understood intent and supported evidence
-    G->>G: Resolve the conversation once
-    G->>L: Commit observed prompt, help and answer
-    L-->>D: Updated snapshot for the next turn
+    participant N as NLP
+    participant B as Bridge
+    G->>D: Offer valid variants and game constraints
+    D->>L: Rank eligible targets for this context
+    L-->>D: Ordered needs with reasons
+    D-->>G: Pick a variant or use the default
+    G->>P: Present question and optional help
+    P->>G: Submit Necesito agua
+    G->>G: Freeze delivered cues and attempt identity
+    G->>N: Evaluate once in the active context
+    N-->>G: Selected analysis and verdict
+    G->>B: Map the selected result with reviewed bindings
+    B-->>G: Candidate evidence by target
+    G->>G: Settle the task and apply game effects once
+    G->>L: Close with presentations and ordered attempts
+    L-->>G: Updated snapshot and reasons
 ```
 
-| Step | Record | Consequence |
-|---|---|---|
-| Offer | Game permits this question at this point in the job. | The Director can select an existing variant. No knowledge changes. |
-| Present | Actual audio/text delivered, variant ID, visible hints, available actions and target IDs. | Record exposure only to content actually presented. |
-| Respond | Anchored attempt ID, final recognition result and actual assistance shown by then. | A recogniser's interim hypotheses never count as separate attempts. |
-| Evaluate | The answer expresses cutting. The verb is supported by the analysis. The question itself supplied the obligation frame. | Credit independent use of *cortar*. Treat *tener que* as cued in this exchange. |
-| Resolve | The game accepts the job decision under its existing rules. | Apply the world effect at most once. |
-| Learn | Commit one encounter with one resolved result per assessed target and skill. | The next kitchen interaction can reuse the new evidence. |
+**Counterexamples belong in the first fixture.** *Quiero agua* and *Necesito agua* can meet the same water request. Credit only the verb supplied. *Quiero dos manzanas* can demonstrate a request and the apple sense, even where it does not satisfy the water task. Never award water from the [phrase family](../../content/game-v1/game/phrases.json). Never penalise a valid alternative for omitting the preferred verb.
 
-A valid alternative such as *Hay que serrarlas* may communicate the same action if the authored contract allows sawing. Credit the accepted meaning and any reliably identified language. Leave *cortar* unassessed. The player had no obligation to choose that particular verb.
+**Longer-term example.** A cook reads *cortar* aloud and later answers *¿Qué tienes que hacer con las tablas?* with *Tengo que cortar las tablas*. With a validated speech provider the verb can be independent while *tener que* is cued. If sawing is allowed, *Hay que serrarlas* can also succeed without demonstrating *cortar*. Sections 6 and 9 use this synthetic fixture to test progression and evidence without requiring a new workshop.
 
 ## 3. Language packs and modularity
 
-### Three independent choices
+### Identity and locale
 
-| Choice | Example | Controls |
+| Independent choice | Example | Controls |
 |---|---|---|
-| Target course | `es`, with a Spain-oriented pack | Profile partition, curriculum and target-language content |
-| Delivery locale | `es-ES` | Voices, preferred terms, regional variants and pronunciation resources |
-| Interface and help locale | `en-GB` | Menus, explanatory text, translations and journal labels |
+| Course ID and revision | `es.foundation`, `1.0` | Profile partition by stable ID, curriculum and compatible target definitions by revision |
+| Provider language | `es` | Analysis rules, vocabulary and model selection |
+| Delivery locale | `es-419` | Preferred terms and voices for this variant |
+| Interface locale | `en-GB` | Menus and controls |
+| Help locale | `en` | Hints, translations, journal explanations and potential cues |
 
-A user can learn Spanish with English assistance and later switch the interface to another supported language. That must leave Spanish history intact. Moving to a new course creates or resumes a separate profile. A locale preference within a course shares only IDs explicitly declared equivalent by the pack. Do not assume every regional sense, sound or form transfers.
+Two Spanish courses can have different targets. A new course selects a separate profile even when local unit IDs match. Changing menus, help or voice leaves learning history intact. Re-evaluate the cues in translated help. Share a regional sense, sound or form only through an explicit equivalence. A voice choice alone cannot narrow accepted answers.
+
+Vocaterra’s [default dialect](../nlp/adr/0005-dialect-default.md) is neutral Latin American Spanish. [LanguagePacks](../../src/Vocaterra.Nlp/Language/Packs/LanguagePacks.cs) can resolve a regional tag by its primary subtag and the [manifest](../../src/Vocaterra.Nlp/Content/ContentManifest.cs) defaults a missing language to Spanish. Validate an explicitly declared language and the resolved provider against the course before starting. Record actual delivery separately from the requested preference.
 
 ### What a pack contains
 
@@ -143,20 +165,17 @@ A “pack” here is a logical bundle selected by the host. Its parts can ship i
 - **Host content** maps the game's intents to reviewed variants, NPC audio and learning opportunities. Another host replaces this part.
 - **Bridge bindings** translate specific provider findings into course targets. A choice-only host can omit them entirely.
 
-The host resolves compatible versions and passes plain descriptors into the cores. Neither core loads the other, discovers the game, reads game directories or opens a save file. All locale and provider selection happens outside the learning reducer.
+The host resolves compatible versions and passes plain descriptors into the cores. Keep provider, course, host content, bindings and scoring policy independently versioned. No game directory lookup, save access or model discovery belongs in the learning library.
 
-### Division of responsibilities
+### From a local task to a shared target
 
-| Common responsibility and owner | Pack data | Optional language-specific code or model |
-|---|---|---|
-| Learning core · Stable IDs, typed observations, assistance, time and revision history | Units, meanings, relationships, prerequisites, examples and review sets | Segmentation, lemmatisation, inflection and sense resolution |
-| Host · Intent parameters and invariant checks | Authored utterances, slot mappings, accepted alternatives and cue annotations | Mapping natural speech to intent and slots where existing NLP needs an extension |
-| Learning core · Evidence reduction and practice priority | Difficulty bands, teaching sequence, register, scripts and locale metadata | Recognition models, phoneme alignment, pronunciation diagnostics |
-| Host · Fallback selection and journal presentation | Audio references, optional hints, glosses and feedback strings | Rendering helpers for script-specific input or display |
+The game owns the opportunity and consequence. The provider owns its analysed forms and slots. A course owns stable senses, skills, context groups and prerequisites. A reviewed binding connects the three for a particular variant. Both `item=agua` and `drink=agua` can identify *water*. For writing credit also require the player’s own accepted expression and reliable evidence that they supplied it. A slot filled from a default cannot do this.
+
+Keep a small binding table keyed to the existing prompt, step, phrase, answer and line IDs. Resolve these links against the loaded bundle. Reuse the [existing layout abstraction](../nlp/adr/0013-bundle-source-and-layout.md) and [content plan](../game/content-layers-plan.md). Test fixtures need no physical reorganisation of game content. The game can map a local station action to a language-neutral meaning before binding it to a course.
 
 **Stable meanings live above language.** The simulation can refer to `action.cut` and `item.board`. The Spanish pack can map that situation to multiple expressions. A target-language unit can also have several senses. Use many-to-many links and explicit sense IDs. Avoid using an English word, a translated display string or a recogniser token as the database key.
 
-**Use data before code.** A reviewed text-and-choice pack can support reading and bounded comprehension with no speech analyser. Add a compiled provider only when the pack requires a capability that the existing NLP layer cannot provide. The shared engine must never split text on spaces, remove accents, infer gender, append a plural suffix or assume that one word equals one learning unit.
+**Use data before code.** A reviewed text-and-choice pack can support reading and bounded comprehension with no speech analyser. Add a compiled provider only when the pack requires a capability that the existing NLP layer cannot provide. The learning library must never split text on spaces, remove accents, infer gender, append a plural suffix or assume that one word equals one learning unit.
 
 ### Concrete portability test
 
@@ -170,9 +189,11 @@ The host resolves compatible versions and passes plain descriptors into the core
 
 The Japanese line is a design fixture for testing the boundary, pending linguistic review. Shipping a second language still requires authored and reviewed material, appropriate fonts and input, voice assets and compatible recognition models for speech. A translation file alone cannot deliver those capabilities.
 
+**Test two boundaries separately.** A choice fixture with Japanese text checks that learning handles opaque units without whitespace or Spanish rules. It says nothing about Japanese NLP. The [toy pack tests](../../tests/Vocaterra.Nlp.Fuzzing.Tests/Languages/Xx) cover the provider interface. Before supporting new free text, test real segmentation, morphology and the assumptions about clitics and other constructions in [IAnalysisRules](../../src/Vocaterra.Nlp/Language/Analysis/IAnalysisRules.cs). In Vocaterra isolate Spanish registration, accent folding, conjugation display, model selection and [station action names](../../content/game-v1/game/procedures/pan.json) behind course-specific mappings.
+
 ### Pack lifecycle
 
-1. Resolve the selected course, delivery locale and help locale. Bind a versioned pack and declared capabilities for this session.
+1. Resolve the selected course, provider language, delivery, interface and help locales. Bind a versioned pack and declared capabilities for this session.
 2. Validate unique IDs, compatible schema, references, intent invariants, cue annotations, help resources and required fallback paths. Reject a broken variant before it can be selected.
 3. Intersect declared features with the host's available devices, installed models and player settings. A pack cannot grant a capability the host lacks.
 4. Prefer an eligible same-language variant. If audio is unavailable, offer a reviewed reading route where the game permits it. If no compatible target content exists, return a specific unavailable reason. Never silently deliver Spanish in a different course.
@@ -182,7 +203,7 @@ The Japanese line is a design fixture for testing the boundary, pending linguist
 
 ### Knowledge is multidimensional
 
-The primary key is **learner profile × target course × learning unit × skill**. A context such as cooking supplies evidence about use. All contexts update the same vocabulary record. Track only combinations encountered by the player.
+The primary key is **profile generation × course × learning unit × skill**. Contexts update the same unit record. Count transfer by course-defined groups such as cooking and workshop. Two NPCs in the same shop can share a context. Track only combinations encountered by the player.
 
 | Unit | Example | What the distinction protects |
 |---|---|---|
@@ -217,53 +238,71 @@ For each skill record keep attempt counts by result, last observed time, last in
 
 Keep the recogniser's final observed form and the canonical unit link separate. For *Ayer corté madera*, the journal can show *corté* under *cortar* and link the past-tense example. Preserve accent marks and the submitted form. Only the pack may decide whether alternatives are equivalent.
 
+Keep observed, normalised and corrected forms distinct. In the reviewed build *Ayer compre pan* could produce a journal word *compré*, and *tres* could become `3`. A corrected reading cannot establish spelling. Only use spans with their declared text representation. Store the submitted form, if permitted, with the host example. Count a multiword expression such as *por favor* once per occurrence even when several tokens point to it.
+
 If the adapter can resolve a word but cannot reliably classify the tense, credit the lexical sense alone. If it cannot resolve the sense, preserve an unclassified occurrence for the journal where allowed. Never turn an ambiguous transcript automatically into a new curriculum item. Distinguish “recognised in speech”, “repeated with help” and “used independently” in every count shown to the player.
 
 ## 5. From NLP and actions to evidence
 
 ### Adapter mapping
 
-Start at the existing evaluated result. Do not re-run recognition or reimplement the core's decision logic. The adapter should consume the strongest public output actually available. This table is an integration checklist, subject to verification against the code.
+Use the result the active route selected. [TextGrader](../../src/Vocaterra.Nlp/Content/TextGrader.cs) disables embeddings, while the [game’s typed evaluator](../../src/Vocaterra.Game.Core/Language/Speech/TypedUtteranceEvaluator.cs) can use surface similarity. In the café fixture *Quiero pan* could get an inferred drink intent with no drink slot and `Communicated=false`. Save the provider mode and keep that claim unresolved. Never regrade with different settings to fill in missing fields.
 
-| Input, where exposed | Bridge or host interpretation | If unavailable |
+| Final signal | Permitted use | Limit |
 |---|---|---|
-| Final transcript, locale and recognition quality | Observed utterance and reliability for the capabilities actually supported | Preserve an attempt without lexical assessment. |
-| Resolved intent and semantic slots | Compare meaning with the authored interaction contract. | Preserve the existing game decision. Skip unsupported ability claims. |
-| Matched vocabulary, forms or aligned spans | Map to reviewed unit IDs and distinguish forms from meanings. | Use reviewed whole-response mappings for unambiguous cases. Leave unmatched features unassessed. |
-| Specific diagnostic | Record a targeted miss if reliable and genuinely tested. | Do not infer which word caused a wrong answer. |
-| Pronunciation alignment or score | Use only for a validated pronunciation target and locale. | Leave pronunciation unassessed. |
-| Decision and response feedback | Preserve current accept, clarify, retry and feedback behaviour. | Let the game use its existing fallback. |
-| Game action or selected response | Compare with plausible alternatives and cues shown. | Record exposure if nothing sufficiently distinguishes understanding. |
+| [UtteranceAnalysis](../../src/Vocaterra.Nlp/Pipeline/UtteranceAnalysis.cs) or selected [PipelineResult](../../src/Vocaterra.Nlp/Pipeline/PipelineResult.cs) | Bind accepted meaning, explicit slots, selected readings, actual variant, negation and resolution method. | A phrase ID, alias, inferred intent, host default count or grant cannot establish unobserved words. |
+| Reliable lexical or form match, note or diagnostic with a known span | Record a sense, form or isolated contrast separately. | A valid request with `noun.number` can demonstrate the noun while plural accuracy remains unresolved. |
+| Speech result | Preserve observed origin, transcript reference, provider, model, locale, recognition mode and uncertainty. | A free decode discounted like typing is still speech. A single-best result or mean confidence cannot establish a sound or inflection. |
+| Game action or selected response | Use actual alternatives, highlights, text, audio and assistance to test a specific contrast. | Following a marker, pressing a full-sentence button or using a shortcut supplies no production evidence. |
 
-An adapter can report **reliable**, **uncertain** or **unavailable** separately for meaning and each target. A clear purchase intent may coexist with an uncertain inflection. Validate reliability policy for each provider, locale and input mode against reviewed examples. A universal speech-confidence cutoff would imply comparability that the design cannot guarantee.
+Assign reliability independently per target. Start with reviewed typed and choice bindings. Treat real speech as observation only until human-reviewed examples support a positive claim for that model, locale, mode and target. Disable negative speech scoring and pronunciation in the initial integration. The [current evaluator](../../src/Vocaterra.Game.Core/Language/Speech/SpokenUtteranceEvaluator.cs) provides no validated phoneme alignment. Synthetic speech fixtures exercise policy only.
+
+### One encounter, one close
+
+| Stage | Host responsibilities | Durable learning facts |
+|---|---|---|
+| Open | Pin profile generation, course, revisions, context, variant and original lesson step. Define possible tests, required contrasts and permitted sources. | Selection alone produces no evidence. |
+| Present | Confirm each rendered text, heard clip, model, alternative, translation, marker and feedback item. Record the actual language, channel and affected targets in sequence. | A hidden card, missing clip or queued playback earns no exposure. Record partial or unknown delivery conservatively. |
+| Submit | Assign a unique attempt ID and order. Freeze origin, presented alternatives, effective cues per target and the last delivery seen by this attempt before asynchronous work starts. | Later feedback cannot change this attempt. A revealed answer remains available as evidence of help on retries even after it disappears. |
+| Settle | Match the final result to the active request. Retain the language verdict, task verdict and consequence separately. Apply world effects once, with a duplicate guard **before** any effect. | No interim hypothesis, provisional completion, stale callback or rolled-back attempt can score. |
+| Close | Complete, abandon or close before a materially different fallback or course switch. Submit one immutable event. | Keep ordered presentations and attempts, including unresolved ones. A skipped prompt can retain exposure. A fallback cannot erase a prior reveal on a retry of the same task. |
+
+### Vocaterra collection points
+
+1. [PhraseSupport.Snapshot](../../src/Vocaterra.Game.Core/Language/Phrases/PhraseSupport.cs) records available support at submission. Add actual delivery facts from [DialoguePanel](../../src/Vocaterra.Game/UI/Dialogue/DialoguePanel.cs) and playback, including repair lines and expected answers shown before retries. `Scaffolded` alone cannot establish delivery or independence.
+2. [NpcService](../../src/Vocaterra.Game.Core/Npc/NpcService.cs) can complete an analysis twice while resolving world facts. [TurnWorker](../../src/Vocaterra.Game.Core/Session/TurnWorker.cs) can roll back cancellation. Capture candidate facts without persisting them. Converge synchronous `Say` and worker `Apply` in [GuideSession](../../src/Vocaterra.Game.Core/Session/GuideSession.Turns.cs) after settlement. For normal dialogue retain the result of [AfterTurn](../../src/Vocaterra.Game.Core/Session/GuideSession.AfterTurn.cs), including `AnswerAccepted` and any progression despite a failed answer.
+3. [LessonCheck](../../src/Vocaterra.Game.Core/Language/Lessons/LessonCheck.cs) recaps use `ApplyCheckAnswer` separately from NPC conversation. Bind the actual accepted variant and help explicitly. Do not trigger trade, NPC progression or another phrase award. [Phrase practice](../../src/Vocaterra.Game.Core/Session/GuideSession.Practice.cs) also needs its own assistance flag. Identical journal rows can conceal different help.
+4. For diary entries separate language from truth about the world. Keep assessment-only checks out of training. For [station actions](../../src/Vocaterra.Game.Core/Activities/StationPanel.cs) capture delivered instruction, alternatives and highlights before the action. Exclude automatic crafting, mic tests, test WAVs, scripted diagnostics and synthetic voices from live profiles.
 
 ### Resolving a target
 
 The smallest unit of assessment is one target and one skill in one encounter. An encounter is one opportunity with a stable prompt and its retries, including any hints. A new instructional step can open another encounter. A replay cannot.
 
-1. Check profile, course, content revision, encounter and final attempt identity. Reject duplicates and callbacks for a closed or mismatched turn.
-2. Identify what the interaction could actually test. Did the player have a choice? Was the word itself required? Was the correct item highlighted? Is the relevant audio or text known to have been presented?
-3. Combine the pack's cue annotations with the help actually shown **before** the response. A hint opened afterwards cannot retroactively make an earlier answer assisted.
-4. Require reliable evidence for a positive or negative assessment. An uncertain output, invalid microphone input, skip, timeout or unsupported alternative yields no scored result.
-5. Record the observed evidence and its reason. Resolve one progression result per target and skill at encounter close.
+1. Validate the event and ordered attempts. Reject mismatched versions, impossible origins and references to closed encounters. Deduplicate whole attempts before grouping by unit and skill. One attempt can support several different targets.
+2. Require an applicable opportunity and reliable evidence. Production needs the player’s own expression. A reviewed positive match can be incidental. If a valid alternative omits the preferred word, leave that word unassessed. Conflicting claims about one target in an attempt are inconclusive.
+3. For reading or listening require a delivered channel and an isolated, meaningful contrast. Matching subtitles or a highlighted correct item can make the channel or contrast unknowable. Record actual exposures and the task result, leaving the ambiguous skill unassessed.
+4. Combine the prompt’s inherent cues with all relevant aids delivered by submission. An answer-revealing partial or full cue makes a valid response supported. If help is unknown and no confirmed cue already establishes support, return inconclusive. Only a reliable contradiction of a required, isolated, uncued target qualifies as a clear miss.
+5. Preserve every attempt for the retained history. At close, project one progression result per target and skill. Exposure can coexist with a scored result.
 
 | Result | Meaning | Effect |
 |---|---|---|
 | Exposure | Player saw or heard the material | Presentation history only |
 | Supported success | Completed the target with a model answer, translation or relevant cue | Assisted history and an invitation to try independently |
 | Independent success | Valid, reliable use or comprehension without answer-revealing assistance | Advance the relevant skill under section 6 rules |
-| Clear miss | A reliable response directly contradicts a target that the encounter actually isolated | Bring forward review of that target |
+| Clear miss | Reliable contradiction of a required, isolated, uncued target | Update difficulty and apply the daily interval rule |
 | Inconclusive | Ambiguity, technical failure, valid bypass or no measurable response | No change to proficiency or review step |
 
 **Retry policy.** For progression use the first conclusive result for each target and skill. A clear miss followed by a successful prompted retry records both attempts in history and one miss for scheduling. An uncertain attempt followed by a reliable unaided answer can count as independent. A revealed answer remains a cue for the rest of that encounter. Repeating a response after seeing the solution cannot erase the earlier evidence.
 
 **Negative evidence deserves particular caution.** Selecting one apple instead of two after a number-only contrast can support a quantity miss. Choosing the wrong basket when colour, object and quantity all differ cannot identify three forgotten words. A player may intentionally walk away, choose another recipe or answer with a synonym. These are poor grounds for a penalty.
 
-### Examples that should survive review
+### Examples for reviewed bindings
+
+The production examples assume a provider validated for the specific claim. Use synthetic evidence for speech in the first trial.
 
 | Observation | Credit | Withhold |
 |---|---|---|
-| Player reads *Bate los huevos* aloud from the recipe. | Exposure and supported speech if recognised | Independent recall of *batir* |
+| Player reads *Bate los huevos* aloud from the recipe. | Exposure and supported speech with a reliable match | Independent recall of *batir* |
 | Player hears *Dame la cuchara* and chooses the spoon among fork, spoon and knife with no visual hints. | Listening evidence for the spoon contrast | Spoken recall or full command grammar |
 | Player says *Quiero dos manzana* and the merchant correctly resolves two apples. | Request ability, quantity and lexical meaning where reliably identified | Plural accuracy. Record a miss only with a reliable, targeted form assessment. |
 | Player says a valid synonym for *cortar*. | Intended action and any observed alternative | A miss on the unused preferred verb |
@@ -276,11 +315,12 @@ The following is a deliberately inspectable starting policy for playtests. Its n
 
 ### Which clock to use
 
-The reusable core accepts an ordered integer practice index. The host chooses its clock policy. The following calendar convention is a Vocaterra default. A different host may use lesson sessions without changing the learner model. Never mix clock policies in the same profile without a migration.
+The learning library accepts an ordered integer practice index. The host injects its clock and uses fixed dates in tests. For Vocaterra use a local calendar date per save and course. In-game sleep, sitting changes, stored simulation time and logins never age the profile. Other games may choose a session clock. Changing clock policy requires a migration.
 
-A **practice day** advances once on the first eligible learning interaction on a later local calendar date for the active profile. Count at most one step per date, even across restarts or multiple worlds using the same profile. A new date after a month away advances one step. In-game sleep, accelerated seasons, changing the UI language and repeated logins cannot age the profile. Persist the assigned index on each event and use it during replay.
-
-For v1, define an eligible interaction as a presented learning encounter with an attempted response or an assessed game action. Passive ambience, microphone tests and automated crafting do not advance the clock. Before selection, use a provisional next index for a later date. Commit it only with a qualifying encounter. A clock moving backwards cannot reduce or advance the stored date. Offer an optional warm-up after a long absence without applying mass demotions.
+1. Start at index 0 with no qualifying date. Before selecting an activity, preview the next index if the local date exceeds the last qualifying date or there is no recorded date. Selection never advances the clock.
+2. Assign the encounter the date **at submission of its first qualifying response** once that attempt settles. A presented exercise with a genuine attempt, even if the linguistic evidence is inconclusive, or an assessed player action qualifies. Exclude technical failures, cancelled attempts, passive exposure, diagnostics and automatic crafting.
+3. If the date is later, or this is the first response, advance by exactly one and save that date. An equal or earlier date reuses the stored index without changing the date. A month away advances just one practice day. A warm-up on return is optional.
+4. Serialise encounters per profile. Pin the assigned index for all retries, including after midnight or save/load. An encounter opened before midnight with its first qualifying submission afterwards uses the later date. A delivery-only close has a null practice day. Replay uses the stored assignments.
 
 ### Demonstrated attainment and readiness
 
@@ -298,32 +338,52 @@ Use the highest achieved description. For inherently context-specific units the 
 
 ### Deterministic review rule
 
-Use review intervals of **1, 3, 7, 14 and 30 practice days**. A step of `-1` means independent scheduling has not started. Keep the history of all resolved attempts, but take at most one progression decision per unit, skill and practice day. In v1 the first conclusive encounter that day wins. An inconclusive encounter consumes no opportunity. A later independent success still appears in history and contributes to breadth and attainment.
+Use policy `practice-days-v2` for the trial. The draft’s first-result-per-day rule could block recovery indefinitely. Keep three decisions separate.
 
-```text
-applyDailyResult(state, result, day):
-    if result is exposure or inconclusive: return
-    if state.lastPolicyDay == day: return
-    state.lastPolicyDay = day
+- **History** retains the first conclusive result per target and skill in each encounter, alongside all observed attempts. Update attainment, counts and breadth for every such result, including later encounters that day.
+- **Recent difficulty** counts consecutive clear misses across distinct encounters, even within a day. Ignore assistance and uncertainty. Any independent success in a new encounter clears the streak. A retry within the same encounter cannot replace its first conclusive result.
+- **Intervals** start at step `-1`, with no due date. A supported success can initialise a missing due date. Only the first independent success or clear miss of the day consumes the interval decision. An early success consumes it without extending the interval. Intervals are **1, 3, 7, 14 and 30 practice days**.
 
-    if result is independent:
-        if state.step == -1 or day >= state.dueDay:
-            state.step = min(state.step + 1, 4)
-            state.dueDay = day + intervals[state.step]
-        state.missStreak = 0
+```python
+def apply_result(state, result, day):
+    intervals = (1, 3, 7, 14, 30)
+    if result in ("exposure", "inconclusive"):
+        return
+    assert day is not None and day >= 1
+    if result == "supported":
+        if state.due_day is None:
+            state.due_day = day + 1
+        return
 
-    if result is supported:
-        if state.dueDay is unset: state.dueDay = day + 1
+    assert result in ("independent", "clearMiss")
+    state.miss_streak = 0 if result == "independent" else state.miss_streak + 1
+    if state.last_interval_day == day:
+        return
+    state.last_interval_day = day
 
-    if result is clearMiss:
+    if result == "clearMiss":
         state.step = max(-1, state.step - 1)
-        state.dueDay = day + 1
-        state.missStreak += 1
+        state.due_day = day + 1
+    elif state.step == -1 or day >= state.due_day:
+        state.step = min(state.step + 1, len(intervals) - 1)
+        state.due_day = day + intervals[state.step]
 ```
 
-Apply attainment history updates **before** this policy. A supported reply never resets an existing due date. An early independent use can clear recent difficulty but cannot repeatedly push a due date forward. After two consecutive clear misses, mark “needs support” until independent success and offer an easier route. Supported or inconclusive replies do not increase the streak. If no due day exists, mark readiness unassessed. Otherwise compare it with today's index, unless the support flag takes precedence.
+Apply the function to the resolved result after updating history. A streak of two or more takes precedence and means **needs support**. Otherwise a missing due date means **unassessed**, a date at or before today means **due**, and a later date means **current**. These labels describe review timing. Supported-only history still cannot demonstrate independence.
 
-The one-decision rule is intentionally conservative. A prompted warm-up can prevent later success from affecting that day's interval. Log how often this happens. If it systematically delays learners, test a policy that promotes a later genuinely independent response in a different encounter. Keep that experiment separate from v1.
+### Regression case for recovery
+
+Each warm-up below is followed by a separate, genuinely uncued task. If the answer is still cued, classify the later response as supported.
+
+| Day | Encounters in order | Step | Due | Miss streak | Readiness |
+|---:|---|---:|---:|---:|---|
+| 1 | Clear miss | −1 | 2 | 1 | Current |
+| 2 | Clear miss | −1 | 3 | 2 | Needs support |
+| 3 | Supported, then independent in A | 0 | 4 | 0 | Current |
+| 4 | Supported, then independent in B | 1 | 7 | 0 | Current |
+| 5 | Supported, then independent in A | 1 | 7 | 0 | Current |
+
+The unit is now established. Under the original policy it would still be at step −1, due on day 3, with two misses despite three subsequent independent successes.
 
 ### Worked trace for spoken production of *cortar*
 
@@ -338,7 +398,7 @@ The one-decision rule is intentionally conservative. A prompted warm-up can prev
 | 14 | Clear error on a tightly constrained verb task | 1 | 15 | Established, review brought forward |
 | 15 | Recalls the verb correctly without help | 2 | 22 | Established and current |
 
-Day 4 assumes another activity already qualified that date. Quick-cook alone does not advance the clock. All rows refer to spoken production. Listening, reading and related forms have independent histories.
+This is a synthetic policy test with reliable speech signals supplied explicitly, including the day 14 miss. Day 4 and the omitted practice days assume other activities qualified those dates. Quick-cook alone does not advance the clock. All rows refer to spoken production. Listening, reading and related forms have independent histories.
 
 ### Estimating the player's level
 
@@ -350,7 +410,9 @@ Build a profile by **ability × skill × curriculum band**. The pack lists the r
 - **Demonstrated** counts targets with at least one independent success.
 - **Ready** counts demonstrated targets with current readiness.
 
-For example, if a shopping band has ten spoken targets, eight assessed, six demonstrated and four current, show “6 of 10 used independently · 2 ready for review · 2 still untested”. The two assessed without success remain visible as practice candidates. No unknown item is silently counted as failed.
+For ten spoken shopping targets with eight assessed, six demonstrated and four current, show four disjoint groups. **4 current · 2 demonstrated and due or needing help · 2 assessed without independent success · 2 without an independent assessment.** The last group includes supported-only practice. It counts as neither a failure nor a demonstration.
+
+Count each target once and take the union of independent practice days across the set. Store the versioned membership and enough distinct-day information to reproduce the gate after compaction. A directly assessed request and a summary computed over its component skills are separate measures. Never add the summary back into its denominator.
 
 A first selection heuristic allows the next **content band** when at least 80% of required targets have been independently demonstrated across the set, on at least three distinct practice days in total. Use the highest contiguous qualifying band for that ability and skill. For small sets use the ceiling of the count threshold. An empty set yields insufficient evidence. Offer local extra help for weak targets instead of repeatedly changing the whole band. Never average reading and speech into a single gate or claim a certified CEFR level.
 
@@ -363,20 +425,20 @@ A first selection heuristic allows the next **content band** when at least 80% o
 1. The game supplies an intent, exact slots, outcome reference, allowed modalities, context and whether an extra exchange is acceptable.
 2. The catalogue filters candidates by course, locale, resources, prerequisites and gameplay equivalence. Reject mismatched quantities, new time limits, changed destinations and unsupported reply modes.
 3. Use the player's chosen help settings and the local ability profile to limit difficulty. For ordinary beginner turns, prefer one new target at most. If the required line has more, supply help and avoid adding a separate challenge.
-4. The scheduler ranks only targets the remaining variants can actually elicit. Hearing a line containing *cortar* cannot satisfy an overdue spoken-recall goal.
-5. Choose the strongest matching candidate, then the least recently presented variant, then stable ordinal ID. A variant receives the score of its best eligible target only. Long lines cannot win by carrying more tags.
+4. Build candidates by variant, target, skill, context, elicitation and guaranteed cue. Exclude unsupported sources, missing assets and variants that cannot test the intended skill. Hearing *cortar* alone cannot elicit speech. A guaranteed model can support speaking practice but cannot satisfy an unaided recall need.
+5. The scheduler returns eligible needs in deterministic order. The Director uses each variant’s highest-ranked target only. Among ties, prefer unseen variants, then the least recently presented, then ordinal variant ID. Long lines gain no advantage from extra tags.
 6. Present the selection and record a trace. If no practice fits, use the normal reviewed variant with the appropriate assistance.
 
 ### First scheduling policy
 
-Use the following ordered categories. Within each category rank by oldest due day, then fewest independent contexts, then stable unit ID. Treat an absent due day as later than any scheduled day.
+Use the following ordered categories. For each candidate apply the first compatible category. For each target keep only the variants in its highest compatible category. Within a category sort by oldest due day (missing last), fewest independent contexts, then ordinal unit ID and ordinal skill name. Return one need per eligible target with the matching variant IDs in ordinal order. Resolve final presentation ties in the Director. Reject conflicting duplicate IDs. Input enumeration order cannot break a tie.
 
 | Priority | Situation | Director response |
 |---|---|---|
-| 1 | Needs support | Offer a model, a simpler clue or a meaningful choice. |
+| 1 | Needs support | Offer a simpler attempt with help available. Respect required assistance and allow a model on demand. |
 | 2 | Due and independent | Elicit recall without giving away the target. |
-| 3 | Due with only supported success or a previous miss | Offer a short attempt with help available. |
-| 4 | Independent in just one setting | Try a different setting when the activity allows. |
+| 3 | Due without independent success | Offer a short attempt with help available. |
+| 4 | Independent in just one setting, new context available | Require a distinct applicable context group. |
 | 5 | New curriculum target with prerequisites met | Introduce it through a natural interaction. |
 | Default | No suitable candidate | Continue normal play. |
 
@@ -386,14 +448,14 @@ Use priorities to choose among compatible candidates. A due verb in a private pr
 
 - Start unfamiliar structures with fuller hints. After independent success offer a lighter prompt. After establishment default to the natural variant with help on demand. A player-selected minimum level of support always wins.
 - Use one planned focus target per turn. Additional verified language may be recorded incidentally. Do not interrupt routine movement, harvesting, repeated block placement or danger.
-- As a starting budget, allow at most one optional extra exchange per five completed ordinary interactions. Start with no budget, cap it at one, and consume it only on presentation. Adapting an existing line costs no additional turn.
-- Avoid proactively targeting the same unit and skill during the next three completed encounters. Player-requested practice and an immediate clarification are exempt. Respect a dismissal for the rest of the session.
+- Start at zero. Each completed ordinary interaction, including all its retries as one, adds one up to five. At five allow one optional extra exchange. Reset to zero only when it is presented. Cancellation before delivery preserves the budget. An extra exchange cannot replenish itself. Adapting an existing line costs nothing.
+- Suppress proactive selection of the same unit and skill for the next three completed encounters after presentation. Immediate clarification and player-requested practice are exempt. Persist the budget, recent targets and variant order. A dismissal suppresses that target for the rest of the play session, ending on return to the title screen or exit. Reloading during the same session cannot clear it.
 - If no microphone is available, switch to an allowed reading or selection route and credit only what it demonstrates. For a deliberately speech-specific lesson, offer retry or defer and keep the spoken goal pending.
 - If the model, pack or scheduler fails, return the game's approved default interaction where available. Preserve the quest or recipe state and log an actionable reason.
 
 ### Decision trace example
 
-> Workshop, turn 42. The player has independently understood *cortar* but spoken it only with help. Spoken recall is due. Three variants passed gameplay checks. One included the answer and one required an unavailable voice clip. The Director chose “¿Qué tienes que hacer con las tablas?” with a hint available. The player said “Tengo que cortar las tablas.” The adapter identified the verb reliably. The journal recorded independent speech for the verb and cued use of the obligation frame.
+> Synthetic workshop, turn 42. The player spoke *cortar* independently in the kitchen on day 2. Spoken recall is due. Three variants passed gameplay checks. One included the answer and one required an unavailable voice clip. The Director chose “¿Qué tienes que hacer con las tablas?” with a hint available. The player said “Tengo que cortar las tablas.” The adapter identified the verb reliably. The journal recorded independent speech for the verb and cued use of the obligation frame.
 
 A developer should be able to inspect the candidate IDs, exclusion reasons, current policy and content revisions, winning target, cues and resulting evidence without opening raw audio.
 
@@ -403,6 +465,7 @@ A developer should be able to inspect the candidate IDs, exclusion reasons, curr
 
 | Host activity | What the player wants | Opportunity supplied by the host | Guard against false evidence |
 |---|---|---|---|
+| Bread station | Bake bread | Follow an instruction involving water or use the earned shortcut | A highlighted action cannot establish listening. Automatic baking supplies no language evidence. |
 | Cooking | Make an omelette | Hear the recipe, explain the next step, use a quick recipe or choose guided practice | Reading the full step counts as assisted. Quick production gives no language credit. |
 | Blacksmithing | Complete a tool order | Confirm the metal, quantity or deadline with a customer | A successful hammering minigame says nothing about grammar. |
 | Farming | Prepare before rain | Interpret a time condition or explain a plan for tomorrow | Repeated watering does not multiply recall credit. |
@@ -413,7 +476,7 @@ A developer should be able to inspect the candidate IDs, exclusion reasons, curr
 
 ### Recipe mastery and the seven-day proposal
 
-Keep `RecipeProgress` in the game. It owns discovery, successful preparations, unlocked shortcuts and workshop requirements. A host-authored recipe links steps to course units, for example `beat_eggs → es.lex.batir.beat`. On opening the recipe, ask the scheduler for relevant due targets. A review should be possible without consuming ingredients twice.
+Start with the existing [bread procedure](../../content/game-v1/game/procedures/pan.json). Keep discovery, successful preparations and shortcuts in Vocaterra’s `ProcedureProgress`. [StationScreen](../../src/Vocaterra.Game.Core/Activities/StationScreen.cs) already supports a guided offer and [BakeMastered](../../src/Vocaterra.Game.Core/Session/GuideSession.Activities.cs) permits quick crafting. Reuse both. The omelette and other professions are future examples. A host-authored recipe links steps to course units, for example `beat_eggs → es.lex.batir.beat`. On opening the recipe, ask the scheduler for relevant due targets. A review should be possible without consuming ingredients twice.
 
 | Situation | Default behaviour |
 |---|---|
@@ -431,129 +494,171 @@ Keep `RecipeProgress` in the game. It owns discovery, successful preparations, u
 
 **An audio-only detective game.** A witness gives directions. The player reports a location aloud. A different host-specific Director chooses the next witness. The NLP bridge supplies semantic results and target matches while the learning library tracks listening and production independently. No component in either core needs to understand suspects or case progression.
 
-**Architectural test.** Reuse the same assemblies and Spanish course in both games. Feed equivalent normalised observations with the same time, policy and baseline state. Expect the same learning result. Different presentation, different goals and different save implementations are legitimate host differences. Sharing a library does not automatically share player data.
+**Architectural test.** Replay the same events to verify the reducer. Also run the full typed path from raw input in Vocaterra and the café, then run two scripts in one choice client. Compare the shared target results under equivalent conditions. Different modalities, cues and contexts should change the corresponding evidence.
 
 ## 9. Implementation contracts and content
 
 ### Proposed .NET surface
 
-The following is a small illustrative API for `GlossaKit.Learning`. Concrete storage types, pack loaders and adapters remain outside it. Keep the public dependency surface to .NET types and types owned by this library. In production, validate input and take immutable copies at boundaries.
+These are proposed public contracts. Build the model with an immutable course descriptor, approved bindings and policy. Construct a snapshot for one profile generation and course. Use only framework and learning types across this boundary. Storage, provider objects, raw text, NPCs and file access stay outside it.
 
 ```csharp
+using System;
 using System.Collections.Generic;
 
 namespace GlossaKit.Learning;
 
 public enum Skill { Listening, Reading, Speaking, Writing, Pronunciation }
-public enum Signal { Presented, Demonstrated, Contradicted, Unresolved }
+public enum Origin { Typed, Speech, Choice, Button, Action }
+public enum Channel { Text, Audio, Visual }
+public enum Signal { Demonstrated, Contradicted, Unresolved }
 public enum Reliability { Reliable, Uncertain, Unavailable }
 public enum Cue { None, Partial, AnswerShown, Unknown }
+public enum Decision { Accepted, Rejected, Unknown, Inapplicable }
+public enum Effect { Applied, Denied, AdvancedWithHelp, None }
+public enum CloseReason { Completed, Abandoned, Fallback, CourseSwitch }
+public enum Elicitation { Recall, Guided, Contrast }
 
 public sealed record Target(string UnitId, Skill Skill);
+public sealed record Revisions(
+    string Schema, string Course, string Policy, string Clock,
+    string Content, string Binding, string? Provider);
 
+public sealed record Opportunity(
+    Target Target, bool Required, IReadOnlyList<Origin> AllowedOrigins);
+public sealed record Aid(Target Target, Cue Cue);
+public sealed record Presentation(
+    int Order, DateTimeOffset At, string ResourceId, Channel Channel,
+    string? Locale, IReadOnlyList<string> ExposedUnits, IReadOnlyList<Aid> Aids);
 public sealed record Observation(
-    string AttemptId, int Order, Target Target, Signal Signal,
-    Reliability Reliability, Cue Cue, bool IsolatedContrast,
-    string Source, string Reason);
+    Target Target, Signal Signal, Reliability Reliability, Cue EffectiveCue,
+    bool IsolatedContrast, int Occurrences, string Reason);
+public sealed record Attempt(
+    string AttemptId, int Order, DateTimeOffset SubmittedAt, Origin Origin,
+    string? ProviderMode, bool TechnicalFailure,
+    IReadOnlyList<string> AlternativeIds, string? SelectionId,
+    Decision Meaning, Decision Task, Effect Effect, string? ExampleId,
+    IReadOnlyList<Observation> Observations);
 
 public sealed record Encounter(
-    string EventId, string ProfileId, string CourseId,
-    string CourseVersion, string ContextId, int PracticeDay,
-    long Sequence, IReadOnlyList<Observation> Observations);
+    string EventId, long Sequence, string ProfileId, string GenerationId,
+    string CourseId, Revisions Revisions, string ContextId, string VariantId,
+    string DeliveryLocale, string HelpLocale, int? PracticeDay, CloseReason Close,
+    IReadOnlyList<Opportunity> Opportunities,
+    IReadOnlyList<Presentation> Presentations, IReadOnlyList<Attempt> Attempts);
 
 public sealed record SkillState(
-    int Step, int? DueDay, int? LastPolicyDay, int MissStreak,
+    string Attainment, string Readiness, int Step, int? DueDay,
+    int? LastIntervalDay, int MissStreak, int Exposures, int Occurrences,
+    int Attempts, int AssessedEncounters, int IntervalDecisions,
     int SupportedCount, int IndependentCount, int ClearMissCount,
-    int IndependentDays, IReadOnlyList<string> IndependentContexts);
-
+    int IndependentDays, IReadOnlyList<string> IndependentContexts,
+    DateTimeOffset? LastObserved, DateTimeOffset? LastIndependent,
+    int? LastAssessedDay, string? LastEventId, string? ExampleId);
+public sealed record Candidate(
+    string VariantId, Target Target, string ContextId,
+    Elicitation Elicitation, Cue PlannedCue);
 public sealed record PracticeNeed(
-    Target Target, int Priority, int? DueDay, string Reason);
+    Target Target, int Priority, int? DueDay, string Reason,
+    IReadOnlyList<string> VariantIds);
 
 public interface ILearnerModel<TSnapshot>
 {
     TSnapshot Apply(TSnapshot previous, Encounter encounter);
-    SkillState Inspect(TSnapshot snapshot, Target target);
+    SkillState Inspect(TSnapshot snapshot, Target target, int practiceDay);
 }
 
 public interface IPracticeScheduler<TSnapshot>
 {
     IReadOnlyList<PracticeNeed> Rank(
-        TSnapshot snapshot, int practiceDay,
-        IReadOnlyList<Target> eligibleTargets, string contextId);
+        TSnapshot snapshot, int practiceDay, IReadOnlyList<Candidate> candidates);
 }
 ```
 
-The snapshot owns full histories or the counters and indices required to project them. `SkillState` is a read view. Construct the model with a validated course descriptor and versioned policy. Keep event ordering, time, policy and content explicit. No service locator, global active player or clock read inside the reducer.
+### Validation before projection
 
-**Normalisation contract.** `Presented` updates exposure only. A reliable `Demonstrated` result with no answer cue is independent if the assessment actually measures the target. A partial or complete answer cue yields supported success. An unknown cue cannot prove independence. A reliable `Contradicted` result requires an isolated, uncued contrast for a clear miss. Otherwise return inconclusive. A comprehension response with no isolated contrast cannot establish a specific word. An independently produced expression can be positive evidence even if other phrasings were possible.
-
-**The bridge is replaceable.** Its public implementation may accept concrete NLP output, a list of relevant course targets and pack-specific mappings. It emits observations without performing progression updates. Host code adds action evidence, presentation facts and actual cue state. Bindings must preserve attribution by attempt and target. Never supply a provider DTO, an NPC object or a callback into the world inside a learner snapshot.
+- Take immutable copies. Validate IDs, versions, allowed modes, skill applicability and sequence before applying the whole event. Fail atomically on invalid structure. An unavailable or ambiguous signal in a valid record is inconclusive for that target. Use reason codes only for explanations. Never infer a score from their text.
+- Use one event ID per encounter. Within it, deliveries and submissions share one strictly ordered timeline. A presentation records confirmed delivery only. Retain resource IDs for prompts, alternatives and feedback. Unverified aids require `unknown` wherever they might have helped. Exposure counts come from `ExposedUnits` by channel. Use timestamps for journal display and sequence for replay.
+- Pin the provider version for the encounter and record the actual mode per attempt. Never relabel a free decode as constrained. A technical failure carries no scored observations. A conclusive result requires an assigned practice day.
+- Resolve observations against opportunities and the pinned binding. Include any reviewed incidental target as optional. A choice or action can never prove speech or writing. Verify each effective cue against presentations earlier than that submission, including inherited reveals. Group by attempt, unit and skill, then apply section 5. Count a multiword occurrence once. Multiple observations in an attempt must not duplicate delivery, counts or effects.
+- `Inspect` returns a projection at the requested day. Track attempts, assessed encounters, independent days, interval decisions and occurrence counts separately. Keep channel-specific exposures and per-result history in the snapshot or its summary indices. Use explicit structural comparisons of ordered values in replay tests. C# record equality alone cannot compare list contents reliably.
+- The optional adapter produces observations from selected NLP facts. The host adds decisions, presentation and action evidence. A choice client constructs the same event without creating an NLP object. Neither client passes a callback into the learner.
 
 ### Host interaction contract
 
-One reviewed Spanish variant for the workshop might be represented as follows. The example uses the same verb in the kitchen and workshop, with the obligation frame cued by the question.
+An illustrative binding for the shopkeeper links to existing assets. This is proposed companion data. It does not change the current lesson schema. The same prompt can have other variants, including a choice fallback with a different skill.
 
 ```json
 {
-  "intentId": "workshop.confirm_next_action",
-  "contract": {
-    "action": "cut",
-    "object": "boards",
-    "outcomeId": "workshop.action_confirmed"
-  },
-  "variantId": "es.workshop.next_action.open.1",
-  "courseId": "es",
-  "locale": "es-ES",
-  "prompt": "¿Qué tienes que hacer con las tablas?",
-  "responseMode": "speaking",
+  "courseId": "es.foundation",
+  "variantId": "shop.water.typed",
+  "lessonId": "una-botella",
+  "stepId": "water",
+  "promptId": "shopkeeper.need",
+  "lineId": "shopkeeper.need.1",
+  "phraseId": "pedir-agua",
+  "origin": "typed",
+  "meaning": { "intent": "request_item", "slots": { "item": "agua" } },
   "targets": [
-    { "unitId": "es.lex.cortar.cut", "role": "opportunity", "cue": "none" },
-    { "unitId": "es.pattern.tener_que", "role": "opportunity", "cue": "partial" }
+    { "unitId": "es.lex.agua.water", "skill": "writing", "match": "explicit_water_sense", "promptCue": "none" },
+    { "unitId": "es.lex.necesitar.need", "skill": "writing", "match": "accepted_necesitar_form", "promptCue": "partial" }
   ],
-  "hints": [
-    { "id": "verb", "text": "cortar", "reveals": ["es.lex.cortar.cut"] }
-  ],
-  "fallbackVariantId": "es.workshop.next_action.choice.1"
+  "aids": [
+    { "lineId": "shopkeeper.help_ask.1", "reveals": ["es.lex.agua.water"] }
+  ]
 }
 ```
 
-The contract represents a conversational confirmation. It does not itself consume boards or apply cutting. A target marked `opportunity` is optional evidence. The game evaluates the accepted meaning independently. The authored fallback must implement the same outcome and annotate the different input mode.
+`explicit_water_sense` requires an explicit accepted expression for water. `accepted_necesitar_form` requires the corresponding analysed verb. The task requires a water request but neither particular lexical choice is mandatory. Check the actual accepted alternative and all delivered aids. The shopkeeper owns the transaction. The café substitutes its own slot and response mappings.
 
 ### Portable evidence record
 
-This example shows the normalised **response** portion of turn 42 after the bridge and host have merged their observations. The prompt and audio history can be linked by the same stable event ID. Use explicit enum strings and camel-case fields in serialised fixtures.
+This is the complete close event for the synthetic workshop example on day 3. Use camel-case properties and enum strings. The text question cues the obligation frame. The verb hint was available but never delivered. The provider and revision IDs here are illustrative.
 
 ```json
 {
-  "eventId": "profile-a.es.42",
-  "profileId": "profile-a",
-  "courseId": "es",
-  "courseVersion": "1.0",
-  "contextId": "workshop",
-  "practiceDay": 3,
-  "sequence": 42,
-  "observations": [
+  "eventId": "g1.42", "sequence": 42, "profileId": "profile-a", "generationId": "g1",
+  "courseId": "es.foundation",
+  "revisions": {
+    "schema": "1", "course": "1.0", "policy": "practice-days-v2",
+    "clock": "local-date-v1", "content": "fixture-1", "binding": "workshop-1",
+    "provider": "test-es-1"
+  },
+  "contextId": "workshop", "variantId": "workshop.next-action.open",
+  "deliveryLocale": "es-419", "helpLocale": "en", "practiceDay": 3, "close": "completed",
+  "opportunities": [
+    { "target": { "unitId": "es.lex.cortar.cut", "skill": "speaking" },
+      "required": false, "allowedOrigins": ["speech"] },
+    { "target": { "unitId": "es.pattern.tener_que", "skill": "speaking" },
+      "required": false, "allowedOrigins": ["speech"] }
+  ],
+  "presentations": [
     {
-      "attemptId": "42.1",
-      "order": 1,
-      "target": { "unitId": "es.lex.cortar.cut", "skill": "speaking" },
-      "signal": "demonstrated",
-      "reliability": "reliable",
-      "cue": "none",
-      "isolatedContrast": false,
-      "source": "speech",
-      "reason": "reviewed_lexical_match"
-    },
+      "order": 1, "at": "2026-12-03T10:00:00Z", "resourceId": "workshop.question.1",
+      "channel": "text", "locale": "es-419", "exposedUnits": ["es.pattern.tener_que"],
+      "aids": [
+        { "target": { "unitId": "es.pattern.tener_que", "skill": "speaking" }, "cue": "partial" }
+      ]
+    }
+  ],
+  "attempts": [
     {
-      "attemptId": "42.1",
-      "order": 2,
-      "target": { "unitId": "es.pattern.tener_que", "skill": "speaking" },
-      "signal": "demonstrated",
-      "reliability": "reliable",
-      "cue": "partial",
-      "isolatedContrast": false,
-      "source": "speech",
-      "reason": "frame_in_question"
+      "attemptId": "42.1", "order": 2, "submittedAt": "2026-12-03T10:00:09Z",
+      "origin": "speech", "providerMode": "reviewed-speech-fixture", "technicalFailure": false,
+      "alternativeIds": [], "selectionId": null,
+      "meaning": "accepted", "task": "accepted", "effect": "none", "exampleId": "entry-74",
+      "observations": [
+        {
+          "target": { "unitId": "es.lex.cortar.cut", "skill": "speaking" },
+          "signal": "demonstrated", "reliability": "reliable", "effectiveCue": "none",
+          "isolatedContrast": false, "occurrences": 1, "reason": "reviewed_lexical_match"
+        },
+        {
+          "target": { "unitId": "es.pattern.tener_que", "skill": "speaking" },
+          "signal": "demonstrated", "reliability": "reliable", "effectiveCue": "partial",
+          "isolatedContrast": false, "occurrences": 1, "reason": "frame_in_question"
+        }
+      ]
     }
   ]
 }
@@ -573,30 +678,32 @@ This example shows the normalised **response** portion of turn 42 after the brid
 
 ### Ownership and recovery
 
-The host owns files, accounts, clock assignment and persistence transactions. The learning library owns the definition of the portable snapshot, its projection rules and policy version. Start with a profile scoped to the current game save and course. Keep the profile ID separate from the world ID so a future import is possible.
+Use **one profile per save and course** in v1. Allocate a profile ID independently of the world seed and a new generation ID on reset. One host writes each profile. The host owns files and the clock. GlossaKit owns the snapshot format and projections. Validate the generation and course before content reconciliation. Reject incompatible schema, clock or policy versions without partially loading the learner.
 
-| Record | Required contents | Purpose |
-|---|---|---|
-| Profile header | Profile and course IDs, schema and policy versions, course revision, clock policy and last assigned day | Reject incompatible input and reproduce scheduling |
-| Encounter log | Immutable normalised observations, event ID, sequence, assigned practice day, provider and binding revisions, source metadata | Replay evidence and explain what changed |
-| Snapshot | Per-target estimates, independent-day indices, counts, due dates, revision and applied sequence | Fast load and selection |
-| Host interaction history | Presented variant, help timeline, attempt IDs, recognised forms where allowed, links to the existing journal | Explain cues and show the player's actual words |
-| Director state | Recent targets and variants, pacing budget, current encounter identity | Restore a consistent experience without repeating challenges |
+| Saved together | Required contents |
+|---|---|
+| World and host state | Inventory, task state, settled request IDs needed for deduplication, journal references, recent variants, pacing budget and cooldowns |
+| Profile header | Profile and generation, course ID and revision, schema, policy and clock revisions, last qualifying date and assigned index |
+| Checkpoint | Per-target summary, day and context indices for gates, checkpoint sequence and revisions |
+| Bounded event history | Ordered compact events after the checkpoint, their identities and payloads, last applied sequence and next event number |
+| Open encounter, if any | Pinned versions, timeline, assigned day, attempted responses, first conclusive results and aids already revealed |
 
-Use the existing game save mechanism where feasible. Store a learning event or pending-delivery record together with the resolved game interaction. Apply it once by a unique event ID and ordered sequence. Save the snapshot and applied sequence together. If storage cannot commit these in one operation, resume from the last good snapshot and replay the durable pending entries. Do not repeat purchases, rewards or world actions during learning replay.
+Use [SaveGame.Capture](../../src/Vocaterra.Game.Core/Save/SaveGame.cs) at a settled boundary. No worker may still be mutating the turn. A settled retry can remain open. Save its facts or explicitly close it before capture. [SaveFile.Write](../../src/Vocaterra.Game.Core/Save/SaveFile.cs) flushes a temporary file and replaces the save. Use the same replacement for world and learner. Recovery loads the old pair or the new pair. A crash before a save can lose recent play in both.
 
-A duplicate with the same ID and payload is a no-op. A conflicting payload for the same ID is a data error. Hold gaps for recovery. A late transcript cannot revise a closed interaction silently. If correction is required, persist an explicit correction reference and rebuild the affected projection.
+### Replay and compaction
 
-### Migration and privacy
+1. Derive one stable close ID from generation and sequence. Accept only the next sequence. Within the retained history, identical ID, sequence and canonical payload mean a no-op. Reject conflicting reuse, stop on gaps and reject callbacks from earlier generations or before the retained window. Keep host request deduplication separate from learner deduplication.
+2. Rebuild from the checkpoint through the last applied sequence exactly once. Verify the range and revision references. Apply only the learner projection. Never replay purchases, inventory, dialogue, rewards or Director choices.
+3. Bound recent history by a configured event limit. When exceeded, fold the oldest contiguous prefix into a new checkpoint and save it with the remaining events in one replacement. Keep aggregate counts and the indices needed to reproduce attainment and bands. Test at the limit and one beyond it.
+4. Keep complete evidence and old descriptors for regression fixtures. A bounded save cannot rescore from day one or correct arbitrary history. Rebuild a retained suffix only with a compatible checkpoint and explicit revision policy. Otherwise preserve the old estimate as historical and start a new projection.
 
-1. Import existing word sightings and listen counts as legacy exposure. Preserve them even where no stable target mapping exists. Import supported or independent evidence only when the old data proves the distinction.
-2. Map legacy entries through reviewed aliases. Make the import idempotent by source revision and stable row ID. Keep a pre-migration backup and compare totals before committing.
-3. Use explicit mappings for renamed IDs. For a split into multiple senses, retain the historical record as ambiguous unless evidence disambiguates it. Never copy full mastery into every new sense.
-4. Preserve the original projection version for reproducibility. Test revised scoring against a copy before migrating a save. Historical events without the needed signal remain unknown. Replay cannot reconstruct an inflection the adapter never recorded.
-5. Avoid storing raw audio in the learning log. Link to existing journal recordings only when enabled. Keep transcript and audio retention optional and separate from compact learning facts. Deleting a recording must not break the model.
-6. Support course reset, profile deletion and local export. Remove linked personal history on full deletion and prevent an old snapshot from repopulating it. Keep diagnostic traces free of raw utterances by default.
+### Compatibility and personal history
 
-**Cross-game transfer is optional.** Start with independent saves. A later explicit export can carry course and policy revisions, a compatible clock basis, provenance and portable unit histories. Import only confirmed equivalent course targets. Never import quest state, shortcuts or relationship levels. For v1, do not merge concurrent progress from two games. Reusing code and synchronising people’s progress are separate product decisions.
+- **Format and content are separate.** The reviewed game reads format 16 only. [SaveMigration](../../src/Vocaterra.Game.Core/Save/SaveMigration.cs) reconciles content within a readable format. Choose an explicit new save version for persisted learning. [D-game-44](../game/decisions.md#d-game-44-the-first-journey-and-village-life) allows prototype breaks. Legacy import is optional. Keep same-version round trips and changed-binding tests mandatory.
+- **Preserve known totals.** [LearnerRecord](../../src/Vocaterra.Game.Core/Language/Learner/LearnerRecord.cs) keeps 500 recent inputs alongside cumulative rows. The tail alone loses older uses. Adding it to the totals counts recent uses twice. If importing, back up first, deduplicate by source revision and row ID, and preserve ambiguous rows as legacy facts. Never infer independence from raw totals, per-agent probabilities or an absent assistance field. Use reviewed aliases for renames and retain ambiguity on sense splits.
+- **Keep personal examples revocable.** Portable records store opaque optional references. Keep raw audio, transcripts and player names out of them and out of default decision traces. [BookRecordings](../../src/Vocaterra.Game.Core/Language/Book/BookRecordings.cs) plays authored clips. Player recordings require separate opt-in storage. Deleting an example disables its UI link without changing the event or estimate.
+- **Separate reset from deletion.** Reset creates a new generation and invalidates pending callbacks. Full deletion must cover checkpoints, linked examples, dialogue pages, diary entries and transcript copies in [SessionLog](../../src/Vocaterra.Game/Diagnostics/SessionLog.cs) outside world folders. Define the scope for backups and exports before promising deletion.
+- **Defer shared profiles.** A player-wide store would need coordination across saves. Any later export requires explicit consent, provenance, compatible clocks and policies and reviewed target equivalence. Keep world state and game rewards local. V1 never merges concurrent profiles.
 
 ### What the player sees
 
@@ -604,7 +711,7 @@ The journal should answer three questions in plain language.
 
 | Player question | Example display |
 |---|---|
-| What have I said? | “You used *corté* yesterday. Hear your example.” Show audio only if available. |
+| What have I said? | “You used *corté* yesterday.” Link to the example if retained. Label authored audio as a model. |
 | What can I do? | “You have used *cortar* independently in the kitchen and workshop.” |
 | What would help next? | “Try explaining how to beat the eggs without the recipe. You last used *batir* with a hint.” |
 
@@ -614,13 +721,17 @@ Let players filter by situation, vocabulary, expressions, ability and modality. 
 
 ### Automated acceptance cases
 
+These tests are requirements for implementation. Speech cases use controlled provider fixtures unless explicitly testing a live provider.
+
 | ID | Test | Required result |
 |---|---|---|
-| A01 | Build the two cores independently and inspect transitive references. | Neither depends on the other, Vocaterra, MonoGame or host assets. Only the optional adapter needs both. |
-| A02 | Run a 2D text-choice fixture without speech binaries, models or microphone. | Reading evidence and scheduling work. Speaking remains unassessed. |
+| A01 | Build the cores independently. Build the Spanish pack from an external seed. | No dependency between cores, on game assemblies, MonoGame or bundled host assets. Only the bridge library references both cores. |
+| A02 | Run a text-choice fixture without speech binaries, models or microphone. | Reading evidence and scheduling work. Speaking remains unassessed. |
 | A03 | Run an NLP-only tool without learner storage. | Existing language analysis remains usable. |
 | A04 | Replay the same ordered observations with the same clock, course and policy in two hosts. | Equivalent snapshots and ordered practice needs. |
-| A05 | Load a second course with different script and unit mappings. | No learner code changes, whitespace assumptions or cross-course credit. |
+| A05 | Switch scripts and courses in one client, reusing a local ID. Change only the help locale. | No whitespace assumptions or credit across courses. Help changes preserve history. |
+| A06 | Submit both Spanish water requests as raw typed input in the café and Vocaterra. Control baseline, date, cues and context. | Equivalent shared targets despite different slots. Change a cue and only the affected result changes. Different verbs stay separate. |
+| A07 | Publish the choice client and inspect its files and dependency graph. | Learning and course data work without game, NLP, native recognition packages or models. |
 | E01 | Replay a prompt ten times, then read the answer aloud. | Exposure and supported speech only. |
 | E02 | Confirm the workshop turn in section 9. | Independent verb, cued construction, unchanged task semantics. |
 | E03 | Accept a valid synonym. | Goal succeeds. Preferred unused term receives no miss. |
@@ -628,15 +739,27 @@ Let players filter by situation, vocabulary, expressions, ability and modality. 
 | E05 | Give a wrong answer, reveal the solution and repeat correctly. | One clear miss if isolated, prompted retry retained, no unaided success. |
 | E06 | Deliver the correct item using a map marker or matching subtitles. | No unsupported audio-only credit. |
 | E07 | Record a recognised lexical sense with an uncertain form. | Word history updates without a conjugation claim. |
-| P01 | Replay the day-by-day example in section 6. | Final step 2 and due day 22 for spoken *cortar*. |
+| E08 | Open the card, then ask for two apples while water is in focus. | No production before input, no water production for apples and no bottle. |
+| E09 | Hide, queue, actually show or reveal a model after submission. Then retry. | Only confirmed presentations produce exposure. Late help affects retries alone. Unknown assistance never proves independence. |
+| E10 | Compare typed, button, spoken, recap, diary, station, cancelled worker and provisional paths. | Preserve origin and final task decision. No probe scores. Recaps grant no trades. Highlighted actions give no isolated listening credit. |
+| E11 | Enter *Ayer compre pan*, *tres* and *por favor*. | Preserve submitted forms where permitted, withhold corrected spelling credit and count the expression once. |
+| P01 | Replay the synthetic *cortar* trace in section 6. | Final step 2 and due day 22 for spoken *cortar*. |
 | P02 | Reopen a save several times, advance the game season, then return a month later. | One additional practice day on a qualifying later date. No mass demotions. |
 | P03 | Offer an overdue speaking target only through a listening line. | Scheduler cannot treat the line as spoken practice. |
 | P04 | Apply the same quantity and reward through every approved variant and fallback. | Exact same outcome. No duplicated inventory effects. |
 | P05 | Hold an overdue target while the player builds continuously. | No unsolicited interruption or block-placement penalty. |
-| S01 | Interrupt a save after durable event write and before snapshot commit. | Load recovers once with no repeated world effect. |
-| S02 | Import the same old journal twice. | Counts are unchanged on the second import. No invented recall. |
-| S03 | Switch course during a pending audio turn. | Late callbacks never update the new course. |
-| S04 | Remove recorded audio and rebuild from compact observations. | Equivalent learning state and no broken replay control. |
+| P06 | Replay two misses then supported warm-ups and separate independent successes on days 3–5. | Streak clears on day 3. Final step 1, due day 7 and established. Contrast a same-encounter retry. |
+| P07 | Permute tied variants and skills. Offer transfer in the same context only. | Same ordering and selection. No false transfer. |
+| P08 | Save after four ordinary interactions, finish one more, cancel before presenting, then deliver the extra. | Budget survives cancellation, spends once and observes the three-encounter cooldown. |
+| P09 | Cross midnight before submission and during retries. Roll the clock back and simulate a broken recording. | First eligible submission sets the date. No extra or negative advance. Technical failure alone assigns no day. |
+| P10 | Reuse practice dates across a band and split ten shopping targets as in section 6. | Count dates by union and show all four groups. Direct ability scores never add a duplicate target. |
+| S01 | Interrupt the save before and after replacing the world file. | Restore a consistent pair with no repeated world effect. |
+| S02 | If legacy import is enabled, import the same journal twice with more than 500 historical uses. | Preserve totals and ambiguity exactly once. No invented recall. |
+| S03 | Switch course during a pending audio turn or reset the profile. | Late callbacks never update the new course or generation. |
+| S04 | Remove an example, then perform a full deletion. | A revoked link cannot break replay. Deletion includes external transcript copies within the declared scope. |
+| S05 | Save after revealing a solution and resume the retry. | Preserve the initial miss, cue, task, practice day and world state. |
+| S06 | Compact and restore. Try a duplicate, conflicting payload, gap and stale event. | Same projection as full fixture replay. Only a verified duplicate is ignored. No world effects replay. |
+| S07 | Change a binding or split a sense. Attempt to load the wrong course. | Use only reviewed compatible mappings. Preserve ambiguous history. Reject the wrong course before migration. |
 
 Use ordinary unit tests for policy transitions, generated sequences for invariants, reviewed golden fixtures for adapter behaviour and host integration tests for world effects. Tests must run without live speech models except for a separate provider-specific suite. Validate against anonymised or purpose-recorded samples before enabling negative speech assessments.
 
@@ -650,30 +773,31 @@ Use ordinary unit tests for policy transitions, generated sequences for invarian
 | Is assessment trustworthy? | Human-reviewed sample of accepted, rejected and uncertain attempts by input mode | Accents or equipment consistently trigger false misses |
 | Is the game still enjoyable? | Voluntary conversations, continued play and brief player interviews | Players avoid NPCs, rush through voice prompts or abandon self-directed goals |
 
-Keep counts and denominators together. Exclude technical failures from language accuracy and report them separately. Compare the same targets and assistance levels. Early playtests should guide design changes, not be presented as proof of measured language proficiency.
+Keep counts and denominators together. Exclude technical failures from language accuracy and report them separately. Compare the same targets and assistance levels. Use early playtests to improve the design. They cannot establish measured language proficiency.
 
 ## 12. Delivery plan and open decisions
 
+Start with two independent portability checks. One compares real typed inputs in two hosts. The other exercises two scripts in a single client that has no NLP reference. Replaying a common event is an additional determinism test.
+
 | Phase | Deliverable | Exit condition |
 |---|---|---|
-| 0 · Boundary audit | Map current NLP output, content IDs, journal, Director and save schema to this design. | One recorded interaction annotated with available, missing and unreliable signals. Existing public APIs preserved. |
-| 1 · Portable core | Pure reducer, profile queries, explicit clock, policy, replay and small Spanish fixture. | Run a text-only host without NLP or game assemblies. Reproduce section 6. |
-| 2 · Optional bridge | Map current public NLP results using reviewed examples. Enable observation-only logging. | Distinguish supported from independent speech, alternative answers and uncertainty before adapting anything. |
-| 3 · Vocaterra integration | Connect a kitchen step, a carpenter conversation and a market request. Add journal views and reviewed fallbacks. | Cross-activity evidence updates the same target. Variant changes preserve gameplay. |
-| 4 · Adaptive selection | Turn on ranking, hint fading, optional refreshers and decision traces. | Playtest transfer, false assessments, pacing and shortcut policies. |
-| 5 · Portability check | Run the same core in a tiny 2D or console host and a different-script fixture. | No game-specific branch in either core. No language-specific branch in the learner model. |
+| 0 · Baseline | Preserve the [review](2026-12-20-glossakit-design-review.md) cases as repeatable fixtures for the shopkeeper and café. Pin input route, course, available signals and unknowns. | The old API still works. Tests distinguish a premature card update, an apple request, both water variants and an inferred intent without the required slot. |
+| 1 · Portable learning | Implement the reducer, policy, queries, save contract and choice client with a small Spanish course and a different-script fixture. | A01–A05 and A07 pass. Both section 6 traces reproduce. Save/load preserves the projection. No Spanish or game branches in Learning. |
+| 2 · Typed bridge | Add reviewed bindings. Run Vocaterra and the café from raw text with the same course in observation mode. | A06 and the evidence cases pass with synthetic speech where needed. Both clients explain credit from the actual response and cues. No existing hint, reward or lesson changes. |
+| 3 · Playable comparison | Connect the guide, shopkeeper and bread station. Test saves, retries and journal projections against the baseline with the bridge disabled. | Same inventory, agent state, lesson transitions and legacy journal counts. One bottle grant at most. An automatic bake cannot change language progress. |
+| 4 · One adaptive choice | Switch one optional review decision and its journal explanation together. Retain the approved fallback and a switch back to legacy selection. | No duplicate reviews. Reproduce ranking, cues, exclusions and resulting credit. Measure first unaided attempts after a delay and repeated targeting. |
+| 5 · Expansion | Validate speech by provider and mode. Plan the namespace migration as a separate compatibility change. | No speech requirement for ordinary progression. Public clients build independently and game saves retain their IDs. |
 
 ### First playable scope
 
-Begin with three recurring situations, a dozen shared lexical senses, two constructions and one communicative ability. Include an ambiguous outcome, an alternate response, a hint and a no-microphone path in every applicable scenario. Expand towards 50 lexical targets, ten constructions and five abilities only once the core distinguishes the evidence correctly.
+Use *agua*, *querer*, *necesitar* and a request ability. Start with the two lesson steps in section 2. Include an alternate answer, a hint, an ambiguous result and a no-microphone route. The [practice API](../../tests/Vocaterra.Game.Core.Tests/Language/Phrases/On02PracticeTests.cs) gives controlled comparisons. Keep playable practice in conversations as [ON02](../game/onboarding-plan.md#on02--one-way-to-practise) specifies. Extend to the [bread pilot](../../tests/Vocaterra.Game.Core.Tests/Activities/BreadPilotTests.cs) to check that hearing, reading and acting do not automatically award writing or speaking.
 
-**First demonstration.** A beginner reads *cortar* aloud while cooking. The carpenter later gives them an opportunity to supply it unaided. Back in the kitchen, the guide reduces help for *cortar* while retaining help for *batir*. Load the same normalised observations into a second host and inspect the same learner result. Neither host has to know how the other works.
+Keep the kitchen and carpenter trace as a regression fixture. Expand to a dozen shared senses, two constructions and more activities once the small course produces defensible evidence. More targets, a production second language and free speech each need their own reviewed fixtures.
 
 ### Decisions to keep open
 
-- Decide whether the shipping profile belongs to a save or a player across multiple worlds after testing the first host. Keep cross-game import explicit.
-- Verify which current NLP outputs support reliable lexical, grammatical and pronunciation claims. Ship fewer estimates if the provider cannot justify them.
-- Compare seven-day shortcut suspension with optional review before committing the mechanic across professions.
-- Revisit review intervals, learner bands and hint pacing using actual play data. Keep the initial values configurable rather than spreading constants through gameplay.
-
-The most important implementation milestone is a complete round trip across two activities and a second host. It establishes that learning travels with the player’s demonstrated ability while the rules of each game stay local.
+- Which additional languages need new analysis capabilities after real content trials?
+- Does the distribution cost of a typed NLP client justify splitting native providers?
+- Which model and mode combinations support positive speech evidence? What evidence would justify pronunciation or negative speech scoring?
+- Do delayed recall and player comfort justify changing the provisional intervals, curriculum thresholds or hint pacing?
+- Does optional guided review work better than temporarily suspending a shortcut? Keep earned shortcuts by default.
