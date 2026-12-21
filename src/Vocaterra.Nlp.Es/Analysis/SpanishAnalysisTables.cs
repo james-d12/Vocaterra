@@ -100,7 +100,7 @@ internal static class SpanishAnalysisTables
 
         // M69: more events, since ser with en and a place is checked too (la entrega es en la plaza, la visita es en el museo).
         "entrega", "visita", "excursión", "viaje", "sesión", "votación", "inauguración", "graduación", "verbena", "romería", "ensayo", "actuación", "taller",
-        "charla", "prueba", "subasta", "sorteo", "batalla", "pelea", "lucha", "accidente",
+        "charla", "prueba", "subasta", "sorteo", "batalla", "pelea", "lucha", "accidente", "entrenamiento", "despedida", "junta",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     // M69. Nouns of the adverbial phrases that en makes with a determiner (en el fondo, en la práctica, en la actualidad, en el caso de), which say how or when and not
@@ -198,6 +198,7 @@ internal static class SpanishAnalysisTables
     private static readonly FrozenSet<string> QuantityNouns = new[]
     {
         "mayoría", "minoría", "mitad", "resto", "parte", "grupo", "cantidad", "montón", "número", "totalidad", "serie", "conjunto", "docena", "par", "tercio",
+        "multitud", "millón",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     // M59. The words that may open the clause of a subject before its verb, besides the start of the utterance: the conjunctions and the question words that do not

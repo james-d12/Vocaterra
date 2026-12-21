@@ -1,5 +1,7 @@
 using Vocaterra.Nlp.Language.Analysis;
+using Vocaterra.Nlp.Language.Lexicon;
 using Vocaterra.Nlp.Language.Normalization;
+using Vocaterra.Nlp.Language.SlotGrammar;
 
 namespace Vocaterra.Nlp.Es.Tests.Analysis;
 
@@ -31,10 +33,25 @@ public class AmbiguousModalTests
     [InlineData("Quiero pescado con pan.")]
     [InlineData("Cuando quiero, como pan.")]
     [InlineData("Yo como pan.")]
+    [InlineData("cuando puedo como pan")]
+    [InlineData("si quieres como pescado")]
+    [InlineData("Quiero como fruta una manzana.")]
     public void GivenAnotherReading_WhenComoIsNotAModalComplement_ThenGiveNoCorrection(string sentence)
     {
         var bundle = GameBundleLocator.Bundle;
         var analyzer = new LinguisticAnalyzer(bundle.Lexicon, bundle.LanguageMorphology, bundle.Language, bundle.AnalysisRules);
         Assert.Empty(analyzer.Analyze(SpanishTextNormalizer.Normalize(sentence, NormalizationOptions.Analysis)).Errors);
+    }
+
+    [Fact]
+    public void GivenAnExplicitConjunction_WhenFoodFollowsComo_ThenPreserveTheGrammarBinding()
+    {
+        var bundle = GameBundleLocator.Bundle;
+        var analyzer = new LinguisticAnalyzer(bundle.Lexicon, bundle.LanguageMorphology, bundle.Language, bundle.AnalysisRules);
+        var text = SpanishTextNormalizer.Normalize("quiero como pescado", NormalizationOptions.Analysis);
+        var result = analyzer.Analyze(text, [SlotGrammar.Parse("[VERB:querer] [CONJ] [NOUN:item]")]);
+        Assert.NotNull(result.MatchedGrammarId);
+        Assert.Equal(LexiconSchema.Conjunction, result.Words![1].Reading?.Pos);
+        Assert.Empty(result.Errors);
     }
 }
