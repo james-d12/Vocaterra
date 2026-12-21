@@ -72,6 +72,13 @@ public sealed partial class MorphologyGenerator : IMorphology
         return LexiconNounForm(word, target) ?? (target == LexiconSchema.Plural ? PluralizeByRule(word) : word);
     }
 
+    /// <inheritdoc />
+    public string ChangeNounNumber(string form, string lemma, string number)
+    {
+        // Both hermano and hermana can be indexed under hermana. Keep the written form's gender.
+        return LexiconNounForm(Require(form), RequireNumber(number), Require(lemma)) ?? InflectNoun(lemma, number);
+    }
+
     /// <summary>Returns el/la/los/las or un/una/unos/unas for the gender and number (<c>m|f</c>, <c>sg|pl</c>).</summary>
     public string Article(Definiteness definiteness, string gender, string number)
     {
@@ -576,25 +583,38 @@ public sealed partial class MorphologyGenerator : IMorphology
         return word;
     }
 
-    private string? LexiconNounForm(string word, string targetNumber)
+    private string? LexiconNounForm(string word, string targetNumber, string? lemma = null)
     {
         var readings = _lexicon.Lookup(word);
-        if (readings.Count == 0 || readings.IsAccentInsensitive)
+        if (readings.Count == 0)
         {
             return null;
         }
 
+        if (readings.IsAccentInsensitive)
+        {
+            // With a resolved lemma and one possible spelling, medicas can still change to médica.
+            if (lemma is null || _lexicon.SpellingsIgnoringAccents(word) is not [var spelling])
+            {
+                return null;
+            }
+
+            word = spelling;
+        }
+
         foreach (var reading in readings)
         {
-            if (reading.Pos == LexiconSchema.Noun && string.Equals(reading.Number, targetNumber, StringComparison.Ordinal))
+            if (reading.Pos == LexiconSchema.Noun && (lemma is null || reading.Lemma == lemma) && reading.Number == targetNumber)
             {
                 return word;
             }
         }
 
+        string? first = null;
+        string? regular = null;
         foreach (var reading in readings)
         {
-            if (reading.Pos != LexiconSchema.Noun)
+            if (reading.Pos != LexiconSchema.Noun || (lemma is not null && reading.Lemma != lemma))
             {
                 continue;
             }
@@ -605,12 +625,25 @@ public sealed partial class MorphologyGenerator : IMorphology
                     && string.Equals(entry.Features.Number, targetNumber, StringComparison.Ordinal)
                     && (entry.Features.Gender is null || reading.Gender is null || entry.Features.Gender == reading.Gender))
                 {
-                    return entry.Form;
+                    // Use spelling only to break a tie between attested forms. Médico has a feminine reading too,
+                    // but médico → médicos preserves the written ending while médico → médicas changes it.
+                    first ??= entry.Form;
+                    if (entry.Form == first)
+                    {
+                        continue;
+                    }
+
+                    regular ??= targetNumber == LexiconSchema.Plural ? PluralizeByRule(word) : SingularizeByRule(word);
+                    // Keep the lexicon's preferred spelling when only stress differs (carácter → caracteres).
+                    if (entry.Form == regular && TextFolding.StripAccents(first) != TextFolding.StripAccents(regular))
+                    {
+                        return entry.Form;
+                    }
                 }
             }
         }
 
-        return null;
+        return first;
     }
 
     private string? LexiconConjugate(string lemma, string person, string number, string tense)

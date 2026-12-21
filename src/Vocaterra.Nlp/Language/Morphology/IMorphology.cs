@@ -45,6 +45,9 @@ public interface IMorphology
     /// <param name="number">The number, <c>sg</c> or <c>pl</c>.</param>
     string InflectNoun(string lemma, string number);
 
+    /// <summary>Changes only the number of a written noun when several forms share its lemma.</summary>
+    string ChangeNounNumber(string form, string lemma, string number) => InflectNoun(lemma, number);
+
     /// <summary>Returns the article for the gender and number.</summary>
     /// <param name="definiteness">Definite or indefinite.</param>
     /// <param name="gender">The gender value of the pack's profile.</param>
