@@ -16,7 +16,7 @@ public static class FuzzOptions
     /// <summary>Environment variable that overrides the depth of the general oracles (O1, O2, O6, O8, O10, O11, O16).</summary>
     public const string GeneralVar = "VOCATERRA_FUZZ_ITERATIONS";
 
-    /// <summary>Environment variable that overrides the depth of the grammar and sentence oracles (O3, O4, O5, O7, O12).</summary>
+    /// <summary>Environment variable that overrides the depth of the grammar and sentence oracles (O3, O3p, O4, O5, O7, O12, O17).</summary>
     public const string GrammarVar = "VOCATERRA_FUZZ_ITERATIONS_GRAMMAR";
 
     /// <summary>Environment variable that overrides the depth of the signal oracles (pronunciation scoring O9 and the audio front-end O13).</summary>
@@ -37,7 +37,7 @@ public static class FuzzOptions
     /// <summary>Default depth of O1, O2, O6, O8, O10, O11 and O16.</summary>
     public const int GeneralDefault = 3000;
 
-    /// <summary>Default depth of O3, O4, O5, O7 and O12.</summary>
+    /// <summary>Default depth of O3, O3p, O4, O5, O7, O12 and O17.</summary>
     public const int GrammarDefault = 2000;
 
     /// <summary>Default depth of O9 and O13.</summary>
