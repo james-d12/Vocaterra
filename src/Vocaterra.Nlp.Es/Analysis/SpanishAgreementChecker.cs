@@ -1128,7 +1128,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         if (!headReadings.Exists(static n => n.Number == LexiconSchema.Plural))
         {
-            var plural = _morphology.InflectNoun(head.Lemma, LexiconSchema.Plural);
+            var plural = _morphology.ChangeNounNumber(TextOf(phrase.Head), head.Lemma, LexiconSchema.Plural);
             if (!string.Equals(plural, TextOf(phrase.Head), StringComparison.Ordinal))
             {
                 Add(ErrorTags.NounNumber, phrase.Head, phrase.Head, plural, TextOf(phrase.Head), "C.fixed-plural");
@@ -1174,7 +1174,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         if (!numberOk && determiner.Number is not null)
         {
-            var form = _morphology.InflectNoun(noun.Lemma, determiner.Number);
+            var form = _morphology.ChangeNounNumber(TextOf(headIndex), noun.Lemma, determiner.Number);
             if (!string.Equals(form, TextOf(headIndex), StringComparison.Ordinal))
             {
                 Add(ErrorTags.NounNumber, headIndex, headIndex, form, TextOf(headIndex), "C.determiner-agree");
