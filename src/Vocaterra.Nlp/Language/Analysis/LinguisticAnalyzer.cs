@@ -311,7 +311,7 @@ public sealed class LinguisticAnalyzer
             }
         }
 
-        var resolved = ReadingResolver.Resolve(input, readings.AccentVariants, match, r => Cost(r, slips, breaks, sentenceBreaks), _rules, _language.Folding, slips, trace);
+        var resolved = ReadingResolver.Resolve(input, readings.AccentVariants, match, r => Cost(r, slips, breaks, sentenceBreaks), _rules, _language.Folding, slips, trace, breaks);
 
         // An alternative slip is the learner's when the resolver read the word as the slip and nothing else; the returned token then lists its readings after the
         // lexicon's, as the intent stage needs them (cuánto costa matches cuánto [VERB:costar]). Otherwise the word is what the lexicon says, and nothing changes.

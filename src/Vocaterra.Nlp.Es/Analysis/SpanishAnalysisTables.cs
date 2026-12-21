@@ -100,7 +100,7 @@ internal static class SpanishAnalysisTables
 
         // M69: more events, since ser with en and a place is checked too (la entrega es en la plaza, la visita es en el museo).
         "entrega", "visita", "excursión", "viaje", "sesión", "votación", "inauguración", "graduación", "verbena", "romería", "ensayo", "actuación", "taller",
-        "charla", "prueba", "subasta", "sorteo", "batalla", "pelea", "lucha", "accidente",
+        "charla", "prueba", "subasta", "sorteo", "batalla", "pelea", "lucha", "accidente", "entrenamiento", "despedida", "junta",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     // M69. Nouns of the adverbial phrases that en makes with a determiner (en el fondo, en la práctica, en la actualidad, en el caso de), which say how or when and not
@@ -198,6 +198,7 @@ internal static class SpanishAnalysisTables
     private static readonly FrozenSet<string> QuantityNouns = new[]
     {
         "mayoría", "minoría", "mitad", "resto", "parte", "grupo", "cantidad", "montón", "número", "totalidad", "serie", "conjunto", "docena", "par", "tercio",
+        "multitud", "millón",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     // M59. The words that may open the clause of a subject before its verb, besides the start of the utterance: the conjunctions and the question words that do not
@@ -424,6 +425,12 @@ internal static class SpanishAnalysisTables
         return LocationAdverbs.Contains(lemma);
     }
 
+    /// <summary>Place adverbs for which the ser/estar check requires an explicit non-event subject.</summary>
+    public static bool IsDeicticPlaceAdverb(string lemma)
+    {
+        return lemma is "aquí" or "allí" or "ahí";
+    }
+
     /// <summary>True for the question word of place (<c>dónde</c>, and <c>donde</c> typed without its accent).</summary>
     public static bool IsLocationQuestionWord(string word)
     {
@@ -506,6 +513,18 @@ internal static class SpanishAnalysisTables
     public static bool ModalTakesNounObject(string lemma)
     {
         return NounObjectModals.Contains(lemma);
+    }
+
+    /// <summary>Common bare objects of comer. Roles and courses (como amigo, como postre) allow the conjunction reading.</summary>
+    public static bool IsFoodNoun(string lemma)
+    {
+        return lemma is "pan" or "pescado" or "carne" or "arroz" or "fruta" or "verdura" or "queso" or "sopa" or "pollo" or "manzana";
+    }
+
+    /// <summary>Personal relationships that can name a resident in a question with dónde and vivir.</summary>
+    public static bool IsRelationshipNoun(string lemma)
+    {
+        return lemma is "amigo" or "amiga" or "padre" or "madre" or "hermano" or "hermana" or "hijo" or "hija" or "abuelo" or "abuela";
     }
 
     /// <summary>True for a neuter pronoun as written (<c>todo</c>, <c>eso</c>, <c>esto</c>, <c>aquello</c>), which is singular (M66).</summary>
