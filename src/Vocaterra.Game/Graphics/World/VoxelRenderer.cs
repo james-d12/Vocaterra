@@ -12,7 +12,6 @@ using Vocaterra.Game.Graphics.Far;
 using Vocaterra.Game.Graphics.Figures;
 using Vocaterra.Game.Graphics.Gl;
 using Vocaterra.Game.Graphics.Sky;
-using Vocaterra.Game.Graphics.Water;
 using Vocaterra.Game.Graphics.Weather;
 using Vocaterra.Game.Streaming;
 
@@ -55,19 +54,9 @@ public readonly record struct MeshStats(
 }
 
 /// <summary>
-/// Draws the voxel world through the game's own GLSL program when the context can run it (B17a to B17c: the light is data in the meshes and the shader combines it with the hour, the weather and the glow, with fog by height, the water shader and the far view in
-/// the same light), and otherwise, or with the Shaders setting off, with MonoGame's own effects (mgfxc needs Wine on Linux; the light is then baked into the vertex colours, by bands, as it always was): <see cref="AlphaTestEffect"/> for the opaque faces and
-/// the undergrowth (a texture times the vertex colour, the light and the ambient occlusion being in the mesh, and the cut-out pixels of the leaves and the
-/// plants dropped by the alpha test), <see cref="BasicEffect"/> for the water and the small overlays. The sky comes first (<see cref="SkyRenderer"/>), then
-/// with the depth buffer on: the opaque faces of every visible chunk, the undergrowth of the chunks near the eye without culling, the figures and the
-/// highlight, then the translucent water chunk by chunk from the farthest to the nearest without writing depth, then the beacon. At the scale of the 384 x 384 x 128 world
-/// (S13) only the chunks within the preset's view distance of the eye are meshed and drawn (<see cref="ChunkViewSet"/>): chunks of air and chunks
-/// buried in solid blocks are skipped, the rest are built nearest first within the frame's time budget, and a chunk that goes out of range lets its
-/// mesh go. The chunks that are drawn are culled against the camera's frustum, and the fog closes in at the view distance, in the sky colour. A chunk
-/// is meshed again when its version, or a neighbour's, changed, or when a block kind it holds changed its grey state (<see cref="ChunkVersionTracker"/>).
-/// The light of the day cycle (E02) is a <see cref="SkyLook"/> given each frame (<see cref="SetAtmosphere"/>): the clear colour and the fog follow it, and the world's light follows
-/// it without a remesh: every mesh bakes the sun's light of one of three bands (<see cref="LightBand"/>) and is drawn with a tint that brings that baked light to the light of the
-/// moment, so the chunks of two bands show the same light while a change of band is built again in the background.
+/// Draws the sky, far terrain, figures and overlays, then the nearby chunks and water.
+/// MonoGame draws the sky, figures and overlays. The GL terrain pass combines each
+/// chunk's light data with the current sun and glow without remeshing at dusk or dawn.
 /// </summary>
 public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener, IChunkMeshSink
 {
@@ -102,11 +91,10 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
 
     private readonly GraphicsDevice _device;
     private readonly BlockAtlas _atlas;
-    private readonly WaterTextures _water;
     private readonly VoxelGrid _grid;
     private readonly BasicEffect _effect;
     private readonly AlphaTestEffect _solid;
-    private GlChunkPass? _glPass;
+    private readonly GlChunkPass _glPass;
     private GlCardTimer? _card;
     private GlCardTimer? _farCard;
     private readonly SkyRenderer _sky;
@@ -115,7 +103,6 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
     private readonly GridBlockSource _source;
     private readonly ChunkVersionTracker _tracker;
     private ChunkViewSet _view;
-    private readonly IndexBuffer _indices;
     private readonly Dictionary<VoxelChunkCoord, ChunkGpu> _chunks = [];
     private readonly ChunkLightIndex _lights;
     private readonly short[] _scratchIndices = new short[4096 * 6];
@@ -129,13 +116,9 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
     private PrecipitationState _precipitation = PrecipitationState.None;
     private readonly PrecipitationRenderer _rain;
     private readonly VillageAmbienceRenderer _villageAmbience;
-    private LightBand _band;
     private GraphicsEffects _effects = GraphicsEffects.All;
     private SkyLook _rawLook;
-    private bool _farGlFailed;
     private Vector3 _sunLight = Vector3.One;
-    private readonly Vector3[] _tints = [Vector3.One, Vector3.One, Vector3.One, Vector3.One]; // the tint of each band (LightBands.Tint), indexed by LightBand
-    private readonly int[] _bandChunks = new int[LightBands.Count]; // how many visible chunks each band has this frame
     private readonly HashSet<VoxelChunkCoord> _resident = [];
     private IReadOnlyList<VoxelChunkCoord> _wanted = [];
     private readonly ChunkMeshPipeline _pipeline;
@@ -172,17 +155,16 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
     /// <param name="groundClimate">The ground temperature and humidity at a block (<see cref="GroundClimate.Of"/>), which the grass and the oak leaves take their colour from (B22); <see langword="null"/> for the colour map's middle everywhere.</param>
     /// <param name="naturalSurface">The natural surface y of a block column (<c>IPlaceInfo.NaturalSurfaceAt</c>), from which the ground darkens with depth (B12, <see cref="SkyDepthLight"/>); <see langword="null"/> for no darkening.</param>
     /// <param name="biomeAt">The id of the biome of a block column (<c>IPlaceInfo.BiomeAt</c>), which sets how lush the decorative grass is there (B18); <see langword="null"/> where the world has no place query (the valley).</param>
-    public VoxelRenderer(GraphicsDevice device, BlockAtlas atlas, WaterTextures water, VoxelGrid grid, QualityPreset preset, in SkyLook look, IRiverCurrents? currents = null, Action<string>? log = null, Func<int, int, int>? naturalSurface = null, Func<int, int, string?>? biomeAt = null, Func<int, int, int, (int Temperature, int Humidity)>? groundClimate = null)
+    public VoxelRenderer(GraphicsDevice device, BlockAtlas atlas, GlChunkPass pass, VoxelGrid grid, QualityPreset preset, in SkyLook look, IRiverCurrents? currents = null, Action<string>? log = null, Func<int, int, int>? naturalSurface = null, Func<int, int, string?>? biomeAt = null, Func<int, int, int, (int Temperature, int Humidity)>? groundClimate = null)
     {
         ArgumentNullException.ThrowIfNull(preset);
         _device = device;
         _atlas = atlas;
-        _water = water;
+        _glPass = pass ?? throw new ArgumentNullException(nameof(pass));
         _grid = grid;
         Preset = preset;
         _rawLook = look;
         _look = look;
-        _band = look.Band;
         ClearColour = new Color(look.FogColour.R, look.FogColour.G, look.FogColour.B);
         var fogEnd0 = FogEndNow(preset.ViewDistance, look.Fog);
         DryFog = new FogParameters(ClearColour.R / 255f, ClearColour.G / 255f, ClearColour.B / 255f, FogStartOf(fogEnd0), fogEnd0);
@@ -222,10 +204,9 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         _meshOptions = BaseOptions(preset); // the lights near a chunk are put in when it is meshed (BuildChunk)
         grid.AddResidencyListener(_tracker);
         grid.AddResidencyListener(this);
-        _pipeline = new ChunkMeshPipeline(grid, _tracker, OptionsFor, currents) { Band = _band };
+        _pipeline = new ChunkMeshPipeline(grid, _tracker, OptionsFor, currents) { Band = LightBand.Day };
         _grassOrder = new GrassOrder(this);
         SetLightTints(look);
-        _indices = BuildIndexBuffer(device, MaxQuadsPerMesh);
         for (var i = 0; i < _scratchIndices.Length / 6; i++)
         {
             WriteQuadIndices(_scratchIndices, i);
@@ -279,9 +260,6 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
 
     /// <summary>The look the renderer draws in now (<see cref="SetAtmosphere"/>).</summary>
     public SkyLook Look => _look;
-
-    /// <summary>The light band new meshes are built in (the look's).</summary>
-    public LightBand Band => _band;
 
     private float _underwaterAmount;
     private float _moltenAmount;
@@ -358,25 +336,13 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
     private float Veiled => Math.Max(_underwaterAmount, _moltenAmount);
 
     /// <summary>
-    /// Takes the sky's look of this frame (E02), in place of the old dusk switch: the clear colour and the fog follow the look's horizon colour, the sky is drawn in it, and the
-    /// world's light follows its sun light by the tints each band is drawn with. A change of the look's light band makes the meshes of the other bands stale: <see cref="Remesh"/>
-    /// builds them again in the background within its budget, the old ones staying on screen (tinted to the same light) until each is replaced. It composes with
-    /// <see cref="SetUnderwater"/>: under water the water's colour and fog win, as before.
+    /// Updates the shader's sunlight, sky and fog for the current atmosphere.
     /// </summary>
     /// <param name="look">The look at this moment of the cycle.</param>
     public void SetAtmosphere(in SkyLook look)
     {
         _rawLook = look;
         _look = SunModel.Adjusted(look, _effects.SunFollowsHour); // with the sun not following the hour the dusk's light is the older, lighter one (B17c)
-        var band = EffectiveBand;
-        if (band != _band)
-        {
-            _band = band;
-            _meshOptions = _meshOptions with { Band = _band };
-            _pipeline.Band = _band;
-            _pipeline.BandChanged();
-        }
-
         SetLightTints(_look);
         var fogEnd = FogEndNow(Preset.ViewDistance, _look.Fog); // the weather's fog brings the distances in (E05); the view distance and the preset set the clear-weather ones
         DryFog = new FogParameters(_look.FogColour.R / 255f, _look.FogColour.G / 255f, _look.FogColour.B / 255f, FogStartOf(fogEnd), fogEnd);
@@ -404,16 +370,10 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         ApplyFogState();
     }
 
-    // The sun's light of the look and each band's tint: the colour a chunk of the band is drawn with so that its baked light shows as the look's.
     private void SetLightTints(in SkyLook look)
     {
         _sunLight = new Vector3(look.SunLight.R, look.SunLight.G, look.SunLight.B);
         WaterLight = Math.Clamp((0.3f * look.SunLight.R) + (0.59f * look.SunLight.G) + (0.11f * look.SunLight.B), 0f, 1f);
-        for (var b = 0; b < LightBands.Count; b++)
-        {
-            var (r, g, bl) = LightBands.Tint(look.SunLight, (LightBand)b);
-            _tints[b] = new Vector3(r, g, bl);
-        }
     }
 
     // The dry fog blended with the water's by the amount under water, then with the lava's by the amount in lava, applied to both effects, the clear colour and the sky's haze.
@@ -508,43 +468,14 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         }
     }
 
-    /// <summary>
-    /// Draws every chunk pass through the game's own GLSL program from now on (B17a, B17b: the opaque faces, the lit pieces, the cut-outs, the grass, the glow and the water), or through MonoGame's effects again with
-    /// <see langword="null"/>. Every mesh already built is in the other kind of buffers, so the renderer lets them all go and builds the view again (nearest first, on the workers), which is why a switch while the game runs
-    /// shows the world filling in for a moment.
-    /// </summary>
-    /// <param name="pass">The pass, or <see langword="null"/>. The renderer disposes it with itself.</param>
-    public void SetGlPass(GlChunkPass? pass)
-    {
-        if (ReferenceEquals(pass, _glPass))
-        {
-            return;
-        }
-
-        ReleaseAllMeshes();
-        ReleaseAllGrass();
-        _glPass?.Dispose();
-        _glPass = pass;
-        _farGlFailed = false;
-        _band = EffectiveBand;
-        _meshOptions = BaseOptions(Preset); // the meshes carry their light as data for the program, and baked for the effects
-        _pipeline.Band = _band;
-    }
-
-    // The mesh options of a quality level as the renderer builds them now (B17c): the light as data when the program draws, the climate colours and the water's tint as the settings say.
     private MeshOptions BaseOptions(QualityPreset preset) =>
-        new(preset.AmbientOcclusion, preset.PlantKeepPercent, null, _band, null, _effects.ClimateColours ? _ground : null, _glPass is not null, _effects.WaterShader);
-
-    // The band new meshes are baked in: the look's for the effects (the sun's multiplier and direction by band, built again when the band changes), and Day for the program, which has the light as data and builds nothing again when the hour moves
-    // (also Day for the effects with the sun not following the hour: the one direction and the tint of the light alone).
-    private LightBand EffectiveBand => LightBands.MeshBand(_look.Band, _glPass is not null, _effects.SunFollowsHour);
+        new(preset.AmbientOcclusion, preset.PlantKeepPercent, Ground: _effects.ClimateColours ? _ground : null, Data: true);
 
     /// <summary>The graphics effects now in force (B17c).</summary>
     public GraphicsEffects Effects => _effects;
 
     /// <summary>
-    /// Takes the graphics effects of the settings page (B17c), each on or off (<see cref="GraphicsEffects"/>). The sun, the water shader and the height fog are uniforms of the program (no mesh is built again; with the effects drawing, the sun's and the water's are baked, so the
-    /// view is built again); the climate colours are in the meshes' materials, so the view is built again; the far view's light is the way the far view is drawn.
+    /// Only climate colours change mesh materials. The other settings update shader uniforms.
     /// </summary>
     /// <param name="effects">The effects.</param>
     public void SetEffects(GraphicsEffects effects)
@@ -558,10 +489,10 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         var was = _effects;
         _effects = effects;
         _meshOptions = BaseOptions(Preset);
-        var remesh = effects.ClimateColours != was.ClimateColours || (_glPass is null && effects.WaterShader != was.WaterShader);
+        var remesh = effects.ClimateColours != was.ClimateColours;
         if (effects.SunFollowsHour != was.SunFollowsHour)
         {
-            SetAtmosphere(_rawLook); // the sun's light (the deeper dusk) and, for the effects, the band the meshes are baked in
+            SetAtmosphere(_rawLook);
         }
 
         if (remesh)
@@ -587,20 +518,20 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         _farCard = timer;
     }
 
-    /// <summary>The processor time each frame spent on the far view's pass (B47: the uploads, the choice of the visible tiles and the draw calls, through the effects or through the GLSL program), for the comparison of the two paths.</summary>
+    /// <summary>The processor time each frame spent on the far view's pass (B47: the uploads, the choice of the visible tiles and the draw calls, through the terrain program), for the comparison of the two paths.</summary>
     public Vocaterra.Game.Core.Reporting.BusyFrameStats FarPassTimes { get; } = new();
 
     /// <summary>The card's time each frame spent on the far view's pass, from a GL timer query (B47), or <see langword="null"/> when there is no timer.</summary>
     public Vocaterra.Game.Core.Reporting.BusyFrameStats? FarCardTimes => _farCard?.Times;
 
-    /// <summary>The processor time each frame spent submitting the chunk passes (the draw calls, through the effects or through the GLSL program, the figures not counted; the card's own time is <see cref="CardTimes"/>), for the comparison of the two paths (B17a, B17b).</summary>
+    /// <summary>CPU time spent submitting the chunk draws, excluding figures.</summary>
     public Vocaterra.Game.Core.Reporting.BusyFrameStats ChunkPassTimes { get; } = new();
 
     /// <summary>The card's time each frame spent on the chunk passes, from a GL timer query (B17b), or <see langword="null"/> when there is no timer.</summary>
     public Vocaterra.Game.Core.Reporting.BusyFrameStats? CardTimes => _card?.Times;
 
-    /// <summary>The game's own GLSL pass, or <see langword="null"/> when the chunks are drawn with MonoGame's effects.</summary>
-    public GlChunkPass? GlPass => _glPass;
+    /// <summary>The game's own GLSL pass.</summary>
+    public GlChunkPass GlPass => _glPass;
 
 
     /// <inheritdoc />
@@ -611,7 +542,6 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         _view.Detach();
         _pipeline.Dispose();
         _far?.Clear(FarTerrainRenderer.Release); // the far tiles' GPU buffers are freed with the device still alive, not left to finalizers that run after it is gone (a native crash at exit)
-        _farRenderer?.Dispose();
         _lights.Detach();
         foreach (var chunk in _chunks.Values)
         {
@@ -620,8 +550,7 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
 
         _card?.Dispose();
         _farCard?.Dispose();
-        _glPass?.Dispose();
-        _indices.Dispose();
+        _glPass.Dispose();
         _effect.Dispose();
         _solid.Dispose();
         _sky.Dispose();

@@ -14,8 +14,7 @@ namespace Vocaterra.Game.Graphics.World;
 public sealed partial class VoxelRenderer
 {
     /// <summary>
-    /// Draws the world from the camera: the opaque chunks in view and in the frustum, the NPC figures and the block highlight, then the water and the
-    /// beacon column. The caller clears the target first and draws the layers afterwards.
+    /// Draws the sky, far terrain, figures and highlights, nearby terrain, weather and overlays.
     /// </summary>
     /// <param name="camera">The camera for this frame.</param>
     /// <param name="highlight">The block to frame, or <see langword="null"/>.</param>
@@ -33,27 +32,20 @@ public sealed partial class VoxelRenderer
         {
             RefreshColumnReadiness();
 
-            // The far view (B07): beyond the chunks, in a pass of its own with its own depth range and the same haze, then the depth is cleared and the chunks are drawn over it. Through the program (B17c, the far view's light: the same sun, glow's colour,
-            // fog and fog by height as the chunks) when the context runs it and the setting is on; otherwise through MonoGame's effects, in the day's baked light.
-            FarGlDraw? farGl = null;
-            if (_glPass is { } through && _effects.FarLight && !_farGlFailed)
-            {
-                if (!through.HasFarTextures)
-                {
-                    _farGlFailed = !_farRenderer.PrepareGl(through);
-                }
-
-                if (!_farGlFailed)
-                {
-                    farGl = new FarGlDraw(through, LightFrame(camera.Eye, tick), _device.Viewport, _device.PresentationParameters.BackBufferHeight, _device.RenderTargetCount > 0);
-                }
-            }
-
             var farStarted = MonotonicClock.Milliseconds();
             _farCard?.NextFrame();
             _farCard?.Begin();
-            _farRenderer.Draw(camera, new FarDrawState(_effect.FogColor, _effect.FogStart, _effect.FogEnd, _tints[(int)LightBand.Day]), farGl, hidden: FarHidden);
-            _farCard?.End();
+            try
+            {
+                var light = LightFrame(camera.Eye, tick);
+                var state = new FarDrawState(_effect.FogColor, _effect.FogStart, _effect.FogEnd, _sunLight);
+                _farRenderer.Draw(camera, state, light, _effects.FarLight, FarHidden);
+            }
+            finally
+            {
+                _farCard?.End();
+            }
+
             if (_farRenderer.DrawnTiles > 0)
             {
                 FarPassTimes.Record(MonotonicClock.Milliseconds() - farStarted);
@@ -75,7 +67,6 @@ public sealed partial class VoxelRenderer
         _solid.Texture = _atlas.Texture;
 
         _visible.Clear();
-        Array.Clear(_bandChunks);
         var firstSeen = 0;
         foreach (var coord in _wanted)
         {
@@ -83,7 +74,6 @@ public sealed partial class VoxelRenderer
             if (chunk.Visible(camera.Frustum))
             {
                 _visible.Add(chunk);
-                _bandChunks[(int)chunk.Band]++;
                 if (!chunk.SeenCounted)
                 {
                     chunk.SeenCounted = true;
@@ -95,21 +85,13 @@ public sealed partial class VoxelRenderer
         _counters?.Add(PipelineStage.Visible, firstSeen, MonotonicClock.Milliseconds());
 
         _drawnChunks = _visible.Count;
-        _device.Indices = _indices;
 
         _card?.NextFrame(); // the results of the card's earlier frames are collected here
-        var spent = _glPass is not null ? DrawChunksGl(camera, tick, highlight, avatar, plotOutlines) : DrawChunksEffects(camera, tick, highlight, avatar, plotOutlines);
-        ChunkPassTimes.Record(spent);
+        DrawFiguresAndOverlays(tick, highlight, avatar, plotOutlines);
+        ChunkPassTimes.Record(DrawChunksGl(camera, tick));
 
-        if (_glPass is not null)
-        {
-            // What the water leaves for the rain after it, in MonoGame's own state (the scope above never touched the device's): the water's blend and depth states, its sampler and its frame.
-            _device.BlendState = BlendState.NonPremultiplied;
-            _device.DepthStencilState = DepthStencilState.DepthRead;
-            _device.SamplerStates[0] = WaterTextures.Sampler;
-            _effect.Texture = _water.FrameAt(tick);
-            _device.Indices = _indices;
-        }
+        _device.BlendState = BlendState.NonPremultiplied;
+        _device.DepthStencilState = DepthStencilState.DepthRead;
 
         // The clouds the eye is above: after the water, over the ground and the sea beneath them, reading the chunks' depth; they leave the water's blend and depth states for the rain.
         _sky.DrawCloudsOverWorld(camera);
@@ -120,7 +102,6 @@ public sealed partial class VoxelRenderer
         // The rain (E06): after the water, in the water's blend and depth states (alpha, depth read only), fogged like the world, and not under water.
         _rain.Draw(camera, tick, _precipitation, Preset.RainDrops, _sunLight, _effect.FogColor, _effect.FogStart, _effect.FogEnd, Veiled);
         _device.RasterizerState = RasterizerState.CullClockwise;
-        _device.Indices = _indices;
 
         _device.SamplerStates[0] = AtlasSampler;
         _effect.Texture = _atlas.Texture;
@@ -146,132 +127,7 @@ public sealed partial class VoxelRenderer
         _device.BlendState = BlendState.Opaque;
     }
 
-    // The chunk passes through MonoGame's effects, as they have always been drawn (the built-in path, and the fallback of the GLSL one): the opaque faces by band, the lit pieces, the undergrowth, the grass, the glow, then the figures and
-    // the highlight, then the translucent water chunk by chunk from the farthest to the nearest. Returns the processor time spent submitting the chunk draws (the figures not counted); the card's timer, when there is one, brackets the same.
-    private double DrawChunksEffects(FirstPersonCamera camera, long tick, BlockPos? highlight, PlayerAvatar? avatar, IReadOnlyList<MeshBuffer>? plotOutlines)
-    {
-        var started = MonotonicClock.Milliseconds();
-        _card?.Begin();
-        // The chunks are drawn grouped by the light band their mesh was built in (E02), each group tinted so that its baked light shows as the look's light: normally one group,
-        // two while a change of band is being built again.
-        for (var band = 0; band < LightBands.Count; band++)
-        {
-            if (_bandChunks[band] == 0)
-            {
-                continue;
-            }
-
-            _solid.DiffuseColor = _tints[band];
-            _solid.CurrentTechnique.Passes[0].Apply();
-            foreach (var chunk in _visible)
-            {
-                if ((int)chunk.Band == band)
-                {
-                    DrawChunk(chunk.Opaque, chunk.OpaqueQuads);
-                }
-            }
-        }
-
-        // The self-lit pieces (a lantern's glass, a torch's flame): in their own light, so no band's tint touches them.
-        _solid.DiffuseColor = Vector3.One;
-        _solid.CurrentTechnique.Passes[0].Apply();
-        foreach (var chunk in _visible)
-        {
-            DrawChunk(chunk.Lit, chunk.LitQuads);
-        }
-
-        // The undergrowth: crossed quads with both sides showing, only in the chunks near the eye.
-        var eye = camera.Eye;
-        var plantReach = Preset.PlantDistance + VoxelChunk.Size;
-        var plantReachSquared = (float)plantReach * plantReach;
-        _device.RasterizerState = RasterizerState.CullNone;
-        _drawnPlantQuads = 0;
-        for (var band = 0; band < LightBands.Count; band++)
-        {
-            if (_bandChunks[band] == 0)
-            {
-                continue;
-            }
-
-            _solid.DiffuseColor = _tints[band];
-            _solid.CurrentTechnique.Passes[0].Apply();
-            foreach (var chunk in _visible)
-            {
-                if ((int)chunk.Band == band && chunk.PlantQuads > 0 && Vector3.DistanceSquared(chunk.Centre, eye) <= plantReachSquared)
-                {
-                    DrawChunk(chunk.Plants, chunk.PlantQuads);
-                    _drawnPlantQuads += chunk.PlantQuads;
-                }
-            }
-        }
-
-        // The decorative grass (B18): the tufts on the grass blocks' tops, in the same pass and tint as the undergrowth, thinning out towards the edge of their distance.
-        _drawnGrassQuads = 0;
-        if (_grassPercent > 0)
-        {
-            var grassReach = (float)Preset.GrassDistance;
-            var grassChunkReach = (grassReach + VoxelChunk.Size) * (grassReach + VoxelChunk.Size);
-            var slider = _grassPercent / 100f;
-            for (var band = 0; band < LightBands.Count; band++)
-            {
-                if (_bandChunks[band] == 0)
-                {
-                    continue;
-                }
-
-                _solid.DiffuseColor = _tints[band];
-                _solid.CurrentTechnique.Passes[0].Apply();
-                foreach (var chunk in _visible)
-                {
-                    if ((int)chunk.Band == band && chunk.Grass is not null && Vector3.DistanceSquared(chunk.Centre, eye) <= grassChunkReach)
-                    {
-                        DrawGrass(chunk, eye, grassReach, slider);
-                    }
-                }
-            }
-        }
-
-        _solid.DiffuseColor = Vector3.One;
-        _device.RasterizerState = RasterizerState.CullClockwise;
-        DrawGlow();
-        var spent = MonotonicClock.Milliseconds() - started;
-        _card?.End();
-
-        DrawFiguresAndOverlays(tick, highlight, avatar, plotOutlines);
-
-        var waterStarted = MonotonicClock.Milliseconds();
-        _card?.Begin();
-        // The translucent pass: the water chunks from the farthest to the nearest (a sort by chunk, as the files say), reading depth but not writing it.
-        // The water has its own animated textures (H09): the frame for this tick, bilinear, in place of the block atlas for this pass only.
-        _device.BlendState = BlendState.NonPremultiplied;
-        _device.DepthStencilState = DepthStencilState.DepthRead;
-        _device.SamplerStates[0] = WaterTextures.Sampler;
-        _effect.Texture = _water.FrameAt(tick);
-        _visible.Sort((a, b) => Vector3.DistanceSquared(b.Centre, eye).CompareTo(Vector3.DistanceSquared(a.Centre, eye)));
-        _device.Indices = _indices;
-        var waterBand = -1; // the water takes its band's tint like the rest of the chunk; the effect is applied again only where the band changes along the sorted chunks
-        foreach (var chunk in _visible)
-        {
-            if (chunk.AlphaQuads == 0)
-            {
-                continue;
-            }
-
-            if ((int)chunk.Band != waterBand)
-            {
-                waterBand = (int)chunk.Band;
-                _effect.DiffuseColor = _tints[waterBand];
-                _effect.CurrentTechnique.Passes[0].Apply();
-            }
-
-            DrawChunk(chunk.Alpha, chunk.AlphaQuads);
-        }
-        _card?.End();
-        return spent + (MonotonicClock.Milliseconds() - waterStarted);
-    }
-
-    // The figures and the player's avatar, the plots' outlines and the block's frame: MonoGame's, in the sun's light, after the chunks' opaque passes in the effect path and before the GLSL scope in the other (no MonoGame call may stand
-    // inside the scope; these are opaque and test depth, so where they are drawn only changes which of two surfaces at exactly the same depth wins).
+    // Depth-tested figures and highlights precede the GL scope so chunk water blends over them.
     private void DrawFiguresAndOverlays(long tick, BlockPos? highlight, PlayerAvatar? avatar, IReadOnlyList<MeshBuffer>? plotOutlines)
     {
         // The figures and the player's avatar are lit by the look's sun light directly (their colours are not baked in a band) and, as before, warmed near a lantern.
@@ -365,18 +221,30 @@ public sealed partial class VoxelRenderer
     // The chunk passes through the game's own GLSL program (B17a to B17c), in one state scope of the frame: the opaque faces and the lit pieces, the undergrowth and the grass (both sides showing), then the water from the farthest chunk to the nearest
     // (translucent, depth read only, its own frame of the animated art). The meshes carry their light as data and the program combines it with the frame's sun, glow and haze, so there are no bands, no tints and no glow pass: the glow is the block light
     // in the opaque faces' own vertices. The figures, the plots' outlines and the block's frame are drawn before it (MonoGame's, opaque, depth tested): no MonoGame call may stand inside the scope. Returns the processor time spent submitting.
-    private double DrawChunksGl(FirstPersonCamera camera, long tick, BlockPos? highlight, PlayerAvatar? avatar, IReadOnlyList<MeshBuffer>? plotOutlines)
+    private double DrawChunksGl(FirstPersonCamera camera, long tick)
     {
-        DrawFiguresAndOverlays(tick, highlight, avatar, plotOutlines);
-        var pass = _glPass!;
+        var pass = _glPass;
         var eye = camera.Eye;
         var viewport = _device.Viewport;
         var backBufferHeight = _device.PresentationParameters.BackBufferHeight;
         var renderTarget = _device.RenderTargetCount > 0;
         var started = MonotonicClock.Milliseconds();
         _card?.Begin();
-        pass.Begin(camera.View, camera.Projection, _solid.FogColor, _solid.FogStart, _solid.FogEnd, viewport, backBufferHeight, renderTarget, LightFrame(eye, tick));
+        try
+        {
+            using var scope = pass.Begin(camera.View, camera.Projection, _effect.FogColor, _effect.FogStart, _effect.FogEnd, viewport, backBufferHeight, renderTarget, LightFrame(eye, tick));
+            DrawTerrain(pass, eye, tick);
+        }
+        finally
+        {
+            _card?.End();
+        }
 
+        return MonotonicClock.Milliseconds() - started;
+    }
+
+    private void DrawTerrain(GlChunkPass pass, Vector3 eye, long tick)
+    {
         foreach (var chunk in _visible)
         {
             if (chunk.GlOpaque is { } buffer)
@@ -435,59 +303,7 @@ public sealed partial class VoxelRenderer
                 pass.Draw(buffer);
             }
         }
-
-        pass.End(); // the context's state is back as MonoGame left it
-        _card?.End();
-        return MonotonicClock.Milliseconds() - started;
     }
-
-    // The lanterns' glow (E02a): the quads of the faces a lantern reaches, drawn again over the opaque pass and added to it, with the depth tested and not written. They are the very
-    // quads of the opaque mesh (the same positions, in the same order, through the same transform and the same effect), so every pixel they cover is at the very depth the face wrote and
-    // the "less or equal" test lets it through: no fighting. The strength is the look's (continuous over the day, untouched by the weather), and the fog fades the glow out to nothing
-    // (the fog colour is black for this pass: the colour added at a distance is none) instead of adding haze.
-    private void DrawGlow()
-    {
-        var any = false;
-        foreach (var chunk in _visible)
-        {
-            if (chunk.GlowQuads > 0)
-            {
-                any = true;
-                break;
-            }
-        }
-
-        if (!any)
-        {
-            return;
-        }
-
-        var fogColour = _solid.FogColor;
-        _device.BlendState = GlowBlend;
-        _device.DepthStencilState = DepthStencilState.DepthRead;
-        var (r, g, b) = LanternGlow.PassColour(GlowStrength);
-        _solid.DiffuseColor = new Vector3(r, g, b);
-        _solid.FogColor = Vector3.Zero;
-        _solid.CurrentTechnique.Passes[0].Apply();
-        foreach (var chunk in _visible)
-        {
-            DrawChunk(chunk.Glow, chunk.GlowQuads);
-        }
-
-        _solid.FogColor = fogColour;
-        _solid.DiffuseColor = Vector3.One;
-        _device.BlendState = BlendState.Opaque;
-        _device.DepthStencilState = DepthStencilState.Default;
-    }
-
-    /// <summary>The blend of the glow pass: the colour is added to what is there (the picture times the glow times the strength), and the alpha is left as it is.</summary>
-    private static readonly BlendState GlowBlend = new()
-    {
-        ColorSourceBlend = Blend.One,
-        ColorDestinationBlend = Blend.One,
-        AlphaSourceBlend = Blend.Zero,
-        AlphaDestinationBlend = Blend.One,
-    };
 
     // The colour a lantern's warmth gives a figure on top of the sun: amber added to the three channels.
     private (float R, float G, float B) FigureLight(float warm) =>
@@ -517,7 +333,6 @@ public sealed partial class VoxelRenderer
         _solid.Projection = camera.Projection;
         _solid.FogEnabled = false;
         _solid.DiffuseColor = new Vector3(frame.Light.R, frame.Light.G, frame.Light.B);
-        _device.Indices = _indices;
         _solid.CurrentTechnique.Passes[0].Apply();
         DrawHand(ArmMeshes.Arm(frame.Sleeve), frame.Held, frame.Light);
         if (frame.OffHand is { } offHand)

@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.World.Far;
 using Vocaterra.Game.Core.World.Lod;
 using Vocaterra.Game.Diagnostics;
@@ -21,16 +20,10 @@ public sealed class FarTile(FarTileKey key)
     /// <summary>The tile.</summary>
     public FarTileKey Key { get; } = key;
 
-    /// <summary>The mesh as made, until the renderer takes it into <see cref="Buffer"/> (then <see langword="null"/>).</summary>
+    /// <summary>The mesh as made, until the renderer takes it into <see cref="GlBuffers"/> (then <see langword="null"/>).</summary>
     public FarTileMesh? Pending { get; set; }
 
-    /// <summary>The vertices on the graphics card, once uploaded.</summary>
-    public VertexBuffer? Buffer { get; set; }
-
-    /// <summary>The indices on the graphics card, once uploaded.</summary>
-    public IndexBuffer? Indices { get; set; }
-
-    /// <summary>The tile's buffers in the game's own OpenGL program's form (B17c: the far view drawn through the chunks' program, <see cref="FarTerrainRenderer.DrawGl"/>), instead of <see cref="Buffer"/> and <see cref="Indices"/>; <see langword="null"/> when the tile is drawn with MonoGame's effects.</summary>
+    /// <summary>The uploaded vertex and index buffers.</summary>
     public Gl.GlFarBuffers? GlBuffers { get; set; }
 
     /// <summary>B42: while the tile stands in for leaves that wait, the footprints it is to be drawn inside (the renderer draws only the runs of its indices that lie in them, B47: <see cref="Granules"/>); <see langword="null"/> for a tile drawn whole.</summary>
@@ -39,8 +32,8 @@ public sealed class FarTile(FarTileKey key)
     /// <summary>B47: the tile's faces sorted by granule of ground, so the faces inside a set of windows are a few runs of indices; <see langword="null"/> for a tile that has none (it is drawn whole).</summary>
     public FarGranules? Granules { get; private set; }
 
-    /// <summary>Whether the tile has vertices on the card, in either form.</summary>
-    public bool HasBuffers => Buffer is not null || GlBuffers is not null;
+    /// <summary>Whether the tile has vertices on the card.</summary>
+    public bool HasBuffers => GlBuffers is not null;
 
     /// <summary>Whether the tile's buffers are on the graphics card, so it can be drawn (a tile that is only <see cref="Pending"/> cannot: its leaf is drawn from a coarser tile until it is).</summary>
     public bool OnCard { get; set; }
@@ -168,7 +161,6 @@ public sealed class FarView
     private HashSet<FarTileKey> _shownLast = [];
     private HashSet<FarTileKey> _shownNow = [];
     private readonly Dictionary<FarTileKey, double> _relapsed = [];
-    private bool _clipStandIns = false;
     private readonly List<FarTile> _pending = [];
     private Func<int, int, bool>? _nearReady;
     private double _reach = 1.0;
@@ -411,29 +403,6 @@ public sealed class FarView
         {
             DropAll(dispose);
         }
-    }
-
-    private bool? _glPath;
-
-    /// <summary>B31: takes the path the tiles are drawn through (the game's own GL program, or MonoGame's effects). A tile's buffers are made for one path and cannot be read back from the card (MonoGame's are write-only), so when the path changes every tile is dropped and built again from its data, as for a change of levels.</summary>
-    /// <param name="gl">Whether the GL program draws.</param>
-    /// <param name="dispose">Frees a tile's buffer.</param>
-    /// <returns>Whether the tiles were dropped (the path changed after one was set).</returns>
-    public bool UsePath(bool gl, Action<FarTile> dispose)
-    {
-        ArgumentNullException.ThrowIfNull(dispose);
-        var changed = _glPath is { } before && before != gl;
-        _glPath = gl;
-        _clipStandIns = true; // a stand-in is drawn inside its windows in either path (B42 in the game's own program, B47 in MonoGame's effects too)
-        if (!changed)
-        {
-            return false;
-        }
-
-        _selectedFor = (double.NaN, 0, 0);
-        DropAll(dispose);
-        _draw.Clear();
-        return true;
     }
 
     private void DropAll(Action<FarTile> dispose)
@@ -1015,26 +984,6 @@ public sealed class FarView
             }
         }
 
-        if (_standIns.Count > 1 && !_clipStandIns)
-        {
-            // A coarser stand-in (B35's level-4 tile, still cached from an earlier need) covers a finer one that another leaf picked: only the coarsest is drawn, so no two stand-ins overlap. (Clipped stand-ins may nest: each waiting leaf is in the window of the finest one over it.)
-            _idle.Clear();
-            foreach (var key in _standIns)
-            {
-                if (HasStandInAbove(key, top))
-                {
-                    _idle.Add(key);
-                }
-            }
-
-            foreach (var key in _idle)
-            {
-                _ = _standIns.Remove(key);
-            }
-
-            _idle.Clear();
-        }
-
         // The windows of each stand-in: the footprints of the leaves under it that wait (not the ones that are on the card, not those the tiles below cover). None under the chunks: a stand-in drawn there used to keep its ground as a backdrop
         // (the chunks draw over it with a depth buffer of their own), but its coarse cells stand above the blocks in places and showed against the sky, and the backdrop leaf could make the stand-in unfit, so whole (the LOD review's finding 9).
         _windows.Clear();
@@ -1081,15 +1030,15 @@ public sealed class FarView
         _whole.Clear();
         foreach (var key in _standIns)
         {
-            var windows = _clipStandIns ? Merge(_windows[key]) : [];
+            var windows = Merge(_windows[key]);
             _windows[key] = windows;
-            if (!_clipStandIns || _unfit.Contains(key) || _tiles[key].Granules is null)
+            if (_unfit.Contains(key) || _tiles[key].Granules is null)
             {
                 _ = _whole.Add(key);
             }
         }
 
-        if (_clipStandIns && _whole.Count > 0)
+        if (_whole.Count > 0)
         {
             _idle.Clear();
             foreach (var key in _standIns)
@@ -1451,21 +1400,6 @@ public sealed class FarView
         {
             ancestor = ancestor.GetParent();
             if (_whole.Contains(ancestor))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool HasStandInAbove(FarTileKey key, int top)
-    {
-        var ancestor = key;
-        while (ancestor.Level < top)
-        {
-            ancestor = ancestor.GetParent();
-            if (_standIns.Contains(ancestor))
             {
                 return true;
             }

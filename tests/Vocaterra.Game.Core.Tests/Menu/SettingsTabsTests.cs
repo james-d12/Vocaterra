@@ -73,7 +73,7 @@ public sealed class SettingsTabsTests
         string[] Settings(SettingsTab tab) => [.. tabs.Single(t => t.Tab == tab).Rows.Where(static row => Enum.TryParse<SettingId>(row.Id, out _)).Select(static row => row.Id)];
         Assert.Equal([nameof(SettingId.AmbientVolume), nameof(SettingId.WeatherVolume), nameof(SettingId.VoiceVolume), nameof(SettingId.SfxVolume), nameof(SettingId.UiVolume)], Settings(SettingsTab.Sound));
         Assert.Equal(
-            [nameof(SettingId.Quality), nameof(SettingId.FieldOfView), nameof(SettingId.Blur), nameof(SettingId.ViewEffects), nameof(SettingId.Shaders), nameof(SettingId.Msaa), nameof(SettingId.Grass), nameof(SettingId.SunFollowsHour), nameof(SettingId.ClimateColours), nameof(SettingId.WaterShader), nameof(SettingId.HeightFog)],
+            [nameof(SettingId.Quality), nameof(SettingId.FieldOfView), nameof(SettingId.Blur), nameof(SettingId.ViewEffects), nameof(SettingId.Msaa), nameof(SettingId.Grass), nameof(SettingId.SunFollowsHour), nameof(SettingId.ClimateColours), nameof(SettingId.WaterShader), nameof(SettingId.HeightFog)],
             Settings(SettingsTab.Graphics));
         Assert.Equal(
             [nameof(SettingId.ViewDistance), nameof(SettingId.FarDistance), nameof(SettingId.FarDetail), nameof(SettingId.FarTrees), nameof(SettingId.FarTextures), nameof(SettingId.FarExact), nameof(SettingId.FarLight), nameof(SettingId.Workers)],
@@ -245,10 +245,10 @@ public sealed class SettingsTabsTests
         menu.SelectTab(SettingsTab.Graphics);
         menu.ScrollTo(3);
         Assert.Equal(3, menu.SettingsScroll);
-        Assert.True(settings.Shaders);
-        menu.HandleInput(Click(50, 120)); // the third shown row is index 3 + 2: Shaders (index 4 is the subheading)
-        Assert.Equal(nameof(SettingId.Shaders), menu.Rows[menu.SettingsSelected].Id);
-        Assert.False(settings.Shaders); // the click flipped the toggle it landed on
+        var samples = settings.Msaa;
+        menu.HandleInput(Click(50, 120)); // the third shown row is index 3 + 2: Antialiasing (index 4 is the subheading)
+        Assert.Equal(nameof(SettingId.Msaa), menu.Rows[menu.SettingsSelected].Id);
+        Assert.NotEqual(samples, settings.Msaa);
     }
 
     [Fact]

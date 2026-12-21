@@ -268,7 +268,6 @@ public sealed partial class VoxelGame : IDisposable
         ApplyFarSettings(); // B07d: the far view's detail settings, before the renderer is made
         _drawer.ApplyWorkers(_settings.Workers); // B07d: the worker threads the pool starts with
         _drawer.ApplyGrass(_settings.Get(SettingId.Grass)); // the decorative grass's density (B18)
-        _drawer.ApplyShaders(_settings.Shaders); // the game's own GLSL shaders for the chunks (B17b)
         if (options.Quality is not null)
         {
             ApplyPresetEffects(options); // a level on the command line sets the effects it turns on, as choosing it in the menu does, except what the command line itself fixed (B17c)

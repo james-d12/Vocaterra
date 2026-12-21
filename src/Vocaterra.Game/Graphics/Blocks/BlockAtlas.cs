@@ -29,11 +29,14 @@ public sealed class BlockAtlas : IItemIcons, IDisposable
     /// <summary>Builds the atlas on the given device.</summary>
     /// <param name="device">The graphics device.</param>
     /// <param name="items">The item catalogue: an item's icon key names its picture.</param>
-    public BlockAtlas(GraphicsDevice device, IItemCatalogue items)
+    public BlockAtlas(GraphicsDevice device, IItemCatalogue items) : this(device, items, BlockArt.AtlasPixels())
+    {
+    }
+
+    internal BlockAtlas(GraphicsDevice device, IItemCatalogue items, byte[] level0)
     {
         _items = items ?? throw new ArgumentNullException(nameof(items));
         Texture = new Texture2D(device, BlockAtlasLayout.Width, BlockAtlasLayout.Height, true, SurfaceFormat.Color);
-        var level0 = BlockArt.AtlasPixels();
         for (var level = 0; level < Math.Min(Texture.LevelCount, BlockArt.MipLevelCount); level++)
         {
             var pixels = BlockArt.MipLevel(level0, level);

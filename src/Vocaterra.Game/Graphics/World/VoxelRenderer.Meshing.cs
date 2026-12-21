@@ -91,11 +91,16 @@ public sealed partial class VoxelRenderer
     /// <param name="far">The far view, or <see langword="null"/>.</param>
     public void SetFarView(FarView? far)
     {
-        _far = far;
+        if (!ReferenceEquals(_far, far))
+        {
+            _far?.Clear(FarTerrainRenderer.Release);
+            _far = far;
+            _farRenderer = far is null ? null : new FarTerrainRenderer(_device, far, _glPass);
+        }
+
         far?.SetNearReady((cx, cz) => _columnReady.TryGetValue((cx, cz), out var ready) && ready);
         far?.SetGreyKinds(_tracker.GreyKinds, FarTerrainRenderer.Release);
         var range = far is { Settings.Enabled: true } ? far.Settings.Range : 0;
-        _farRenderer ??= far is null ? null : new FarTerrainRenderer(_device, far, _atlas.Texture);
         if (range != _farRange)
         {
             _farRange = range;
@@ -178,8 +183,8 @@ public sealed partial class VoxelRenderer
             foreach (var coord in _resident)
             {
                 var chunk = _chunks[coord];
-                vertices += (chunk.OpaqueQuads + chunk.AlphaQuads + chunk.PlantQuads + chunk.LitQuads + chunk.GlowQuads) * 4;
-                quads += chunk.OpaqueQuads + chunk.AlphaQuads + chunk.PlantQuads + chunk.LitQuads + chunk.GlowQuads;
+                vertices += (chunk.OpaqueQuads + chunk.AlphaQuads + chunk.PlantQuads + chunk.LitQuads) * 4;
+                quads += chunk.OpaqueQuads + chunk.AlphaQuads + chunk.PlantQuads + chunk.LitQuads;
             }
 
             return new MeshStats(
@@ -381,33 +386,15 @@ public sealed partial class VoxelRenderer
         }
 
         // The new buffers go in place of the old in one step, so the chunk is never drawn without its mesh between two frames (an edit does not flicker).
-        if (_glPass is { } glPass)
-        {
-            // Every part goes to the game's own buffers, and MonoGame gets none of them (B17a, B17b): on the game thread, as the pipeline hands them over.
-            var glOpaque = UploadGl(glPass, result.Opaque);
-            var glAlpha = UploadGl(glPass, result.Alpha);
-            var glPlants = UploadGl(glPass, result.Plants);
-            var glLit = UploadGl(glPass, result.Lit);
-            gpu.ReleaseMeshes();
-            (gpu.GlOpaque, gpu.OpaqueQuads) = (glOpaque, result.Opaque.Quads);
-            (gpu.GlAlpha, gpu.AlphaQuads) = (glAlpha, result.Alpha.Quads);
-            (gpu.GlPlants, gpu.PlantQuads) = (glPlants, result.Plants.Quads);
-            (gpu.GlLit, gpu.LitQuads) = (glLit, result.Lit.Quads);
-        }
-        else
-        {
-            var (opaque, opaqueQuads) = Upload(result.Opaque);
-            var (alpha, alphaQuads) = Upload(result.Alpha);
-            var (plants, plantQuads) = Upload(result.Plants);
-            var (lit, litQuads) = Upload(result.Lit);
-            var (glow, glowQuads) = Upload(result.Glow);
-            gpu.ReleaseMeshes();
-            (gpu.Opaque, gpu.OpaqueQuads) = (opaque, opaqueQuads);
-            (gpu.Alpha, gpu.AlphaQuads) = (alpha, alphaQuads);
-            (gpu.Plants, gpu.PlantQuads) = (plants, plantQuads);
-            (gpu.Lit, gpu.LitQuads) = (lit, litQuads);
-            (gpu.Glow, gpu.GlowQuads) = (glow, glowQuads);
-        }
+        var opaque = Upload(result.Opaque);
+        var alpha = Upload(result.Alpha);
+        var plants = Upload(result.Plants);
+        var lit = Upload(result.Lit);
+        gpu.ReleaseMeshes();
+        gpu.GlOpaque = opaque;
+        gpu.GlAlpha = alpha;
+        gpu.GlPlants = plants;
+        gpu.GlLit = lit;
 
         _tracker.MarkMeshed(coord, result.Kinds, result.Band);
         gpu.Band = result.Band;
@@ -450,18 +437,7 @@ public sealed partial class VoxelRenderer
         gpu.GrassBuilt = true;
         if (result.GrassStart is { } start && result.GrassCumulative is { } cumulative)
         {
-            if (_glPass is { } glPass)
-            {
-                gpu.GlGrass = UploadGl(glPass, result.GrassMesh);
-                gpu.GrassQuads = gpu.GlGrass is null ? 0 : result.GrassMesh.Quads;
-            }
-            else
-            {
-                var (buffer, quads) = Upload(result.GrassMesh);
-                gpu.Grass = buffer;
-                gpu.GrassQuads = quads;
-            }
-
+            gpu.GlGrass = Upload(result.GrassMesh);
             gpu.GrassStart = start;
             gpu.GrassCumulative = cumulative;
         }
@@ -516,26 +492,6 @@ public sealed partial class VoxelRenderer
         }
     }
 
-    private static IndexBuffer BuildIndexBuffer(GraphicsDevice device, int quads)
-    {
-        var indices = new ushort[quads * 6];
-        for (var q = 0; q < quads; q++)
-        {
-            var v = (ushort)(q * 4);
-            var i = q * 6;
-            indices[i] = v;
-            indices[i + 1] = (ushort)(v + 1);
-            indices[i + 2] = (ushort)(v + 2);
-            indices[i + 3] = v;
-            indices[i + 4] = (ushort)(v + 2);
-            indices[i + 5] = (ushort)(v + 3);
-        }
-
-        var buffer = new IndexBuffer(device, IndexElementSize.SixteenBits, indices.Length, BufferUsage.WriteOnly);
-        buffer.SetData(indices);
-        return buffer;
-    }
-
     private static void WriteQuadIndices(short[] indices, int quad)
     {
         var v = (short)(quad * 4);
@@ -548,30 +504,7 @@ public sealed partial class VoxelRenderer
         indices[i + 5] = (short)(v + 3);
     }
 
-    private (VertexBuffer? Buffer, int Quads) Upload(MeshPart part)
-    {
-        if (part.Quads == 0 || part.Vertices is null)
-        {
-            return (null, 0);
-        }
-
-        var buffer = new VertexBuffer(_device, VertexPositionColorTexture.VertexDeclaration, part.Quads * 4, BufferUsage.WriteOnly);
-        buffer.SetData(part.Vertices, 0, part.Quads * 4);
-        return (buffer, part.Quads);
-    }
-
-    private static GlChunkBuffer? UploadGl(GlChunkPass pass, MeshPart part) => part.Quads == 0 || part.Vertices is null ? null : pass.Upload(part.Vertices, part.Lights, part.Quads);
-
-    private void DrawChunk(VertexBuffer? buffer, int quads)
-    {
-        if (buffer is null)
-        {
-            return;
-        }
-
-        _device.SetVertexBuffer(buffer);
-        _device.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, 0, quads * 2);
-    }
+    private GlChunkBuffer? Upload(MeshPart part) => part.Vertices is null ? null : _glPass.Upload(part.Vertices, part.Lights, part.Quads);
 
     // A small mesh built this frame (a figure, the highlight, the beacon), drawn from user arrays.
     private void DrawDynamic(MeshBuffer mesh)
@@ -595,31 +528,23 @@ public sealed partial class VoxelRenderer
         }
 
         _device.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, _scratchVertices, 0, count, _scratchIndices, 0, count / 2);
-        _device.Indices = _indices; // the user-array draw leaves no index buffer bound; the chunk draws set it again
     }
 
 
     private sealed class ChunkGpu(BoundingBox box)
     {
-        public VertexBuffer? Opaque;
         public GlChunkBuffer? GlOpaque;
         public GlChunkBuffer? GlAlpha;
         public GlChunkBuffer? GlPlants;
         public GlChunkBuffer? GlLit;
         public GlChunkBuffer? GlGrass;
-        public bool HasOpaque => Opaque is not null || GlOpaque is not null;
-        public bool HasMesh => HasOpaque || Alpha is not null || Plants is not null || Lit is not null || GlAlpha is not null || GlPlants is not null || GlLit is not null;
-        public int OpaqueQuads;
-        public VertexBuffer? Alpha;
-        public int AlphaQuads;
-        public VertexBuffer? Plants;
-        public int PlantQuads;
-        public VertexBuffer? Lit;
-        public int LitQuads;
-        public VertexBuffer? Glow;
-        public int GlowQuads;
-        public VertexBuffer? Grass;
-        public int GrassQuads;
+        public bool HasOpaque => GlOpaque is not null;
+        public bool HasMesh => HasOpaque || GlAlpha is not null || GlPlants is not null || GlLit is not null;
+        public int OpaqueQuads => GlOpaque?.Quads ?? 0;
+        public int AlphaQuads => GlAlpha?.Quads ?? 0;
+        public int PlantQuads => GlPlants?.Quads ?? 0;
+        public int LitQuads => GlLit?.Quads ?? 0;
+        public int GrassQuads => GlGrass?.Quads ?? 0;
         public int[]? GrassStart;
         public int[]? GrassCumulative;
         public bool GrassBuilt;
@@ -634,11 +559,8 @@ public sealed partial class VoxelRenderer
 
         public void ReleaseGrass()
         {
-            Grass?.Dispose();
-            Grass = null;
             GlGrass?.Dispose();
             GlGrass = null;
-            GrassQuads = 0;
             GrassStart = null;
             GrassCumulative = null;
             GrassBuilt = false;
@@ -657,21 +579,6 @@ public sealed partial class VoxelRenderer
             GlPlants?.Dispose();
             GlLit?.Dispose();
             GlOpaque = GlAlpha = GlPlants = GlLit = null;
-            Opaque?.Dispose();
-            Alpha?.Dispose();
-            Plants?.Dispose();
-            Lit?.Dispose();
-            Glow?.Dispose();
-            Opaque = null;
-            Alpha = null;
-            Plants = null;
-            Lit = null;
-            Glow = null;
-            OpaqueQuads = 0;
-            AlphaQuads = 0;
-            PlantQuads = 0;
-            LitQuads = 0;
-            GlowQuads = 0;
         }
     }
 }

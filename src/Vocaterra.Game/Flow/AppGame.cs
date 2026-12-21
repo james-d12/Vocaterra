@@ -370,7 +370,6 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         else if (id == SettingId.Quality)
         {
             var preset = QualityPreset.For(settings.Quality);
-            settings.Set(SettingId.Shaders, preset.Shaders ? 1 : 0);
             GraphicsEffects.Of(preset).WriteTo(settings);
         }
     }

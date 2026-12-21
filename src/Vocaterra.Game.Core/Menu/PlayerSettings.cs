@@ -45,7 +45,6 @@ public sealed class PlayerSettings
         new(SettingId.FarTrees, SettingKind.Choice, 0, 6, 1, 0, "settingsFarTrees", ChoiceKeys: ["settingsAuto", "settingsOff", "farTrees256", "farTrees512", "farTrees1k", "farTrees2k", "farTrees4k"]),
         new(SettingId.FarTextures, SettingKind.Choice, 0, 3, 1, 2, "settingsFarTextures", ChoiceKeys: ["settingsOff", "farTexturesNear", "farTexturesNormal", "farTexturesWide"]),
         new(SettingId.FarExact, SettingKind.Choice, 0, 5, 1, 0, "settingsFarExact", ChoiceKeys: ["settingsAuto", "settingsOff", "farExact500", "farExact1000", "farExact1500", "farExact2000"]),
-        new(SettingId.Shaders, SettingKind.Toggle, 0, 1, 1, 1, "settingsShaders", ChoiceKeys: OnOff),
         new(SettingId.SunFollowsHour, SettingKind.Toggle, 0, 1, 1, 1, "settingsSun", ChoiceKeys: OnOff),
         new(SettingId.ClimateColours, SettingKind.Toggle, 0, 1, 1, 1, "settingsClimate", ChoiceKeys: OnOff),
         new(SettingId.WaterShader, SettingKind.Toggle, 0, 1, 1, 1, "settingsWater", ChoiceKeys: OnOff),
@@ -146,8 +145,6 @@ public sealed class PlayerSettings
 
     /// <summary>The worker threads setting: 0 for Auto, else 1 to 8 (see <c>WorkerPlan</c> in the game for what Auto is on a machine).</summary>
     public int Workers => Get(SettingId.Workers);
-    /// <summary>Whether the game's own GLSL shaders draw the chunks (B17b); the context may still refuse them, and the effects then draw.</summary>
-    public bool Shaders => Get(SettingId.Shaders) == 1;
 
     /// <summary>Whether the faces are shaded by a sun that follows the hour, with the deeper dusk (B17c; B22's sun per band).</summary>
     public bool SunFollowsHour => Get(SettingId.SunFollowsHour) == 1;
@@ -233,7 +230,6 @@ public sealed class PlayerSettings
             settings._values[(int)SettingId.FarTrees] = clean.EffectiveOf(SettingId.FarTrees);
             settings._values[(int)SettingId.FarTextures] = clean.EffectiveOf(SettingId.FarTextures);
             settings._values[(int)SettingId.FarExact] = clean.EffectiveOf(SettingId.FarExact);
-            settings._values[(int)SettingId.Shaders] = clean.ShadersOff ? 0 : 1;
             settings._values[(int)SettingId.SunFollowsHour] = clean.SunFollowsHourOff ? 0 : 1;
             settings._values[(int)SettingId.ClimateColours] = clean.ClimateColoursOff ? 0 : 1;
             settings._values[(int)SettingId.WaterShader] = clean.WaterShaderOff ? 0 : 1;
@@ -346,11 +342,6 @@ public sealed class PlayerSettings
             }
         }
 
-        if (launch.Shaders is { } shaders)
-        {
-            settings._values[(int)SettingId.Shaders] = shaders ? 1 : 0;
-        }
-
         if (launch.SunFollowsHour is { } sun)
         {
             settings._values[(int)SettingId.SunFollowsHour] = sun ? 1 : 0;
@@ -410,7 +401,6 @@ public sealed class PlayerSettings
         FarTrees: SaveSettings.OmitDefault(SettingId.FarTrees, Get(SettingId.FarTrees)),
         FarTextures: SaveSettings.OmitDefault(SettingId.FarTextures, Get(SettingId.FarTextures)),
         FarExact: SaveSettings.OmitDefault(SettingId.FarExact, Get(SettingId.FarExact)),
-        ShadersOff: !Shaders,
         SunFollowsHourOff: !SunFollowsHour,
         ClimateColoursOff: !ClimateColours,
         WaterShaderOff: !WaterShader,

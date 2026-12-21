@@ -1,5 +1,3 @@
-using Microsoft.Xna.Framework.Graphics;
-
 namespace Vocaterra.Game.Graphics.Far;
 
 /// <summary>
@@ -68,26 +66,4 @@ public static class FarNoise
 
         return pixels;
     }
-
-    /// <summary>Makes the texture on a device: every mip level.</summary>
-    /// <param name="device">The graphics device.</param>
-    public static Texture2D Create(GraphicsDevice device)
-    {
-        var texture = new Texture2D(device, FarTileMesher.NoiseSize, FarTileMesher.NoiseSize, true, SurfaceFormat.Color);
-        for (var level = 0; level < Math.Min(texture.LevelCount, Levels); level++)
-        {
-            var pixels = Pixels(level);
-            texture.SetData(level, null, pixels, 0, pixels.Length);
-        }
-
-        return texture;
-    }
-
-    /// <summary>The sampler: points up close (a cell is a crisp block), the mips between, wrapping.</summary>
-    public static SamplerState Sampler { get; } = new()
-    {
-        Filter = TextureFilter.MinLinearMagPointMipLinear,
-        AddressU = TextureAddressMode.Wrap,
-        AddressV = TextureAddressMode.Wrap,
-    };
 }

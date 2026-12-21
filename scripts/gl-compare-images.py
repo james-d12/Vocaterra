@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B17a: compares two screenshots pixel by pixel (the built-in effect and the GLSL pass). Prints the number of pixels whose largest channel difference
+"""Compares two GL terrain screenshots pixel by pixel. Prints the number of pixels whose largest channel difference
 exceeds each tolerance (0, 2, 8 and 16 of 255), the largest difference and the bounding box of the pixels above 8. Needs Pillow.
 
   python3 scripts/gl-compare-images.py a.png b.png [diff.png]

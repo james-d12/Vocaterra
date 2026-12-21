@@ -24,7 +24,6 @@ namespace Vocaterra.Game.Graphics;
 /// <param name="FarTexturedLevels">B07d: how many of the far view's finest levels carry the block atlas's textures (the Far view textures setting, 2 usually).</param>
 /// <param name="MaxResidentChunks">B07: the most chunks a streamed world keeps resident: an admission cap (once the grid holds this many the residency asks for no more, nearest columns first, so a cap below what the view distance holds leaves the far land to the far view); the chunks behind the player are freed by the residency plan's own eviction, not by the cap.</param>
 /// <param name="GrassDistance">B18: how far from the eye the decorative grass layer is drawn, in blocks; it thins out over the outer half of it.</param>
-/// <param name="Shaders">B17b: whether the level turns the game's own GLSL shaders on (the settings page's Shaders row follows a change of level; every level has them on; the context may still refuse them).</param>
 /// <param name="SunFollowsHour">B17c: whether the level turns the sun following the hour on (B22's sun per band and deeper dusk; every level has it on).</param>
 /// <param name="ClimateColours">B17c: whether the level turns the climate colours on (B22's land tint; every level has them on).</param>
 /// <param name="WaterShader">B17c: whether the level turns the water shader on (the depth tint, the surface's movement and the edge): on at medium and high, off at low.</param>
@@ -50,7 +49,6 @@ public sealed record QualityPreset(
     int MultiSamples = 4,
     double FarBandScale = 1.0,
     int FarTexturedLevels = 2,
-    bool Shaders = true,
     bool SunFollowsHour = true,
     bool ClimateColours = true,
     bool WaterShader = true,

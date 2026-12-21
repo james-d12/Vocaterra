@@ -5,7 +5,7 @@ using Vocaterra.Game.Graphics.Gl;
 
 namespace Vocaterra.Game.Tests.Graphics.Far;
 
-/// <summary>B17c: a far tile on the card in the game's own program's form counts as on the card as a tile in MonoGame's form does: it is a tile made again, not a new one, and it is built.</summary>
+/// <summary>An uploaded tile with a pending replacement stays drawable while new tiles take priority.</summary>
 public sealed class FarGlFormTests
 {
     [Fact]
@@ -21,6 +21,6 @@ public sealed class FarGlFormTests
 
         FarUploads.Choose([replaced, fresh], 7, 1_000_000, chosen);
 
-        Assert.Equal([fresh, replaced], chosen); // new tiles before tiles made again, as for the effects' form
+        Assert.Equal([fresh, replaced], chosen); // new tiles before tiles made again
     }
 }

@@ -423,49 +423,15 @@ public sealed class PlayerSettingsTests
     }
 
     [Fact]
-    public void Given_ANewGame_When_TheShadersAreRead_Then_TheyAreOnAndTheRowIsInTheGraphicsGroup()
+    public void LegacyShadersOffIsIgnoredAndOmittedOnResave()
     {
-        var settings = new PlayerSettings();
-        Assert.True(settings.Shaders);
-        Assert.Equal(SettingKind.Toggle, PlayerSettings.Spec(SettingId.Shaders).Kind);
-        var rows = MenuRows.Tabs(settings, null).Single(static tab => tab.Tab == SettingsTab.Graphics).Rows.ToList();
-        var effects = rows.FindIndex(static row => row.LabelKey == "subEffects");
-        var shaders = rows.FindIndex(static row => row.Id == nameof(SettingId.Shaders));
-        Assert.True(effects >= 0 && shaders > effects, "the Shaders row stands under the effects' subheading on the Graphics tab");
-        Assert.Equal("Shaders", TestGame.Locale.Ui(PlayerSettings.Spec(SettingId.Shaders).LabelKey));
-        Assert.Equal("Shaders and effects", TestGame.Locale.Ui("subEffects"));
-        var changed = new List<SettingId>();
-        settings.Changed += changed.Add;
-        settings.Set(SettingId.Shaders, 0);
-        settings.Set(SettingId.Shaders, 0);
-        Assert.Equal([SettingId.Shaders], changed);
-        Assert.False(settings.Shaders);
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Given_TheShadersSetting_When_SavedAndLoaded_Then_ItComesBackAndTheDefaultIsLeftOut(bool on)
-    {
-        var settings = new PlayerSettings();
-        settings.Set(SettingId.Shaders, on ? 1 : 0);
-        var saved = settings.ToSave();
-        Assert.Equal(!on, saved.ShadersOff);
-        Assert.Equal(on, PlayerSettings.Resolve(saved).Shaders);
+        var saved = new SaveSettings(SoundVolumes.Default, ShadersOff: true, FarLightOff: true);
         var json = System.Text.Json.JsonSerializer.Serialize(saved);
-        Assert.Equal(!on, json.Contains("ShadersOff", StringComparison.Ordinal)); // written only when off: a save of the default is byte for byte what it was
-        Assert.Equal(on, PlayerSettings.Resolve(System.Text.Json.JsonSerializer.Deserialize<SaveSettings>(json)!).Shaders);
-    }
+        var settings = PlayerSettings.Resolve(System.Text.Json.JsonSerializer.Deserialize<SaveSettings>(json)!);
 
-    [Fact]
-    public void Given_ASaveWithoutTheShadersField_When_Resolved_Then_TheyAreOnAndTheLaunchOptionWins()
-    {
-        Assert.True(PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default)).Shaders);
-        var off = new SaveSettings(SoundVolumes.Default, ShadersOff: true);
-        Assert.False(PlayerSettings.Resolve(off).Shaders);
-        Assert.True(PlayerSettings.Resolve(off, new LaunchSettings(Shaders: true)).Shaders);
-        Assert.False(PlayerSettings.Resolve(null, new LaunchSettings(Shaders: false)).Shaders);
-        Assert.True(PlayerSettings.Resolve(null, new LaunchSettings()).Shaders);
+        Assert.False(settings.FarLight);
+        Assert.DoesNotContain("ShadersOff", System.Text.Json.JsonSerializer.Serialize(settings.ToSave()), StringComparison.Ordinal);
+        Assert.DoesNotContain(MenuRows.Tabs(settings, null).SelectMany(tab => tab.Rows), row => row.Id == "Shaders");
     }
 
     // B17c: the graphics effects of the settings page's Graphics group (D-game-34 item 43), each a toggle on by default, saved only when off, read back, and a launch option each.
@@ -479,7 +445,7 @@ public sealed class PlayerSettingsTests
     ];
 
     [Fact]
-    public void Given_TheGraphicsEffects_When_ANewGameStarts_Then_EachIsOnAndInTheGraphicsGroupWithTheShaders()
+    public void Given_TheGraphicsEffects_When_ANewGameStarts_Then_EachIsOnAndInTheGraphicsGroup()
     {
         var settings = new PlayerSettings();
         var rows = MenuRows.Tabs(settings, null).Single(static tab => tab.Tab == SettingsTab.Graphics).Rows.ToList();
@@ -500,7 +466,7 @@ public sealed class PlayerSettingsTests
         }
 
         // B18's grass slider and the window's antialiasing moved into the group, beside the shaders (B17c).
-        foreach (var moved in new[] { SettingId.Shaders, SettingId.Grass, SettingId.Msaa })
+        foreach (var moved in new[] { SettingId.Grass, SettingId.Msaa })
         {
             var row = rows.FindIndex(r => r.Id == moved.ToString());
             Assert.True(row > effects, $"{moved} is in the effects' group");

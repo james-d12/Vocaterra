@@ -101,7 +101,7 @@ public sealed class MenuMetricsTests
         var layout = new MenuLayout(1280, 720, MenuPage.Settings, TabWidths);
         Assert.Equal(MenuRowKind.Subheading, rows[4].Kind);
         var shown = layout.Row(1);
-        Assert.Equal(4 + 1, metrics.HitAt(MenuPage.Settings, 4, shown.X + 20, shown.Y + 5)?.Index); // scrolled by 4: the first shown row is the subheading (not hit), the next the Shaders toggle
+        Assert.Equal(4 + 1, metrics.HitAt(MenuPage.Settings, 4, shown.X + 20, shown.Y + 5)?.Index); // scrolled by 4: the first shown row is the subheading (not hit), the next the antialiasing row
         Assert.Null(metrics.HitAt(MenuPage.Settings, 4, shown.X + 20, layout.Row(0).Y + 5));
 
         var slider = MenuRows.Tabs(new PlayerSettings(), null)[0].Rows;

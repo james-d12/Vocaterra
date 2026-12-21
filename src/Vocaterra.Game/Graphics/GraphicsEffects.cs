@@ -11,7 +11,7 @@ namespace Vocaterra.Game.Graphics;
 /// <param name="ClimateColours">The grass and the oak leaves take the colour of their climate.</param>
 /// <param name="WaterShader">The water's depth tint, the movement of its surface and the edge at grazing angles.</param>
 /// <param name="HeightFog">The haze lies thicker in the low land.</param>
-/// <param name="FarLight">The far view is drawn through the chunks' program, in the same sun, fog and haze.</param>
+/// <param name="FarLight">Apply directional sunlight and height fog to the far terrain.</param>
 public sealed record GraphicsEffects(bool SunFollowsHour = true, bool ClimateColours = true, bool WaterShader = true, bool HeightFog = true, bool FarLight = true)
 {
     /// <summary>Every effect on: the look of a new game at the high level.</summary>

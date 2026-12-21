@@ -2,13 +2,14 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Silk.NET.OpenGL;
 using Vocaterra.Game.Core.Tests.TestSupport;
+using Vocaterra.Game.Graphics.Blocks;
 using Vocaterra.Game.Graphics.Gl;
 using Vocaterra.Game.Graphics.World;
 using Vocaterra.Game.Startup;
 
 namespace Vocaterra.Game.Tests.Graphics.Gl;
 
-/// <summary>The game's own GLSL passes (B17a, B17b): the sources are embedded and agree with each other, the default and the fallback are what they are, and the built-in path is the one the effects draw when the pass is not there.</summary>
+/// <summary>Terrain shader contracts and integration with MonoGame on a live GL context.</summary>
 public sealed class GlShaderTests
 {
     [Fact]
@@ -92,43 +93,17 @@ public sealed class GlShaderTests
     }
 
     [Fact]
-    public void TheShadersAreOnByDefaultAndTheOptionSaysOnOrOff()
+    public void LegacyShaderFlagsCannotDisableTerrainRendering()
     {
-        Assert.True(LaunchOptions.TryParse([], out var plain, out var error), error);
-        Assert.Null(plain.GlShaders); // the saved setting decides, and its default is on
-        Assert.True(LaunchOptions.TryParse(["--gl-shaders"], out var bare, out error), error);
-        Assert.True(bare.GlShaders);
-        Assert.True(LaunchOptions.TryParse(["--gl-shaders", "on"], out var on, out error), error);
-        Assert.True(on.GlShaders);
-        Assert.True(LaunchOptions.TryParse(["--gl-shaders", "off"], out var off, out error), error);
-        Assert.False(off.GlShaders);
-        Assert.True(LaunchOptions.TryParse(["--gl-shaders", "off", "--quality", "low"], out var more, out error), error);
-        Assert.False(more.GlShaders);
-        Assert.Equal(Vocaterra.Game.Core.Menu.QualityLevel.Low, more.Quality);
-        Assert.Contains("--gl-shaders [on|off]", LaunchOptions.Usage, StringComparison.Ordinal);
+        Assert.True(LaunchOptions.TryParse(["--gl-shaders"], out _, out var error), error);
+        Assert.True(LaunchOptions.TryParse(["--gl-shaders", "on", "--quality", "low"], out var on, out error), error);
+        Assert.Equal(Vocaterra.Game.Core.Menu.QualityLevel.Low, on.Quality);
+        Assert.False(LaunchOptions.TryParse(["--gl-shaders", "off"], out _, out error));
+        Assert.Contains("OpenGL 3.3", error, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void TheEffectsDrawWhenThePassIsNotThereAndOnlyTheSceneMakesAPass()
-    {
-        // The pass is made in one place (the scene drawer, from the Shaders setting); no other file under src/ makes or sets one, and the renderer draws through the effects whenever its pass is null.
-        var makers = Directory.EnumerateFiles(Repo.Path("src", "Vocaterra.Game"), "*.cs", SearchOption.AllDirectories)
-            .Where(static file => !file.Contains($"{Path.DirectorySeparatorChar}Gl{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
-            .Where(static file => File.ReadAllText(file).Contains("GlChunkPass.TryCreate", StringComparison.Ordinal))
-            .Select(static file => Path.GetFileName(file))
-            .ToList();
-        Assert.Equal(["SceneDrawer.cs"], makers);
-        var drawer = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "SceneDrawer.cs"));
-        Assert.Equal(2, drawer.Split("SetGlPass(").Length - 1); // on (the pass) and off (null)
-        Assert.Contains("gl: shaders not used, the effects draw as always: {glError}", drawer, StringComparison.Ordinal); // the one clear log line of a context or a shader that fails
-        var renderer = ReadVoxelRendererSources();
-        Assert.Contains("_glPass is not null ? DrawChunksGl(camera, tick, highlight, avatar, plotOutlines) : DrawChunksEffects(camera, tick, highlight, avatar, plotOutlines);", renderer, StringComparison.Ordinal);
-        Assert.Contains("var (opaque, opaqueQuads) = Upload(result.Opaque);", renderer, StringComparison.Ordinal); // the effects' upload (B21: of the vertices a worker made), untouched
-        Assert.Contains("_solid.CurrentTechnique.Passes[0].Apply();", renderer, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void TheContextBelowThreeThreeFallsBackToTheEffects()
+    public void TerrainRequiresOpenGlThreeThree()
     {
         var old = new GlInfo("2.1 Mesa", "r", "v", "1.20", 2, 1, false, false, false, false, false, false, false, false, false, false, 4096, 256);
         var current = old with { Major = 3, Minor = 3 };
@@ -153,13 +128,9 @@ public sealed class GlShaderTests
     public void TheFrameHasOneStateScopeAndNoMonoGameCallStandsInsideIt()
     {
         var source = ReadVoxelRendererSources();
-        var start = source.IndexOf("private double DrawChunksGl(", StringComparison.Ordinal);
-        Assert.True(start > 0, "the GL path's method");
-        var body = source[start..source.IndexOf("private void DrawGlow()", start, StringComparison.Ordinal)];
-        Assert.Equal(1, body.Split("pass.Begin(").Length - 1);
-        Assert.Equal(1, body.Split("pass.End()").Length - 1);
-        var begin = body.IndexOf("pass.Begin(", StringComparison.Ordinal);
-        var scope = body[body.IndexOf('\n', begin)..body.IndexOf("pass.End()", StringComparison.Ordinal)]; // after the call that opens it (its arguments are read before the state is touched)
+        var start = source.IndexOf("private void DrawTerrain(", StringComparison.Ordinal);
+        Assert.True(start > 0);
+        var scope = source[start..source.IndexOf("private (float R, float G, float B) FigureLight", start, StringComparison.Ordinal)];
         foreach (var forbidden in new[] { "_device.", "_solid.", "_effect.", "DrawChunk(", "DrawDynamic(", "DrawFiguresAndOverlays(", "Passes[0].Apply" })
         {
             Assert.DoesNotContain(forbidden, scope, StringComparison.Ordinal);
@@ -234,12 +205,8 @@ public sealed class GlShaderTests
     [GlFact]
     public void TheStateScopeRestoresEverythingItCapturedAfterEveryKindOfDraw()
     {
-        var game = GlProbeGame.Shared;
-        var device = game.GraphicsDevice;
-        using var atlas = White(device, 8, 8, mips: true);
-        using var water = White(device, 64, 64, mips: true);
-        using var pass = GlChunkPass.TryCreate(device, atlas, [water], 16, static _ => { }, out var error);
-        Assert.True(pass is not null, error);
+        _ = GlProbeGame.Shared;
+        using var pass = CreatePass();
         var gl = pass.Gl;
 
         // The shared context is put back as it was when the test is over (MonoGame's cache of it must stay true for the tests that draw next).
@@ -282,21 +249,22 @@ public sealed class GlShaderTests
         var vertices = Quad(0, 0, 1, 1, -3);
         using var buffer = pass.Upload(vertices, 1);
         Assert.NotNull(buffer);
-        pass.Begin(Matrix.Identity, Matrix.CreatePerspectiveFieldOfView(1f, 1f, 0.1f, 100f), Vector3.One, 1000f, 2000f, new Viewport(0, 0, 64, 64), 64, renderTarget: false);
-        Assert.True(pass.InScope);
-        foreach (var kind in Enum.GetValues<GlPassKind>())
+        using (pass.Begin(Matrix.Identity, Matrix.CreatePerspectiveFieldOfView(1f, 1f, 0.1f, 100f), Vector3.One, 1000f, 2000f, new Viewport(0, 0, 64, 64), 64, renderTarget: false))
         {
-            pass.Use(kind);
-            if (kind == GlPassKind.Water)
+            Assert.True(pass.InScope);
+            foreach (var kind in Enum.GetValues<GlPassKind>())
             {
-                pass.SetWaterFrame(0);
-            }
+                pass.Use(kind);
+                if (kind == GlPassKind.Water)
+                {
+                    pass.SetWaterFrame(0);
+                }
 
-            pass.SetDiffuse(Vector3.One);
-            pass.Draw(buffer);
+                pass.SetDiffuse(Vector3.One);
+                pass.Draw(buffer);
+            }
         }
 
-        pass.End();
         Assert.False(pass.InScope);
         Assert.Equal(before, Snapshot(gl));
         Assert.Equal(0, pass.Errors.Count);
@@ -307,15 +275,13 @@ public sealed class GlShaderTests
     {
         var game = GlProbeGame.Shared;
         var device = game.GraphicsDevice;
-        using var atlas = White(device, 8, 8, mips: true);
-        using var water = White(device, 64, 64, mips: true);
-        using var pass = GlChunkPass.TryCreate(device, atlas, [water], 16, static _ => { }, out var error);
-        Assert.True(pass is not null, error);
+        using var pass = CreatePass();
         var projection = Matrix.CreatePerspectiveFieldOfView(1.2f, 1f, 0.1f, 100f);
         var view = Matrix.Identity;
         var quad = Quad(-0.5f, 0.2f, 1.5f, 1.2f, -3f); // up and to the right of the middle: a flip shows
         using var buffer = pass.Upload(quad, 1);
         Assert.NotNull(buffer);
+        using var atlas = White(device, 8, 8, mips: true);
         foreach (var target in new[] { true, false })
         {
             using var rt = new RenderTarget2D(device, 64, 64, false, SurfaceFormat.Color, DepthFormat.Depth24);
@@ -334,10 +300,9 @@ public sealed class GlShaderTests
                 device.SamplerStates[0] = SamplerState.PointClamp;
                 if (throughPass)
                 {
-                    pass.Begin(view, projection, Vector3.One, 1000f, 2000f, device.Viewport, device.PresentationParameters.BackBufferHeight, target);
+                    using var scope = pass.Begin(view, projection, Vector3.One, 1000f, 2000f, device.Viewport, device.PresentationParameters.BackBufferHeight, target);
                     pass.SetDiffuse(Vector3.One);
                     pass.Draw(buffer);
-                    pass.End();
                 }
                 else
                 {
@@ -384,10 +349,7 @@ public sealed class GlShaderTests
     {
         var game = GlProbeGame.Shared;
         var device = game.GraphicsDevice;
-        using var atlas = White(device, 8, 8, mips: true);
-        using var water = White(device, 64, 64, mips: true);
-        using var pass = GlChunkPass.TryCreate(device, atlas, [water], 16, static _ => { }, out var error);
-        Assert.True(pass is not null, error);
+        using var pass = CreatePass();
         var direction = Vector3.Normalize(new Vector3(-1f, 0.2f, -0.1f));
         var sun = new SunLightState((direction.X, direction.Y, direction.Z), (0.88f, 0.56f, 0.46f));
         const float glowStrength = 0.5f;
@@ -415,9 +377,11 @@ public sealed class GlShaderTests
             device.DepthStencilState = DepthStencilState.Default;
             device.RasterizerState = RasterizerState.CullClockwise;
             device.BlendState = BlendState.Opaque;
-            pass.Begin(Matrix.Identity, projection, Vector3.One, 1000f, 2000f, device.Viewport, device.PresentationParameters.BackBufferHeight, renderTarget: false, frame);
-            pass.Draw(buffer);
-            pass.End();
+            using (pass.Begin(Matrix.Identity, projection, Vector3.One, 1000f, 2000f, device.Viewport, device.PresentationParameters.BackBufferHeight, renderTarget: false, frame))
+            {
+                pass.Draw(buffer);
+            }
+
             var pixels = new Color[device.PresentationParameters.BackBufferWidth * device.PresentationParameters.BackBufferHeight];
             device.GetBackBufferData(pixels);
             var centre = pixels[(pixels.Length / 2) + (device.PresentationParameters.BackBufferWidth / 2)];
@@ -427,6 +391,58 @@ public sealed class GlShaderTests
         }
 
         Assert.Equal(0, pass.Errors.Count);
+    }
+
+    [GlFact]
+    public void FailedDrawRestoresStateAndFarTilesReuseTheirVertexArrays()
+    {
+        var device = GlProbeGame.Shared.GraphicsDevice;
+        using var pass = CreatePass();
+        var gl = pass.Gl;
+        var before = Snapshot(gl);
+        var vertices = new VertexPositionColorTexture[4];
+        using var tile = pass.UploadFar(vertices, 4, [0, 1, 2, 0, 2, 3], null, 6);
+        using var wide = pass.UploadFar(vertices, 4, null, [0, 1, 2, 0, 2, 3], 6);
+        int firstArray = 0;
+        var viewport = device.Viewport;
+
+        void Draw(bool fail)
+        {
+            using var scope = pass.Begin(Matrix.Identity, Matrix.Identity, Vector3.Zero, 0, 1, viewport, viewport.Height, false, farLight: !fail);
+            pass.Use(GlPassKind.FarLand);
+            var atlas = gl.GetInteger(GLEnum.TextureBinding2D);
+            pass.SetFarTexture(true);
+            Assert.Equal(atlas, gl.GetInteger(GLEnum.TextureBinding2D));
+            Assert.NotEqual(0, gl.GetInteger(GLEnum.SamplerBinding));
+            pass.DrawFar(tile, 0, 6);
+            var current = gl.GetInteger(GLEnum.VertexArrayBinding);
+            if (fail)
+            {
+                firstArray = current;
+                throw new InvalidOperationException("Interrupted terrain draw");
+            }
+
+            Assert.Equal(firstArray, current);
+            pass.SetFarTexture(false);
+            Assert.NotEqual(atlas, gl.GetInteger(GLEnum.TextureBinding2D));
+            Assert.Equal(0, gl.GetInteger(GLEnum.SamplerBinding));
+            pass.DrawFar(wide, 3, 3);
+            Assert.NotEqual(firstArray, gl.GetInteger(GLEnum.VertexArrayBinding));
+        }
+
+        Assert.Throws<InvalidOperationException>(() => Draw(true));
+        Assert.False(pass.InScope);
+        Assert.Equal(before, Snapshot(gl));
+        Draw(false);
+        Assert.Equal(before, Snapshot(gl));
+        Assert.Equal(0, pass.Errors.Count);
+    }
+
+    private static GlChunkPass CreatePass()
+    {
+        var pass = GlChunkPass.TryCreate(BlockArt.AtlasPixels(), 16, static _ => { }, out var error);
+        Assert.True(pass is not null, error);
+        return pass;
     }
 
     private static Texture2D White(GraphicsDevice device, int width, int height, bool mips)
@@ -448,12 +464,13 @@ public sealed class GlShaderTests
     private static MeshVertex[] Quad(float x0, float y0, float x1, float y1, float z)
     {
         var white = MeshVertex.Pack(255, 255, 255);
+        var (u0, v0, u1, v1) = BlockAtlasLayout.Uv(BlockCell.White);
         return
         [
-            new MeshVertex(x0, y0, z, white, 0.25f, 0.75f),
-            new MeshVertex(x1, y0, z, white, 0.75f, 0.75f),
-            new MeshVertex(x1, y1, z, white, 0.75f, 0.25f),
-            new MeshVertex(x0, y1, z, white, 0.25f, 0.25f),
+            new MeshVertex(x0, y0, z, white, u0, v1),
+            new MeshVertex(x1, y0, z, white, u1, v1),
+            new MeshVertex(x1, y1, z, white, u1, v0),
+            new MeshVertex(x0, y1, z, white, u0, v0),
         ];
     }
 

@@ -67,10 +67,8 @@ public sealed class FarViewStandInClipTests(ITestOutputHelper output) : FarViewT
         }
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Given_AFreshFillAndAWalkOfTheEye_When_EveryFrameIsAssembled_Then_NoGroundIsDrawnTwiceNoFineLeafLosesItsGroundAndNoCellGoesFineCoarseFine(bool gl)
+    [Fact]
+    public void Given_AFreshFillAndAWalkOfTheEye_When_EveryFrameIsAssembled_Then_NoGroundIsDrawnTwiceNoFineLeafLosesItsGroundAndNoCellGoesFineCoarseFine()
     {
         using var pool = new JobPool(0);
         var view = Make(pool, Wide);
@@ -94,7 +92,6 @@ public sealed class FarViewStandInClipTests(ITestOutputHelper output) : FarViewT
             return frame >= at;
         }
 
-        _ = view.UsePath(gl, static _ => { }); // the game's own program or MonoGame's effects (B47): stand-ins are drawn inside their windows in both
         var meshes = new Dictionary<FarTileKey, FarTileMesh>();
         var verified = new HashSet<string>();
         view.SetNearReady(Ready);
