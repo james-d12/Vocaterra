@@ -1,0 +1,48 @@
+{"source":"draft","text":"Hoy yo necesita agua.","errors":[{"tag":"conj.person","actual":"necesita","expected":"necesito"}]}
+{"source":"draft","text":"Hoy yo necesito agua.","errors":[]}
+{"source":"draft","text":"Tú también quiero pescado.","errors":[{"tag":"conj.person","actual":"quiero","expected":"quieres"}]}
+{"source":"draft","text":"Tú también quieres pescado.","errors":[]}
+{"source":"draft","text":"Nosotros compra pan en la tienda.","errors":[{"tag":"conj.person","actual":"compra","expected":"compramos"}]}
+{"source":"draft","text":"Nosotros compramos pan en la tienda.","errors":[]}
+{"source":"draft","text":"Mis amigos trabaja en el campo.","errors":[{"tag":"conj.person","actual":"trabaja","expected":"trabajan"}]}
+{"source":"draft","text":"Mis amigos trabajan en el campo.","errors":[]}
+{"source":"draft","text":"La hija del pescador venden pescado.","errors":[{"tag":"conj.person","actual":"venden","expected":"vende"}]}
+{"source":"draft","text":"La hija del pescador vende pescado.","errors":[]}
+{"source":"draft","text":"Me gusta las manzanas verdes.","errors":[{"tag":"conj.person","actual":"gusta","expected":"gustan"}]}
+{"source":"draft","text":"Me gustan las manzanas verdes.","errors":[]}
+{"source":"draft","text":"¿Dónde vive tus amigos?","errors":[{"tag":"conj.person","actual":"vive","expected":"viven"}]}
+{"source":"draft","text":"¿Dónde viven tus amigos?","errors":[]}
+{"source":"draft","text":"Ellas se llama Luz y Mar.","errors":[{"tag":"conj.person","actual":"llama","expected":"llaman"}]}
+{"source":"draft","text":"Ellas se llaman Luz y Mar.","errors":[]}
+{"source":"draft","text":"Necesito tres moneda para comprar pan.","errors":[{"tag":"noun.number","actual":"moneda","expected":"monedas"}]}
+{"source":"draft","text":"Necesito tres monedas para comprar pan.","errors":[]}
+{"source":"draft","text":"Quiero comprar dos naranja para mi hermana.","errors":[{"tag":"noun.number","actual":"naranja","expected":"naranjas"}]}
+{"source":"draft","text":"Quiero comprar dos naranjas para mi hermana.","errors":[]}
+{"source":"draft","text":"Las casas del pueblo son pequeña.","errors":[{"tag":"noun.number","actual":"pequeña","expected":"pequeñas"}]}
+{"source":"draft","text":"Las casas del pueblo son pequeñas.","errors":[]}
+{"source":"draft","text":"Tengo dos hermano en el pueblo.","errors":[{"tag":"noun.number","actual":"hermano","expected":"hermanos"}]}
+{"source":"draft","text":"Tengo dos hermanos en el pueblo.","errors":[]}
+{"source":"draft","text":"¿Cuánto cuesta el camisa roja?","errors":[{"tag":"gender.agree","actual":"el","expected":"la"}]}
+{"source":"draft","text":"¿Cuánto cuesta la camisa roja?","errors":[]}
+{"source":"draft","text":"Quiero una manzana rojo, por favor.","errors":[{"tag":"gender.agree","actual":"rojo","expected":"roja"}]}
+{"source":"draft","text":"Quiero una manzana roja, por favor.","errors":[]}
+{"source":"draft","text":"La casa del pescador es pequeño.","errors":[{"tag":"gender.agree","actual":"pequeño","expected":"pequeña"}]}
+{"source":"draft","text":"La casa del pescador es pequeña.","errors":[]}
+{"source":"draft","text":"Las manzanas de la tienda están maduros.","errors":[{"tag":"gender.agree","actual":"maduros","expected":"maduras"}]}
+{"source":"draft","text":"Las manzanas de la tienda están maduras.","errors":[]}
+{"source":"draft","text":"Ayer yo compro pan y hoy vendo pescado.","errors":[{"tag":"conj.tense","actual":"compro","expected":"compré"}]}
+{"source":"draft","text":"Ayer yo compré pan y hoy vendo pescado.","errors":[]}
+{"source":"draft","text":"Ayer yo como pan en casa.","errors":[{"tag":"conj.tense","actual":"como","expected":"comí"}]}
+{"source":"draft","text":"Ayer yo comí pan en casa.","errors":[]}
+{"source":"draft","text":"Voy a compro fruta en el mercado.","errors":[{"tag":"conj.tense","actual":"compro","expected":"comprar"}]}
+{"source":"draft","text":"Voy a comprar fruta en el mercado.","errors":[]}
+{"source":"draft","text":"Quiero como pescado con pan.","errors":[{"tag":"conj.tense","actual":"como","expected":"comer"}]}
+{"source":"draft","text":"Quiero comer pescado con pan.","errors":[]}
+{"source":"draft","text":"Yo teno hambre y quiero comer.","errors":[{"tag":"conj.irregular","actual":"teno","expected":"tengo"}]}
+{"source":"draft","text":"Yo tengo hambre y quiero comer.","errors":[]}
+{"source":"draft","text":"Yo podo comprar tres manzanas.","errors":[{"tag":"conj.irregular","actual":"podo","expected":"puedo"}]}
+{"source":"draft","text":"Yo puedo comprar tres manzanas.","errors":[]}
+{"source":"draft","text":"¿Dónde es la tienda de ropa?","errors":[{"tag":"ser_estar","actual":"es","expected":"está"}]}
+{"source":"draft","text":"¿Dónde está la tienda de ropa?","errors":[]}
+{"source":"draft","text":"Las casas del pueblo son aquí.","errors":[{"tag":"ser_estar","actual":"son","expected":"están"}]}
+{"source":"draft","text":"Las casas del pueblo están aquí.","errors":[]}
