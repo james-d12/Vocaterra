@@ -28,6 +28,9 @@ public class ModifiedSubjectTests
 
     [Theory]
     [InlineData("La mayoría de los niños comen pan.")]
+    [InlineData("Una multitud de personas esperan.")]
+    [InlineData("El entrenamiento es aquí.")]
+    [InlineData("El entrenamiento del equipo es en la plaza.")]
     [InlineData("La mitad de las manzanas son rojas.")]
     [InlineData("La hija del pescador y la madre venden pescado.")]
     [InlineData("La hija del pescador. Venden pescado.")]

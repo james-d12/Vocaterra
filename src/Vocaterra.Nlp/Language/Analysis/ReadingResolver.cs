@@ -139,6 +139,7 @@ internal static class ReadingResolver
             state.ApplyLocalSyntax();
         }
 
+        state.ResolveInitialModal();
         state.ResolveFinalAdjective();
         return state.ChooseCharitably(cost);
     }
@@ -776,7 +777,7 @@ internal static class ReadingResolver
         //  - a noun, and no adjective, before a word that can only be a noun and says no time, which a noun would run into (quiero vendo madera: two bare nouns make
         //    no phrase);
         //  - a conjunction or an adverb, before a phrase that a determiner or a noun-modifying adverb opens and that says no time (debo como más fruta, debo como un
-        //    pan) or before a likely bare object (quiero como pescado), with no object pronoun before the modal (te quiero como a un hermano).
+        //    pan), with no object pronoun before the modal (te quiero como a un hermano).
         // Left to the other rules and the fallback: a word that is also a preposition, a pronoun, a determiner or a verb without a person; a noun that a modal which
         // takes nouns may take (quiero vino, necesito pago, quiero vino blanco, quiero vino el domingo); an adjective after such a modal (quiero lleno el vaso); and the
         // conjunction before anything else (necesito como mínimo dos panes, puedo como mucho dos, quiero como postre fruta).
@@ -807,9 +808,31 @@ internal static class ReadingResolver
                 && next < Count && _breaks?.Contains(complement) != true && _breaks?.Contains(next) != true
                 // With a noun-taking modal, a numeral can indicate approximation (quiero como dos panes).
                 && !(_rules.ModalTakesNounObject(modal) && All(next, static r => r.Pos == LexiconSchema.Numeral))
-                && (OpensDeterminedPhrase(next)
-                    || HasReading(complement, v => IsIndicativeVerb(complement, v)
-                        && HasReading(next, n => n.Pos == LexiconSchema.Noun && _rules.IsLikelyBareObject(v.Lemma, n.Lemma))));
+                && OpensDeterminedPhrase(next);
+        }
+
+        // Use a bare object as evidence only after explicit grammar bindings. A spoken clause can end at
+        // the modal without punctuation (cuando puedo como pan). A second noun phrase can signal a role
+        // (quiero como fruta una manzana), so require a final object or one followed by a preposition.
+        public void ResolveInitialModal()
+        {
+            if (Count < 3)
+            {
+                return;
+            }
+
+            var index = IsCertainSubjectPronoun(0) ? 1 : 0;
+            var complement = ModalComplement(index, out _);
+            var noun = complement + 1;
+            if (complement < 0 || noun >= Count || (noun + 1 < Count && !IsCertainPreposition(noun + 1))
+                || _breaks?.Contains(complement) == true || _breaks?.Contains(noun) == true
+                || !HasReading(complement, static r => r.Pos is LexiconSchema.Conjunction or LexiconSchema.Adverb))
+            {
+                return;
+            }
+
+            Narrow(complement, v => IsIndicativeVerb(complement, v)
+                && HasReading(noun, n => n.Pos == LexiconSchema.Noun && _rules.IsLikelyBareObject(v.Lemma, n.Lemma)), "R.verb-after-modal");
         }
 
         // M66: a phrase that is no phrase of time starts at index, opened by a determiner (un pan, dos panes, la fruta) or a noun-modifying adverb before a noun (más
