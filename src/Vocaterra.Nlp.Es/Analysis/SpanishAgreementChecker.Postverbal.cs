@@ -175,6 +175,13 @@ internal sealed partial class SpanishAgreementChecker
 
                 number = SubjectNumber(phrase, timeIsSubject: true) ?? copula.Number;
             }
+            else if (IsFinalPlaceAdverb(i) && copula.Person == "3"
+                && TryFindPreverbalSubject(i, out var subject, includeDe: true) && !subject.Lone
+                && subject.Phrases.All(p => p.Determiners.Exists(IsDefiniteDeterminer) && !IsEventNounAt(p.Head))
+                && !_breaks.Any(b => b > StartOf(subject.Phrases[^1]) && b <= i + 1))
+            {
+                number = subject.Number;
+            }
             else if (PlaceFollowsEn(i) && TryFindSubjectOfPlace(i, copula, out var subjectNumber))
             {
                 number = subjectNumber;
@@ -191,6 +198,14 @@ internal sealed partial class SpanishAgreementChecker
                 Add(ErrorTags.SerEstar, i, i, expected, TextOf(i), "C.ser-of-place");
             }
         }
+    }
+
+    // Only a complete location predicate, never an adverb before an adjective (las casas son aquí más caras).
+    private bool IsFinalPlaceAdverb(int copula)
+    {
+        var adverb = copula + 1;
+        return adverb < _tokens.Count && (adverb + 1 == _tokens.Count || _sentenceBreaks.Contains(adverb + 1))
+            && HasReading(adverb, static r => r.Pos == LexiconSchema.Adverb && SpanishAnalysisTables.IsDeicticPlaceAdverb(r.Lemma));
     }
 
     // M69: en right after the copula at index, and after it a noun phrase of a place: one with a determiner that is no numeral (en el pueblo, en la plaza, en mi casa,
@@ -239,7 +254,7 @@ internal sealed partial class SpanishAgreementChecker
             p--;
         }
 
-        if (copula.Person != "3" || !TryFindPreverbalSubject(copulaIndex, out var subject) || subject.Lone || HasEventSubject(copulaIndex, copulaIndex))
+        if (copula.Person != "3" || !TryFindPreverbalSubject(copulaIndex, out var subject, includeDe: true) || subject.Lone || HasEventSubject(copulaIndex, copulaIndex))
         {
             return false;
         }
@@ -262,12 +277,23 @@ internal sealed partial class SpanishAgreementChecker
             return true;
         }
 
-        if (lemma == "quedar" && verbIndex > 0 && SpanishAnalysisTables.IsLocationQuestionWord(TextOf(verbIndex - 1)))
+        if (verbIndex > 0 && SpanishAnalysisTables.IsLocationQuestionWord(TextOf(verbIndex - 1)))
         {
-            return true;
+            return lemma == "quedar" || (lemma == "vivir" && IsResidenceQuestion(verbIndex));
         }
 
         return SpanishAnalysisTables.IsPriceVerb(lemma) && FollowsPriceQuestionWord(verbIndex);
+    }
+
+    // Vivir can take a direct object (vivir una experiencia). Only infer a resident from a definite
+    // personal relationship right after the verb. Bare or detached names can be vocatives.
+    private bool IsResidenceQuestion(int verb)
+    {
+        return (verb == 1 || _sentenceBreaks.Contains(verb - 1))
+            && TryReadNounPhrase(verb + 1, out var phrase)
+            && phrase.Determiners.Exists(IsDefiniteDeterminer)
+            && !_breaks.Any(b => b >= verb && b <= phrase.Last)
+            && HasReading(phrase.Head, static r => r.Pos == LexiconSchema.Noun && SpanishAnalysisTables.IsRelationshipNoun(r.Lemma));
     }
 
     // M69: the phrase is opened by an article and nothing else among its determiners (la herrería, el pan, un pan), and no de follows it.

@@ -47,7 +47,7 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 /// (<see cref="IAnalysisRules.IsModalVerb"/>: <c>poder</c>, <c>querer</c>, <c>deber</c>, <c>necesitar</c>, <c>tener que</c>) that can be a finite verb of the
 /// indicative is that verb, the learner's slip for the infinitive, where its other readings cannot stand there: a noun or an adjective after a modal that takes no
 /// noun (<c>puedo pago</c>), a noun before a word that can only be a noun (<c>quiero vendo madera</c>), and a conjunction or an adverb before a phrase opened by a
-/// determiner or <c>más</c> (<c>debo como más fruta</c>); a noun the modal may take stays to the fallback (<c>quiero vino</c>, <c>necesito pago</c>).
+/// determiner, <c>más</c> or a likely bare object (<c>debo como más fruta</c>, <c>quiero como pan</c>); a noun the modal may take stays to the fallback (<c>quiero vino</c>, <c>necesito pago</c>).
 /// M73: a word that is a noun and a finite verb right after the interrogative quantifier in any of its forms is the verb before a neuter pronoun
 /// (<see cref="IAnalysisRules.IsNeuterPronoun"/>: <c>¿cuántas cuesta todo?</c>), and before a phrase a determiner opens where its noun cannot agree with the quantifier.
 /// </description></item>
@@ -106,6 +106,7 @@ internal static class ReadingResolver
     /// any. Only the rule after a noun phrase that opens the utterance reads them; the caller's cost weighs them in the fallback.
     /// </param>
     /// <param name="trace">Optional trace collector for rule firings and charitable-search evaluation count, or null for zero overhead.</param>
+    /// <param name="breaks">Indexes of tokens following a clause boundary, when captured by the normalizer.</param>
     public static IReadOnlyList<AnalyzedToken> Resolve(
         IReadOnlyList<AnalyzedToken> tokens,
         IReadOnlyList<IReadOnlyList<LexicalFeatures>> accentVariants,
@@ -114,14 +115,15 @@ internal static class ReadingResolver
         IAnalysisRules rules,
         ILexiconFolding folding,
         IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips = null,
-        AnalysisTrace? trace = null)
+        AnalysisTrace? trace = null,
+        IReadOnlyList<int>? breaks = null)
     {
         ArgumentNullException.ThrowIfNull(tokens);
         ArgumentNullException.ThrowIfNull(accentVariants);
         ArgumentNullException.ThrowIfNull(cost);
         ArgumentNullException.ThrowIfNull(rules);
         ArgumentNullException.ThrowIfNull(folding);
-        var state = new State(tokens, accentVariants, rules, folding, slips, trace);
+        var state = new State(tokens, accentVariants, rules, folding, slips, trace, breaks);
         if (match is not null)
         {
             // Names keep no reading before any rule looks at them, so a name's lexicon readings cannot narrow its neighbours.
@@ -137,6 +139,7 @@ internal static class ReadingResolver
             state.ApplyLocalSyntax();
         }
 
+        state.ResolveFinalAdjective();
         return state.ChooseCharitably(cost);
     }
 
@@ -150,6 +153,7 @@ internal static class ReadingResolver
         private readonly TypedMatching _typed;
         private readonly IReadOnlyList<IReadOnlyList<LexicalFeatures>>? _slips;
         private readonly AnalysisTrace? _trace;
+        private readonly IReadOnlyList<int>? _breaks;
 
         public State(
             IReadOnlyList<AnalyzedToken> tokens,
@@ -157,12 +161,14 @@ internal static class ReadingResolver
             IAnalysisRules rules,
             ILexiconFolding folding,
             IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips,
-            AnalysisTrace? trace)
+            AnalysisTrace? trace,
+            IReadOnlyList<int>? breaks)
         {
             _tokens = tokens;
             _variants = variants;
             _slips = slips;
             _trace = trace;
+            _breaks = breaks;
             _rules = rules;
             _folding = folding;
             _typed = new TypedMatching(folding, rules);
@@ -770,7 +776,7 @@ internal static class ReadingResolver
         //  - a noun, and no adjective, before a word that can only be a noun and says no time, which a noun would run into (quiero vendo madera: two bare nouns make
         //    no phrase);
         //  - a conjunction or an adverb, before a phrase that a determiner or a noun-modifying adverb opens and that says no time (debo como más fruta, debo como un
-        //    pan), with no object pronoun before the modal (te quiero como a un hermano).
+        //    pan) or before a likely bare object (quiero como pescado), with no object pronoun before the modal (te quiero como a un hermano).
         // Left to the other rules and the fallback: a word that is also a preposition, a pronoun, a determiner or a verb without a person; a noun that a modal which
         // takes nouns may take (quiero vino, necesito pago, quiero vino blanco, quiero vino el domingo); an adjective after such a modal (quiero lleno el vaso); and the
         // conjunction before anything else (necesito como mínimo dos panes, puedo como mucho dos, quiero como postre fruta).
@@ -798,7 +804,12 @@ internal static class ReadingResolver
 
             return others.TrueForAll(static r => r.Pos is LexiconSchema.Conjunction or LexiconSchema.Adverb)
                 && !(modalIndex > 0 && All(modalIndex - 1, r => r.Pos == LexiconSchema.Pronoun && _rules.IsPreverbalPronoun(r.Lemma) && !_rules.IsSubjectPronoun(r.Lemma)))
-                && OpensDeterminedPhrase(next);
+                && next < Count && _breaks?.Contains(complement) != true && _breaks?.Contains(next) != true
+                // With a noun-taking modal, a numeral can indicate approximation (quiero como dos panes).
+                && !(_rules.ModalTakesNounObject(modal) && All(next, static r => r.Pos == LexiconSchema.Numeral))
+                && (OpensDeterminedPhrase(next)
+                    || HasReading(complement, v => IsIndicativeVerb(complement, v)
+                        && HasReading(next, n => n.Pos == LexiconSchema.Noun && _rules.IsLikelyBareObject(v.Lemma, n.Lemma))));
         }
 
         // M66: a phrase that is no phrase of time starts at index, opened by a determiner (un pan, dos panes, la fruta) or a noun-modifying adverb before a noun (más
@@ -837,6 +848,29 @@ internal static class ReadingResolver
             return head < Count
                 && HasReading(head, static r => r.Pos == LexiconSchema.Noun)
                 && !HasReading(head, r => r.Pos == LexiconSchema.Noun && _rules.IsElapsedTimeNoun(r.Lemma));
+        }
+
+        // Once explicit grammar bindings have had their say, a final descriptive colour can still be a noun in
+        // the lexicon (las espadas roja). Keep it as a modifier when only its number disagrees. Requiring both
+        // adjective classes leaves independent colour nouns such as rosa and naranja available to the fallback.
+        public void ResolveFinalAdjective()
+        {
+            var last = Count - 1;
+            var head = last - 1;
+            if (head < 1 || !HasReading(last, r => r.Pos == LexiconSchema.Noun)
+                || !All(last, r => r.Pos is LexiconSchema.Adjective or LexiconSchema.Noun)
+                || _breaks?.Contains(last) == true || _breaks?.Contains(head) == true)
+            {
+                return;
+            }
+
+            if (HasReading(last, a => a.Pos == LexiconSchema.Adjective && a.Number is not null && a.Gender is not null
+                && _rules.IsPostnominalAdjective(a.Lemma) && _rules.IsPredicateAdjective(a.Lemma)
+                && All(head, n => n.Pos == LexiconSchema.Noun && n.Gender == a.Gender && n.Number is not null
+                    && n.Number != a.Number && DeterminersAgreeWith(head, n))))
+            {
+                Narrow(last, r => r.Pos == LexiconSchema.Adjective, "R.final-adjective-number");
+            }
         }
 
         // M62: the word at index is an adjective of a kind that goes after its noun (the colours) and also a noun, the word after it can only be a noun, and the phrase

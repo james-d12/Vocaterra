@@ -24,12 +24,25 @@ scripts/test.sh project Vocaterra.Nlp.Tests --filter 'FullyQualifiedName~Learner
 
 [LearnerBenchmarkTests](../../tests/Vocaterra.Nlp.Tests/Content/LearnerBenchmarkTests.cs) uses production normalization and
 the analyzer with no prompt grammar. This isolates grammar feedback from answer matching, name slots and NPC decisions.
-The first run after fixing noun gender in number corrections gave these results.
+The initial benchmark followed the noun correction fix. The next pass addressed five missed corrections without
+changing any inputs or labels. These are results on the same examples used to develop the fixes.
 
-| Sample | Clean lines flagged | Exact corrections given | Labelled corrections found |
-| --- | ---: | ---: | ---: |
-| [Regression cases](../../tests/Vocaterra.Nlp.Tests/Content/Data/learner-errors.jsonl) | 0 of 91 | 84 of 84 | 84 of 85 |
-| [Draft dialogue](../../tests/Vocaterra.Nlp.Tests/Content/Data/learner-dialogue-draft.jsonl) | 0 of 24 | 20 of 20 | 20 of 24 |
+| Sample | Clean lines flagged | Exact corrections given | Labels found before | Labels found now |
+| --- | ---: | ---: | ---: | ---: |
+| [Regression cases](../../tests/Vocaterra.Nlp.Tests/Content/Data/learner-errors.jsonl) | 0 of 91 | 85 of 85 | 84 of 85 | 85 of 85 |
+| [Draft dialogue](../../tests/Vocaterra.Nlp.Tests/Content/Data/learner-dialogue-draft.jsonl) | 0 of 24 | 24 of 24 | 20 of 24 | 24 of 24 |
+
+| Learner input | Expected change | Why |
+| --- | --- | --- |
+| Las espadas roja | roja → rojas | The colour describes plural swords. |
+| La hija del pescador venden pescado. | venden → vende | The daughter is selling the fish. |
+| ¿Dónde vive tus amigos? | vive → viven | The subject follows the verb and is plural. |
+| Las casas del pueblo son aquí. | son → están | A house takes *estar* for location. An event can take *ser*. |
+| Quiero como pescado con pan. | como → comer | The intended reading is “I want to eat fish with bread.” |
+
+The last example assumes the learner meant *comer*. In conversation, *como* can also be a filler.
+The rule uses a limited set of food nouns as evidence. A comparison such as *te quiero como a un hermano*
+and an estimate such as *quiero como dos panes* stay clean.
 
 The 172 regression lines come from existing tests. Each row names its source class. Some reflect course conventions,
 including neutral adjective order in shopping dialogue. The 48 AI-drafted lines form 24 contrasting pairs using game vocabulary.

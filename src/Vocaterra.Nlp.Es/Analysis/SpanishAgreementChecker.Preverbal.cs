@@ -33,7 +33,9 @@ internal sealed partial class SpanishAgreementChecker
             }
 
             var finite = Readings(v, static r => IsDeclarativeFiniteVerb(r) && r.Mood == LexiconSchema.Indicative && r.Tense is not null);
-            if (finite.Count == 0 || (finite.Exists(static r => r.Lemma == "haber") && !IsPerfectAuxiliary(v)) || !TryFindPreverbalSubject(v, out var subject))
+            // A copula with a predicate adjective has its own conservative treatment of a subject with de (M69).
+            if (finite.Count == 0 || (finite.Exists(static r => r.Lemma == "haber") && !IsPerfectAuxiliary(v))
+                || !TryFindPreverbalSubject(v, out var subject, includeDe: !finite.Exists(static r => r.Lemma is "ser" or "estar")))
             {
                 continue;
             }
@@ -152,7 +154,7 @@ internal sealed partial class SpanishAgreementChecker
     // phrases (two for a coordination; M62 reads their gender).
     private readonly record struct PreverbalSubject(string Number, bool Lone, IReadOnlyList<NounPhrase> Phrases);
 
-    private bool TryFindPreverbalSubject(int verb, out PreverbalSubject subject)
+    private bool TryFindPreverbalSubject(int verb, out PreverbalSubject subject, bool includeDe = false)
     {
         subject = default;
 
@@ -173,13 +175,38 @@ internal sealed partial class SpanishAgreementChecker
             end--;
         }
 
-        if (end < 0 || !TryFindPhraseEndingAt(end, out var last) || !IsSubjectCandidate(last) || pronouns.Exists(p => StandsFor(p, last)))
+        if (end < 0 || !TryFindPhraseEndingAt(end, out var last))
+        {
+            return false;
+        }
+
+        // In la hija del pescador, agreement belongs to hija. Share the predicate check's bounded walk over de/del
+        // and its exclusion of partitives and times. Leave coordinated phrases, dislocations and clause breaks alone.
+        var start = StartOf(last);
+        if (includeDe && start > 0 && (TextOf(start) == "del" || TextOf(start - 1) is "de" or "del"))
+        {
+            if (pronouns.Count > 0 || !TryFindSubjectWithDe(verb, out var head)
+                || SubjectNumber(head, timeIsSubject: true) is not { } headNumber)
+            {
+                return false;
+            }
+
+            var first = StartOf(head);
+            if ((first > 0 && CoordinatorKind(TextOf(first - 1)) is not null) || _breaks.Any(b => b > first && b <= verb))
+            {
+                return false;
+            }
+
+            subject = new PreverbalSubject(headNumber, false, [head]);
+            return true;
+        }
+
+        if (!IsSubjectCandidate(last) || pronouns.Exists(p => StandsFor(p, last)))
         {
             return false;
         }
 
         var phrases = new List<NounPhrase> { last };
-        var start = StartOf(last);
         var opener = start > 0 ? TextOf(start - 1) : string.Empty;
         if (CoordinatorKind(opener) is "o" or "ni")
         {
@@ -197,9 +224,10 @@ internal sealed partial class SpanishAgreementChecker
                     phrases.Add(other);
                     coordinated = true;
                 }
-                else if (!FollowsVerbOrPreposition(StartOf(other)))
+                else if (!FollowsVerbOrPreposition(StartOf(other)) || TryFindSubjectWithDe(before + 1, out _))
                 {
-                    // A list (luz mar y domingo, without its commas) or a phrase that is no subject: the subject cannot be told.
+                    // A list or a possible coordination with a modified first member (la hija del pescador y la madre).
+                    // The second phrase alone cannot determine the number.
                     return false;
                 }
 

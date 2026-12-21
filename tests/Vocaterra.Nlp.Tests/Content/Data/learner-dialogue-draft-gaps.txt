@@ -1,4 +1,0 @@
-La hija del pescador venden pescado. | missed conj.person [21,27) venden → vende
-¿Dónde vive tus amigos? | missed conj.person [6,10) vive → viven
-Quiero como pescado con pan. | missed conj.tense [7,11) como → comer
-Las casas del pueblo son aquí. | missed ser_estar [21,24) son → están

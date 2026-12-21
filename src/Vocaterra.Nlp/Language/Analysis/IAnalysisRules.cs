@@ -123,6 +123,11 @@ public interface IAnalysisRules
     /// <param name="lemma">The verb lemma.</param>
     bool ModalTakesNounObject(string lemma) => false;
 
+    /// <summary>True when a bare noun supports the verb reading of an ambiguous modal complement (Spanish <c>como pan</c> from <c>comer</c>).</summary>
+    /// <param name="verb">The candidate verb lemma.</param>
+    /// <param name="noun">The following noun lemma.</param>
+    bool IsLikelyBareObject(string verb, string noun) => false;
+
     /// <summary>
     /// True for an adverb of where a thing is, which a copula takes and a noun does not (Spanish: <c>lejos</c>, <c>cerca</c>), so that a finite form of a copula that
     /// is also a noun, with no determiner before it, right before such an adverb (past adverbs of degree) is the copula (<c>son cerca</c>, <c>son muy lejos</c>; M69).

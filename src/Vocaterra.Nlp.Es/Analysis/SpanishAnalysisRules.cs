@@ -59,7 +59,9 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
 
     public bool ModalTakesNounObject(string lemma) => SpanishAnalysisTables.ModalTakesNounObject(lemma);
 
-    public bool IsLocationAdverb(string lemma) => SpanishAnalysisTables.IsLocationAdverb(lemma);
+    public bool IsLikelyBareObject(string verb, string noun) => verb == "comer" && SpanishAnalysisTables.IsFoodNoun(noun);
+
+    public bool IsLocationAdverb(string lemma) => SpanishAnalysisTables.IsLocationAdverb(lemma) || SpanishAnalysisTables.IsDeicticPlaceAdverb(lemma);
 
     public bool IsPredicateAdjective(string lemma) => SpanishAnalysisTables.IsPredicateAdjective(lemma);
 
