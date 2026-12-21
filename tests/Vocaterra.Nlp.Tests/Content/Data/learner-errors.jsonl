@@ -1,0 +1,172 @@
+{"source":"VillageQaLineTests","text":"yo gusto el pan","errors":[{"tag":"conj.person","actual":"yo gusto","expected":"me gusta"}]}
+{"source":"VillageQaLineTests","text":"me gusto el pan","errors":[{"tag":"conj.person","actual":"gusto","expected":"gusta"}]}
+{"source":"VillageQaLineTests","text":"me gusta el pan","errors":[]}
+{"source":"VillageQaLineTests","text":"me gusta las manzanas","errors":[{"tag":"conj.person","actual":"gusta","expected":"gustan"}]}
+{"source":"VillageQaLineTests","text":"me gustan las manzanas","errors":[]}
+{"source":"VillageQaLineTests","text":"a mí me gusta el pan","errors":[]}
+{"source":"VillageQaLineTests","text":"manana compraré pan","errors":[]}
+{"source":"VillageQaLineTests","text":"mañana venderé fruta","errors":[]}
+{"source":"VillageQaLineTests","text":"ayer compre pan","errors":[]}
+{"source":"ReflexiveCliticTests","text":"él se llamas","errors":[{"tag":"conj.person","actual":"llamas","expected":"llama"}]}
+{"source":"ReflexiveCliticTests","text":"ellos se llama","errors":[{"tag":"conj.person","actual":"llama","expected":"llaman"}]}
+{"source":"ReflexiveCliticTests","text":"usted se sientes","errors":[{"tag":"conj.person","actual":"sientes","expected":"siente"}]}
+{"source":"ReflexiveCliticTests","text":"usted se siente bien","errors":[]}
+{"source":"ReflexiveCliticTests","text":"cómo te llama tú","errors":[{"tag":"conj.person","actual":"llama","expected":"llamas"}]}
+{"source":"ReflexiveCliticTests","text":"cómo te llamas tú","errors":[]}
+{"source":"ReflexiveCliticTests","text":"cómo te llama tu madre","errors":[]}
+{"source":"ReflexiveCliticTests","text":"cómo se llama usted","errors":[]}
+{"source":"ReflexiveCliticTests","text":"cómo te sientes","errors":[]}
+{"source":"LinePersonAgreementTests","text":"tú y yo fui al río","errors":[{"tag":"conj.person","actual":"fui","expected":"fuimos"}]}
+{"source":"LinePersonAgreementTests","text":"luz hizo pan y yo fuimos al río","errors":[{"tag":"conj.person","actual":"fuimos","expected":"fui"}]}
+{"source":"LinePersonAgreementTests","text":"usted y yo vamos al río","errors":[]}
+{"source":"LinePersonAgreementTests","text":"ella y yo estamos cansadas","errors":[]}
+{"source":"LinePersonAgreementTests","text":"la casa y la tienda son bonitas","errors":[]}
+{"source":"LinePersonAgreementTests","text":"¿cómo estás usted?","errors":[{"tag":"conj.person","actual":"estás","expected":"está"}]}
+{"source":"LinePersonAgreementTests","text":"¿qué quiere tú?","errors":[{"tag":"conj.person","actual":"quiere","expected":"quieres"}]}
+{"source":"LinePersonAgreementTests","text":"¿dónde estás la herrería?","errors":[{"tag":"conj.person","actual":"estás","expected":"está"}]}
+{"source":"LinePersonAgreementTests","text":"yo podo ir al río","errors":[{"tag":"conj.irregular","actual":"podo","expected":"puedo"}]}
+{"source":"LineTensesTests","text":"luz hizo pan y yo fui al río","errors":[]}
+{"source":"LineTensesTests","text":"comí pan y tú compraste fruta","errors":[]}
+{"source":"LineTensesTests","text":"mañana vendo fruta","errors":[]}
+{"source":"LineTensesTests","text":"compré dos panes para Luz","errors":[]}
+{"source":"LineTensesTests","text":"la herrería está en la plaza","errors":[]}
+{"source":"LineTensesTests","text":"mañana voy a comprar pan","errors":[]}
+{"source":"LineSerEstarTests","text":"la tienda es cerca del río","errors":[{"tag":"ser_estar","actual":"es","expected":"está"}]}
+{"source":"LineSerEstarTests","text":"la herrería es en la plaza","errors":[{"tag":"ser_estar","actual":"es","expected":"está"}]}
+{"source":"LineSerEstarTests","text":"el pan es en la tienda","errors":[{"tag":"ser_estar","actual":"es","expected":"está"}]}
+{"source":"LineSerEstarTests","text":"ella es en la tienda","errors":[{"tag":"ser_estar","actual":"es","expected":"está"}]}
+{"source":"LineSerEstarTests","text":"la tienda era en el pueblo","errors":[{"tag":"ser_estar","actual":"era","expected":"estaba"}]}
+{"source":"LineSerEstarTests","text":"yo soy en casa","errors":[{"tag":"ser_estar","actual":"soy","expected":"estoy"}]}
+{"source":"LineSerEstarTests","text":"los niños son en el río","errors":[{"tag":"ser_estar","actual":"son","expected":"están"}]}
+{"source":"LineGenderAndNumberTests","text":"la tienda está en el pueblo","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"mi casa está cerca del río","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"el pan está en la tienda","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"yo estoy en casa","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"las casas están lejos","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"la fiesta es en la plaza","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"la boda es en el pueblo","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"la cena es en mi casa","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"la casa de los niños es bonito","errors":[{"tag":"gender.agree","actual":"bonito","expected":"bonita"}]}
+{"source":"LineGenderAndNumberTests","text":"la casa de los niños es bonita","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"el pan de la tienda es buena","errors":[{"tag":"gender.agree","actual":"buena","expected":"bueno"}]}
+{"source":"LineGenderAndNumberTests","text":"el pan de la tienda es bueno","errors":[]}
+{"source":"LineGenderAndNumberTests","text":"yo quiere dos espada","errors":[{"tag":"conj.person","actual":"quiere","expected":"quiero"},{"tag":"noun.number","actual":"espada","expected":"espadas"}]}
+{"source":"LineGenderAndNumberTests","text":"las manzanas es roja","errors":[{"tag":"conj.person","actual":"es","expected":"son"},{"tag":"noun.number","actual":"roja","expected":"rojas"}]}
+{"source":"LineGenderAndNumberTests","text":"las manzanas son rojas","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"yo soy cansado","errors":[{"tag":"ser_estar","actual":"soy","expected":"estoy"}]}
+{"source":"LinguisticAnalyzerTests","text":"estoy cansado","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"eres contento","errors":[{"tag":"ser_estar","actual":"eres","expected":"estás"}]}
+{"source":"LinguisticAnalyzerTests","text":"ella está contenta","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"soy el herrero","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"la agua","errors":[{"tag":"gender.agree","actual":"la","expected":"el"}]}
+{"source":"LinguisticAnalyzerTests","text":"el agua","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"un espada","errors":[{"tag":"gender.agree","actual":"un","expected":"una"}]}
+{"source":"LinguisticAnalyzerTests","text":"una espada","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"la hacha","errors":[{"tag":"gender.agree","actual":"la","expected":"el"}]}
+{"source":"LinguisticAnalyzerTests","text":"el hacha","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"buenas días","errors":[{"tag":"gender.agree","actual":"buenas","expected":"buenos"}]}
+{"source":"LinguisticAnalyzerTests","text":"buenos días","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"las espadas roja","errors":[{"tag":"noun.number","actual":"roja","expected":"rojas"}]}
+{"source":"LinguisticAnalyzerTests","text":"dos espada","errors":[{"tag":"noun.number","actual":"espada","expected":"espadas"}]}
+{"source":"LinguisticAnalyzerTests","text":"dos espadas","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"muchos dragón","errors":[{"tag":"noun.number","actual":"dragón","expected":"dragones"}]}
+{"source":"LinguisticAnalyzerTests","text":"muchos dragones","errors":[]}
+{"source":"LinguisticAnalyzerTests","text":"yo sabo","errors":[{"tag":"conj.irregular","actual":"sabo","expected":"sé"}]}
+{"source":"LinguisticAnalyzerTests","text":"yo sé","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"el agua está frío","errors":[{"tag":"gender.agree","actual":"frío","expected":"fría"}]}
+{"source":"PredicateAdjectiveTests","text":"el agua está fría","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"nosotras somos altos","errors":[{"tag":"gender.agree","actual":"altos","expected":"altas"}]}
+{"source":"PredicateAdjectiveTests","text":"nosotras somos altas","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"la manzana es tan caro como el pan","errors":[{"tag":"gender.agree","actual":"caro","expected":"cara"}]}
+{"source":"PredicateAdjectiveTests","text":"la manzana es tan cara como el pan","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"el pan y la manzana son baratas","errors":[{"tag":"gender.agree","actual":"baratas","expected":"baratos"}]}
+{"source":"PredicateAdjectiveTests","text":"el pan y la manzana son baratos","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"está frío la sopa","errors":[{"tag":"gender.agree","actual":"frío","expected":"fría"}]}
+{"source":"PredicateAdjectiveTests","text":"está fría la sopa","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"los panes son caro","errors":[{"tag":"noun.number","actual":"caro","expected":"caros"}]}
+{"source":"PredicateAdjectiveTests","text":"el pan es grandes","errors":[{"tag":"noun.number","actual":"grandes","expected":"grande"}]}
+{"source":"PredicateAdjectiveTests","text":"nosotros somos alto","errors":[{"tag":"noun.number","actual":"alto","expected":"altos"}]}
+{"source":"PredicateAdjectiveTests","text":"ustedes son altos","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"las manzanas son caro","errors":[{"tag":"gender.agree","actual":"caro","expected":"caras"},{"tag":"noun.number","actual":"caro","expected":"caras"}]}
+{"source":"PredicateAdjectiveTests","text":"las manzanas son caras","errors":[]}
+{"source":"PredicateAdjectiveTests","text":"quiero tres manzanas rojo","errors":[{"tag":"gender.agree","actual":"rojo","expected":"rojas"},{"tag":"noun.number","actual":"rojo","expected":"rojas"}]}
+{"source":"PrenominalAdjectiveTests","text":"quiero tres rojas manzanas","errors":[{"tag":"word_order","actual":"rojas manzanas","expected":"manzanas rojas"}]}
+{"source":"PrenominalAdjectiveTests","text":"quiero tres manzanas rojas","errors":[]}
+{"source":"PrenominalAdjectiveTests","text":"quiero una roja manzana","errors":[{"tag":"word_order","actual":"roja manzana","expected":"manzana roja"}]}
+{"source":"PrenominalAdjectiveTests","text":"quiero una manzana roja","errors":[]}
+{"source":"PrenominalAdjectiveTests","text":"quiero dos blancas manzanas","errors":[{"tag":"word_order","actual":"blancas manzanas","expected":"manzanas blancas"}]}
+{"source":"PrenominalAdjectiveTests","text":"las rojas manzanas son caras","errors":[{"tag":"word_order","actual":"rojas manzanas","expected":"manzanas rojas"}]}
+{"source":"PrenominalAdjectiveTests","text":"quiero una gran manzana","errors":[]}
+{"source":"PrenominalAdjectiveTests","text":"una buena manzana roja","errors":[]}
+{"source":"PrenominalAdjectiveTests","text":"la primera casa","errors":[]}
+{"source":"LearnerSlipTests","text":"cuánto costa el pan","errors":[{"tag":"conj.irregular","actual":"costa","expected":"cuesta"}]}
+{"source":"LearnerSlipTests","text":"cuánto cuesta el pan","errors":[]}
+{"source":"LearnerSlipTests","text":"cuánto costan los panes","errors":[{"tag":"conj.irregular","actual":"costan","expected":"cuestan"}]}
+{"source":"LearnerSlipTests","text":"cuánto cuestan los panes","errors":[]}
+{"source":"LearnerSlipTests","text":"vivo en la costa","errors":[]}
+{"source":"LearnerSlipTests","text":"yo jugo en el pueblo","errors":[{"tag":"conj.irregular","actual":"jugo","expected":"juego"}]}
+{"source":"LearnerSlipTests","text":"el jugo cuesta dos monedas","errors":[]}
+{"source":"LearnerSlipTests","text":"me pode ayudar","errors":[{"tag":"conj.irregular","actual":"pode","expected":"puede"}]}
+{"source":"LearnerSlipTests","text":"me puede ayudar","errors":[]}
+{"source":"LearnerSlipTests","text":"yo podo el árbol","errors":[]}
+{"source":"LearnerSlipTests","text":"hay dos pans","errors":[{"tag":"noun.number","actual":"pans","expected":"panes"}]}
+{"source":"LearnerSlipTests","text":"hay dos panes","errors":[]}
+{"source":"LearnerSlipTests","text":"quiero flors","errors":[{"tag":"noun.number","actual":"flors","expected":"flores"}]}
+{"source":"LearnerSlipTests","text":"hay flores","errors":[]}
+{"source":"LearnerSlipTests","text":"tengo dos relojs","errors":[{"tag":"noun.number","actual":"relojs","expected":"relojes"}]}
+{"source":"LearnerSlipTests","text":"hay muchas luzes","errors":[{"tag":"noun.number","actual":"luzes","expected":"luces"}]}
+{"source":"LearnerSlipTests","text":"las casas azuls","errors":[{"tag":"noun.number","actual":"azuls","expected":"azules"}]}
+{"source":"LearnerSlipTests","text":"las casas azules","errors":[]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer buscé madera","errors":[{"tag":"conj.irregular","actual":"buscé","expected":"busqué"}]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer busqué madera","errors":[]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer llegé al río","errors":[{"tag":"conj.irregular","actual":"llegé","expected":"llegué"}]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer llegué al río","errors":[]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer empezé a trabajar","errors":[{"tag":"conj.irregular","actual":"empezé","expected":"empecé"}]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer empecé a trabajar","errors":[]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer pagé dos monedas","errors":[{"tag":"conj.irregular","actual":"pagé","expected":"pagué"}]}
+{"source":"PreteriteSpellingSlipTests","text":"ayer pagué dos monedas","errors":[]}
+{"source":"ModalComplementTests","text":"puedo pago con fruta","errors":[{"tag":"conj.tense","actual":"pago","expected":"pagar"}]}
+{"source":"ModalComplementTests","text":"puedo pagar con fruta","errors":[]}
+{"source":"ModalComplementTests","text":"quiero vendo madera","errors":[{"tag":"conj.tense","actual":"vendo","expected":"vender"}]}
+{"source":"ModalComplementTests","text":"quiero vender madera","errors":[]}
+{"source":"ModalComplementTests","text":"tengo que voy al río","errors":[{"tag":"conj.tense","actual":"voy","expected":"ir"}]}
+{"source":"ModalComplementTests","text":"tengo que ir al río","errors":[]}
+{"source":"ModalComplementTests","text":"necesito compro pan","errors":[{"tag":"conj.tense","actual":"compro","expected":"comprar"}]}
+{"source":"ModalComplementTests","text":"necesito comprar pan","errors":[]}
+{"source":"ModalComplementTests","text":"debo como más fruta","errors":[{"tag":"conj.tense","actual":"como","expected":"comer"}]}
+{"source":"ModalComplementTests","text":"debo comer más fruta","errors":[]}
+{"source":"ModalComplementTests","text":"quiero vino blanco","errors":[]}
+{"source":"ModalComplementTests","text":"te quiero como a un hermano","errors":[]}
+{"source":"NearFutureTenseTests","text":"mañana comí pan","errors":[{"tag":"conj.tense","actual":"comí","expected":"voy a comer"}]}
+{"source":"NearFutureTenseTests","text":"esta mañana comí pan","errors":[]}
+{"source":"NearFutureTenseTests","text":"mañana comeré pan","errors":[]}
+{"source":"NearFutureTenseTests","text":"ayer comeré pan","errors":[{"tag":"conj.tense","actual":"comeré","expected":"comí"}]}
+{"source":"NearFutureTenseTests","text":"mañana fui a la tienda","errors":[{"tag":"conj.tense","actual":"fui","expected":"voy"}]}
+{"source":"NearFutureTenseTests","text":"ayer fui a la tienda","errors":[]}
+{"source":"NearFutureTenseTests","text":"voy a compro pan","errors":[{"tag":"conj.tense","actual":"compro","expected":"comprar"}]}
+{"source":"NearFutureTenseTests","text":"va a hace un hacha","errors":[{"tag":"conj.tense","actual":"hace","expected":"hacer"}]}
+{"source":"NearFutureTenseTests","text":"va a hacer un hacha","errors":[]}
+{"source":"ClauseTenseAndTraceTests","text":"ayer compro pan","errors":[{"tag":"conj.tense","actual":"compro","expected":"compré"}]}
+{"source":"ClauseTenseAndTraceTests","text":"ayer comí pan y ahora tengo hambre","errors":[]}
+{"source":"ClauseTenseAndTraceTests","text":"ayer fui al mercado pero ahora no tengo dinero","errors":[]}
+{"source":"ClauseTenseAndTraceTests","text":"ayer fui al mercado pero no compro pan","errors":[{"tag":"conj.tense","actual":"compro","expected":"compré"}]}
+{"source":"ClauseTenseAndTraceTests","text":"quiero agua porque ayer trabajé","errors":[]}
+{"source":"ClauseTenseAndTraceTests","text":"hoy tengo hambre, pero ayer comí pan","errors":[]}
+{"source":"PresentPerfectTests","text":"he comí pan","errors":[{"tag":"conj.tense","actual":"comí","expected":"comido"}]}
+{"source":"PresentPerfectTests","text":"he comido pan","errors":[]}
+{"source":"PresentPerfectTests","text":"has fuiste al río","errors":[{"tag":"conj.tense","actual":"fuiste","expected":"ido"}]}
+{"source":"PresentPerfectTests","text":"he ido al río","errors":[]}
+{"source":"PresentPerfectTests","text":"nosotros he comido pan","errors":[{"tag":"conj.person","actual":"he","expected":"hemos"}]}
+{"source":"PresentPerfectTests","text":"nosotros hemos comido pan","errors":[]}
+{"source":"PresentPerfectTests","text":"los niños ha comido pan","errors":[{"tag":"conj.person","actual":"ha","expected":"han"}]}
+{"source":"PresentPerfectTests","text":"los niños han comido pan","errors":[]}
+{"source":"PresentPerfectTests","text":"he abrido la puerta","errors":[{"tag":"conj.irregular","actual":"abrido","expected":"abierto"}]}
+{"source":"PresentPerfectTests","text":"he abierto la puerta","errors":[]}
+{"source":"PresentPerfectTests","text":"he escribido un libro","errors":[{"tag":"conj.irregular","actual":"escribido","expected":"escrito"}]}
+{"source":"PresentPerfectTests","text":"he escrito un libro","errors":[]}
+{"source":"PresentPerfectTests","text":"he volvido a casa","errors":[{"tag":"conj.irregular","actual":"volvido","expected":"vuelto"}]}
+{"source":"PresentPerfectTests","text":"he vuelto a casa","errors":[]}
+{"source":"PresentPerfectTests","text":"he hacido pan","errors":[{"tag":"conj.irregular","actual":"hacido","expected":"hecho"}]}
+{"source":"PresentPerfectTests","text":"he hecho pan","errors":[]}
+{"source":"PresentPerfectTests","text":"todavía no he comido","errors":[]}
+{"source":"PresentPerfectTests","text":"lo he comprado","errors":[]}

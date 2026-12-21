@@ -48,9 +48,14 @@ marked slow. Both go through `scripts/limited.sh`. A new test that takes more th
 process is marked slow (the constant is in `tests/Shared/TestSpeed.cs`); a test that only reads the bundle uses
 `GameBundleLocator.Bundle`, the one load of the test process, instead of loading its own.
 
+### Spanish learner feedback
+
+Run the [learner benchmark and lesson checks](learner-benchmark.md) to see exact correction precision and recall by grammar tag,
+mistakes generated from answers in their actual prompts, and agreement warnings from the offline LanguageTool cache.
+
 ### Fuzz tests
 
-`tests/Vocaterra.Nlp.Fuzzing.Tests` generates inputs from the lexicon, the intent grammars and `content/game-v1`, and checks sixteen oracles against the
+`tests/Vocaterra.Nlp.Fuzzing.Tests` generates inputs from the lexicon, the intent grammars and `content/game-v1`, and checks seventeen oracles against the
 real stages. It needs no model; `scripts/test.sh full` excludes it, `scripts/merge-gate.sh` runs `fuzz-core` on NLP/content scopes and with `--pr`, and `scripts/test.sh ci`, CI's `test-nlp-and-fuzz` job, and a direct run execute the full fuzz suite at default depth:
 
 ```bash
